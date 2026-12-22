@@ -1,0 +1,10 @@
+pytest==9.1.1
+coverage==7.16.2
+flask==3.1.3
+asgiref
+msgpack
+ruamel.yaml>=0.19.1
+tomli-w
+toml
+pyyaml
+eth-hash[pycryptodome]

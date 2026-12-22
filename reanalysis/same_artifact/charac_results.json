@@ -1,0 +1,670 @@
+{
+ "model": "qwen3-coder-next:q8_0",
+ "options": {
+  "temperature": 0.2,
+  "num_predict": 8192,
+  "seed": 7
+ },
+ "attempts": 3,
+ "system": "You write pytest characterisation tests for existing Python code. A characterisation test records what the code does now, so that any change in observable behaviour makes a test fail.",
+ "prompt": "Module `{dotted}` (file `{rel}`) contains the definitions below.\n\nWrite one pytest test file that characterises their CURRENT observable behaviour, so that a\nchange to that behaviour would make a test fail. Requirements:\n- import the code under test from `{dotted}`; never copy, redefine, or mock it;\n- use only pytest and the standard library;\n- cover typical inputs, edge cases, and error behaviour (exceptions and their types);\n- assert concrete expected values that the current code produces.\nReturn only the test file, in a single ```python block.\n\n```python\n{code}\n```",
+ "fix": "Running your test file against the unmodified module gave these failures:\n\n{fails}\n\nThe code is correct by definition: characterisation tests must match what it does now.\nReturn the complete corrected test file in a single ```python block.",
+ "rows": [
+  {
+   "k": 3,
+   "repo": "boltons",
+   "rel": "boltons/iterutils.py",
+   "dotted": "boltons.iterutils",
+   "targets": [
+    "default_visit"
+   ],
+   "prompt_sha": "bee33b543f05",
+   "a3": {
+    "passed": 1,
+    "failed": 80,
+    "collected": 81
+   },
+   "attempts": 3,
+   "kept_tests": 1,
+   "dropped_tests": 80,
+   "charac": "pass",
+   "charac_failing": 0,
+   "charac_first": [],
+   "charac_reaches": false
+  },
+  {
+   "k": 5,
+   "repo": "boltons",
+   "rel": "boltons/formatutils.py",
+   "dotted": "boltons.formatutils",
+   "targets": [
+    "get_format_args"
+   ],
+   "prompt_sha": "50c2ef1a5f78",
+   "a1": {
+    "passed": 15,
+    "failed": 6,
+    "collected": 21
+   },
+   "a2": {
+    "passed": 24,
+    "failed": 2,
+    "collected": 26
+   },
+   "a3": {
+    "passed": 26,
+    "failed": 0,
+    "collected": 26
+   },
+   "attempts": 3,
+   "kept_tests": 26,
+   "dropped_tests": 0,
+   "charac": "fail",
+   "charac_failing": 1,
+   "charac_first": [
+    "AssertionError: assert ([(0, <class 'int'>)], []) == ([(0, <class ...lass 'str'>)])\n  \n  At index 1 diff: [] != [('width', <class 'str'>)]\n  Use -v to get more diff"
+   ],
+   "charac_reaches": true
+  },
+  {
+   "k": 9,
+   "repo": "boltons",
+   "rel": "boltons/timeutils.py",
+   "dotted": "boltons.timeutils",
+   "targets": [
+    "ConstantTZInfo"
+   ],
+   "prompt_sha": "96381593c0e5",
+   "a1": {
+    "passed": 11,
+    "failed": 1,
+    "collected": 12
+   },
+   "a2": {
+    "passed": 11,
+    "failed": 0,
+    "collected": 11
+   },
+   "attempts": 2,
+   "kept_tests": 11,
+   "dropped_tests": 0,
+   "charac": "fail",
+   "charac_failing": 11,
+   "charac_first": [],
+   "charac_reaches": null
+  },
+  {
+   "k": 13,
+   "repo": "funcy",
+   "rel": "funcy/debug.py",
+   "dotted": "funcy.debug",
+   "targets": [
+    "log_durations"
+   ],
+   "prompt_sha": "29e5bd914566",
+   "a1": {
+    "passed": 11,
+    "failed": 1,
+    "collected": 12
+   },
+   "a2": {
+    "passed": 13,
+    "failed": 0,
+    "collected": 13
+   },
+   "attempts": 2,
+   "kept_tests": 13,
+   "dropped_tests": 0,
+   "charac": "fail",
+   "charac_failing": 13,
+   "charac_first": [],
+   "charac_reaches": null
+  },
+  {
+   "k": 17,
+   "repo": "more-itertools",
+   "rel": "more_itertools/recipes.py",
+   "dotted": "more_itertools.recipes",
+   "targets": [
+    "_running_median_minheap_and_maxheap",
+    "_running_median_minheap_only",
+    "_running_median_windowed",
+    "running_median",
+    "_windowed_running_mean"
+   ],
+   "prompt_sha": "695bc1f37cf9",
+   "a1": {
+    "passed": 33,
+    "failed": 3,
+    "collected": 36
+   },
+   "a2": {
+    "passed": 33,
+    "failed": 3,
+    "collected": 36
+   },
+   "a3": {
+    "passed": 33,
+    "failed": 3,
+    "collected": 36
+   },
+   "attempts": 3,
+   "kept_tests": 33,
+   "dropped_tests": 3,
+   "charac": "fail",
+   "charac_failing": 27,
+   "charac_first": [
+    "TypeError: 'NoneType' object is not iterable",
+    "TypeError: 'NoneType' object is not iterable"
+   ],
+   "charac_reaches": true
+  },
+  {
+   "k": 19,
+   "repo": "more-itertools",
+   "rel": "more_itertools/more.py",
+   "dotted": "more_itertools.more",
+   "targets": [
+    "AbortThread"
+   ],
+   "prompt_sha": "258746d2feb3",
+   "a1": {
+    "passed": 8,
+    "failed": 0,
+    "collected": 8
+   },
+   "attempts": 1,
+   "kept_tests": 8,
+   "dropped_tests": 0,
+   "charac": "fail",
+   "charac_failing": 1,
+   "charac_first": [
+    "Failed: AbortThread was caught by except Exception"
+   ],
+   "charac_reaches": false
+  },
+  {
+   "k": 21,
+   "repo": "more-itertools",
+   "rel": "more_itertools/recipes.py",
+   "dotted": "more_itertools.recipes",
+   "targets": [
+    "all_equal"
+   ],
+   "prompt_sha": "41d6a075670a",
+   "a1": {
+    "passed": 14,
+    "failed": 1,
+    "collected": 15
+   },
+   "a2": {
+    "passed": 16,
+    "failed": 0,
+    "collected": 16
+   },
+   "attempts": 2,
+   "kept_tests": 16,
+   "dropped_tests": 0,
+   "charac": "pass",
+   "charac_failing": 0,
+   "charac_first": [],
+   "charac_reaches": true
+  },
+  {
+   "k": 29,
+   "repo": "toolz",
+   "rel": "toolz/functoolz.py",
+   "dotted": "toolz.functoolz",
+   "targets": [
+    "InstanceProperty"
+   ],
+   "prompt_sha": "37d72bb14364",
+   "a1": {
+    "passed": 8,
+    "failed": 8,
+    "collected": 16
+   },
+   "a2": {
+    "passed": 13,
+    "failed": 3,
+    "collected": 16
+   },
+   "a3": {
+    "passed": 14,
+    "failed": 2,
+    "collected": 16
+   },
+   "attempts": 3,
+   "kept_tests": 14,
+   "dropped_tests": 2,
+   "charac": "pass",
+   "charac_failing": 0,
+   "charac_first": [],
+   "charac_reaches": true
+  },
+  {
+   "k": 35,
+   "repo": "flask-httpauth",
+   "rel": "src/flask_httpauth.py",
+   "dotted": "flask_httpauth",
+   "targets": [
+    "HTTPDigestAuth"
+   ],
+   "prompt_sha": "a7cefdf349d5",
+   "a1": {
+    "passed": 27,
+    "failed": 4,
+    "collected": 31
+   },
+   "a2": {
+    "passed": 29,
+    "failed": 2,
+    "collected": 31
+   },
+   "a3": {
+    "passed": 30,
+    "failed": 1,
+    "collected": 31
+   },
+   "attempts": 3,
+   "kept_tests": 30,
+   "dropped_tests": 1,
+   "charac": "fail",
+   "charac_failing": 30,
+   "charac_first": [
+    "TypeError: object.__init__() takes exactly one argument (the instance to initialize)",
+    "TypeError: object.__init__() takes exactly one argument (the instance to initialize)"
+   ],
+   "charac_reaches": false
+  },
+  {
+   "k": 54,
+   "repo": "python-box",
+   "rel": "box/box.py",
+   "dotted": "box.box",
+   "targets": [
+    "Box"
+   ],
+   "prompt_sha": "1b8cd597740b",
+   "attempts": 3,
+   "kept_tests": 0,
+   "dropped_tests": 1,
+   "charac": "unavailable"
+  },
+  {
+   "k": 56,
+   "repo": "python-box",
+   "rel": "box/box_list.py",
+   "dotted": "box.box_list",
+   "targets": [
+    "BoxList"
+   ],
+   "prompt_sha": "39815ac889a2",
+   "a1": {
+    "passed": 37,
+    "failed": 15,
+    "collected": 52
+   },
+   "a2": {
+    "passed": 42,
+    "failed": 10,
+    "collected": 52
+   },
+   "a3": {
+    "passed": 42,
+    "failed": 10,
+    "collected": 52
+   },
+   "attempts": 3,
+   "kept_tests": 42,
+   "dropped_tests": 10,
+   "charac": "fail",
+   "charac_failing": 42,
+   "charac_first": [],
+   "charac_reaches": null
+  },
+  {
+   "k": 61,
+   "repo": "python-box",
+   "rel": "box/box_list.py",
+   "dotted": "box.box_list",
+   "targets": [
+    "BoxList"
+   ],
+   "prompt_sha": "39815ac889a2",
+   "a1": {
+    "passed": 38,
+    "failed": 5,
+    "collected": 43
+   },
+   "attempts": 3,
+   "kept_tests": 0,
+   "dropped_tests": 1,
+   "charac": "unavailable"
+  },
+  {
+   "k": 63,
+   "repo": "sqlparse",
+   "rel": "sqlparse/filters/reindent.py",
+   "dotted": "sqlparse.filters.reindent",
+   "targets": [
+    "ReindentFilter"
+   ],
+   "prompt_sha": "a172ac3115c6",
+   "attempts": 3,
+   "kept_tests": 0,
+   "dropped_tests": 1,
+   "charac": "unavailable"
+  },
+  {
+   "k": 64,
+   "repo": "sqlparse",
+   "rel": "sqlparse/filters/others.py",
+   "dotted": "sqlparse.filters.others",
+   "targets": [
+    "StripCommentsFilter",
+    "StripWhitespaceFilter"
+   ],
+   "prompt_sha": "d4522b18ee3e",
+   "a1": {
+    "passed": 19,
+    "failed": 4,
+    "collected": 23
+   },
+   "a2": {
+    "passed": 22,
+    "failed": 1,
+    "collected": 23
+   },
+   "a3": {
+    "passed": 23,
+    "failed": 0,
+    "collected": 23
+   },
+   "attempts": 3,
+   "kept_tests": 23,
+   "dropped_tests": 0,
+   "charac": "fail",
+   "charac_failing": 23,
+   "charac_first": [
+    "AttributeError: 'StripCommentsFilter' object has no attribute 'process'. Did you mean: '_process'?",
+    "AttributeError: 'StripCommentsFilter' object has no attribute 'process'. Did you mean: '_process'?"
+   ],
+   "charac_reaches": false
+  },
+  {
+   "k": 66,
+   "repo": "sqlparse",
+   "rel": "sqlparse/filters/others.py",
+   "dotted": "sqlparse.filters.others",
+   "targets": [
+    "StripCommentsFilter"
+   ],
+   "prompt_sha": "c1edb490f1c3",
+   "a1": {
+    "passed": 6,
+    "failed": 12,
+    "collected": 18
+   },
+   "a2": {
+    "passed": 10,
+    "failed": 10,
+    "collected": 20
+   },
+   "a3": {
+    "passed": 19,
+    "failed": 1,
+    "collected": 20
+   },
+   "attempts": 3,
+   "kept_tests": 19,
+   "dropped_tests": 1,
+   "charac": "fail",
+   "charac_failing": 19,
+   "charac_first": [
+    "AttributeError: 'StripCommentsFilter' object has no attribute 'process'. Did you mean: '_process'?",
+    "AttributeError: 'StripCommentsFilter' object has no attribute 'process'. Did you mean: '_process'?"
+   ],
+   "charac_reaches": false
+  },
+  {
+   "k": 69,
+   "repo": "validators",
+   "rel": "src/validators/i18n/ind.py",
+   "dotted": "validators.i18n.ind",
+   "targets": [
+    "ind_pan"
+   ],
+   "prompt_sha": "b5a07d2e7c81",
+   "a1": {
+    "passed": 8,
+    "failed": 3,
+    "collected": 11
+   },
+   "a2": {
+    "passed": 0,
+    "failed": 11,
+    "collected": 11
+   },
+   "a3": {
+    "passed": 9,
+    "failed": 2,
+    "collected": 11
+   },
+   "attempts": 3,
+   "kept_tests": 9,
+   "dropped_tests": 2,
+   "charac": "fail",
+   "charac_failing": 9,
+   "charac_first": [
+    "assert False\n +  where False = isinstance(None, ValidationError)",
+    "assert False\n +  where False = isinstance(None, ValidationError)"
+   ],
+   "charac_reaches": true
+  },
+  {
+   "k": 72,
+   "repo": "voluptuous",
+   "rel": "voluptuous/validators.py",
+   "dotted": "voluptuous.validators",
+   "targets": [
+    "Range"
+   ],
+   "prompt_sha": "cee765e713a4",
+   "a1": {
+    "passed": 12,
+    "failed": 2,
+    "collected": 14
+   },
+   "a2": {
+    "passed": 14,
+    "failed": 0,
+    "collected": 14
+   },
+   "attempts": 2,
+   "kept_tests": 14,
+   "dropped_tests": 0,
+   "charac": "fail",
+   "charac_failing": 14,
+   "charac_first": [],
+   "charac_reaches": null
+  },
+  {
+   "k": 74,
+   "repo": "voluptuous",
+   "rel": "voluptuous/schema_builder.py",
+   "dotted": "voluptuous.schema_builder",
+   "targets": [
+    "Inclusive"
+   ],
+   "prompt_sha": "87b22240c945",
+   "a1": {
+    "passed": 20,
+    "failed": 1,
+    "collected": 21
+   },
+   "a2": {
+    "passed": 21,
+    "failed": 0,
+    "collected": 21
+   },
+   "attempts": 2,
+   "kept_tests": 21,
+   "dropped_tests": 0,
+   "charac": "fail",
+   "charac_failing": 21,
+   "charac_first": [],
+   "charac_reaches": null
+  },
+  {
+   "k": 75,
+   "repo": "voluptuous",
+   "rel": "voluptuous/validators.py",
+   "dotted": "voluptuous.validators",
+   "targets": [
+    "_WithSubValidators"
+   ],
+   "prompt_sha": "9b18d3768951",
+   "a1": {
+    "passed": 11,
+    "failed": 1,
+    "collected": 12
+   },
+   "a2": {
+    "passed": 14,
+    "failed": 2,
+    "collected": 16
+   },
+   "a3": {
+    "passed": 15,
+    "failed": 7,
+    "collected": 22
+   },
+   "attempts": 3,
+   "kept_tests": 15,
+   "dropped_tests": 7,
+   "charac": "fail",
+   "charac_failing": 11,
+   "charac_first": [
+    "AssertionError: assert 'str' in '<test_charac.TestWithSubValidators.test_repr_shows_class_name_and_validators.<locals>.TestValidator object at 0x107882660>'",
+    "TypeError: 'TestValidator' object is not callable"
+   ],
+   "charac_reaches": false
+  },
+  {
+   "k": 77,
+   "repo": "voluptuous",
+   "rel": "voluptuous/util.py",
+   "dotted": "voluptuous.util",
+   "targets": [
+    "Lower",
+    "Upper"
+   ],
+   "prompt_sha": "1d117ea0bd6b",
+   "a1": {
+    "passed": 27,
+    "failed": 1,
+    "collected": 28
+   },
+   "a2": {
+    "passed": 28,
+    "failed": 0,
+    "collected": 28
+   },
+   "attempts": 2,
+   "kept_tests": 28,
+   "dropped_tests": 0,
+   "charac": "fail",
+   "charac_failing": 8,
+   "charac_first": [
+    "AttributeError: 'int' object has no attribute 'lower'",
+    "assert b'hello' == \"b'hello'\"\n +  where b'hello' = Lower(b'HELLO')"
+   ],
+   "charac_reaches": true
+  },
+  {
+   "k": 78,
+   "repo": "voluptuous",
+   "rel": "voluptuous/validators.py",
+   "dotted": "voluptuous.validators",
+   "targets": [
+    "All"
+   ],
+   "prompt_sha": "8762853f54f5",
+   "a1": {
+    "passed": 14,
+    "failed": 2,
+    "collected": 16
+   },
+   "a2": {
+    "passed": 16,
+    "failed": 0,
+    "collected": 16
+   },
+   "attempts": 2,
+   "kept_tests": 16,
+   "dropped_tests": 0,
+   "charac": "fail",
+   "charac_failing": 13,
+   "charac_first": [
+    "voluptuous.error.MultipleInvalid: Coerce(int, msg=None)",
+    "TypeError: All.__init__() takes from 2 to 3 positional arguments but 4 were given"
+   ],
+   "charac_reaches": true
+  },
+  {
+   "k": 79,
+   "repo": "voluptuous",
+   "rel": "voluptuous/validators.py",
+   "dotted": "voluptuous.validators",
+   "targets": [
+    "Range"
+   ],
+   "prompt_sha": "cee765e713a4",
+   "a1": {
+    "passed": 16,
+    "failed": 0,
+    "collected": 16
+   },
+   "attempts": 1,
+   "kept_tests": 16,
+   "dropped_tests": 0,
+   "charac": "fail",
+   "charac_failing": 3,
+   "charac_first": [
+    "TypeError: '>=' not supported between instances of 'NoneType' and 'int'",
+    "TypeError: '>=' not supported between instances of 'str' and 'int'"
+   ],
+   "charac_reaches": true
+  },
+  {
+   "k": 80,
+   "repo": "voluptuous",
+   "rel": "voluptuous/validators.py",
+   "dotted": "voluptuous.validators",
+   "targets": [
+    "_url_validation",
+    "FqdnUrl",
+    "Url"
+   ],
+   "prompt_sha": "78db7aeb2383",
+   "a1": {
+    "passed": 24,
+    "failed": 1,
+    "collected": 25
+   },
+   "a2": {
+    "passed": 25,
+    "failed": 0,
+    "collected": 25
+   },
+   "attempts": 2,
+   "kept_tests": 25,
+   "dropped_tests": 0,
+   "charac": "fail",
+   "charac_failing": 25,
+   "charac_first": [],
+   "charac_reaches": null
+  }
+ ]
+}

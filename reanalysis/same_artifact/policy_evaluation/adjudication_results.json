@@ -1,0 +1,161 @@
+[
+ {
+  "set": "study",
+  "k": 20,
+  "repo": "boltons",
+  "names": [
+   "iter_find_files"
+  ],
+  "call": "iter_find_files(d, '*.txt', ignored='.#*')",
+  "original": "['a.txt']",
+  "patched": "['.#a.txt', 'a.txt']",
+  "adjudication": "behaviour change"
+ },
+ {
+  "set": "study",
+  "k": 41,
+  "repo": "flask-httpauth",
+  "names": [
+   "verify_password"
+  ],
+  "adjudication": "preserving (argued)",
+  "argument": "flask-httpauth example verify_password: adds an explicit `return None` where the function fell off its end, and an unused `import os`"
+ },
+ {
+  "set": "study",
+  "k": 51,
+  "repo": "funcy",
+  "names": [
+   "get_spec"
+  ],
+  "call": "get_spec(lambda x, y=1: x)",
+  "original": "Spec(max_n=2, names={'y', 'x'}, req_n=1, req_names={'x'}, varkw=False)",
+  "patched": "NameError: name 'inspect' is not defined. Did you forget to import 'inspect'?",
+  "adjudication": "behaviour change"
+ },
+ {
+  "set": "study",
+  "k": 67,
+  "repo": "jmespath",
+  "names": [
+   "_add_cases"
+  ],
+  "call": "_add_cases({'given': {}, 'cases': []}, [], filename='x') (perf script)",
+  "original": "[]",
+  "patched": "TypeError",
+  "adjudication": "behaviour change"
+ },
+ {
+  "set": "study",
+  "k": 149,
+  "repo": "more-itertools",
+  "names": [
+   "random_combination_with_replacement"
+  ],
+  "adjudication": "preserving (argued)",
+  "argument": "more-itertools random_combination_with_replacement: generator variable `i` renamed `_`, a duplicate import of the same `randrange`, docstring reworded (only __doc__ differs)"
+ },
+ {
+  "set": "study",
+  "k": 184,
+  "repo": "sqlparse",
+  "names": [
+   "RightMarginFilter"
+  ],
+  "call": "sqlparse.format('select a, b, c from t', right_margin=20)",
+  "original": "NotImplementedError",
+  "patched": "AttributeError",
+  "adjudication": "behaviour change"
+ },
+ {
+  "set": "study",
+  "k": 199,
+  "repo": "toolz",
+  "names": [
+   "check_valid"
+  ],
+  "adjudication": "preserving (argued)",
+  "argument": "toolz check_valid: unpacked but unused `sigspec` renamed `_`"
+ },
+ {
+  "set": "study",
+  "k": 220,
+  "repo": "validators",
+  "names": [
+   "_mod_check"
+  ],
+  "call": "iban('gb82west12345698765432'), iban('GB82WEST12345698765432')",
+  "original": "False True",
+  "patched": "True True",
+  "adjudication": "behaviour change"
+ },
+ {
+  "set": "study",
+  "k": 227,
+  "repo": "voluptuous",
+  "names": [
+   "main"
+  ],
+  "call": "examples.dataclasses_example.main(), first printed line",
+  "original": "Voluptuous Dataclasses Support Examples",
+  "patched": "Valid user: {'username': 'john_doe', 'email': 'john@example.",
+  "adjudication": "behaviour change"
+ },
+ {
+  "set": "gemma",
+  "k": 7,
+  "repo": "boltons",
+  "names": [
+   "iter_find_files"
+  ],
+  "call": "iter_find_files(<missing directory>, '*.txt')",
+  "original": "[]",
+  "patched": "FileNotFoundError",
+  "adjudication": "behaviour change"
+ },
+ {
+  "set": "gemma",
+  "k": 18,
+  "repo": "funcy",
+  "names": [
+   "get_spec"
+  ],
+  "call": "get_spec(lambda x, y=1: x)",
+  "original": "Spec(max_n=2, names={'y', 'x'}, req_n=1, req_names={'x'}, varkw=False)",
+  "patched": "None",
+  "adjudication": "behaviour change"
+ },
+ {
+  "set": "gemma",
+  "k": 36,
+  "repo": "jmespath",
+  "names": [
+   "_parse_time"
+  ],
+  "adjudication": "preserving (argued)",
+  "argument": "jmespath perf script _parse_time: unused `best` removed; a module-level `from time import time as clock` that no name lookup reaches (the parameter default binds `_clock` at definition time)"
+ },
+ {
+  "set": "gemma",
+  "k": 54,
+  "repo": "more-itertools",
+  "names": [
+   "loops"
+  ],
+  "call": "type(loops(3))",
+  "original": "repeat",
+  "patched": "generator",
+  "adjudication": "behaviour change"
+ },
+ {
+  "set": "gemma",
+  "k": 68,
+  "repo": "toolz",
+  "names": [
+   "check_varargs",
+   "_has_varargs"
+  ],
+  "adjudication": "preserving (argued)",
+  "argument": "toolz check_varargs / _has_varargs: unused `num_pos_only` renamed `_`; `elif any(checks): return None; return False` folded into one conditional expression"
+ }
+]

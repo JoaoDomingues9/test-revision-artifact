@@ -1,0 +1,330 @@
+{
+ "suite_rejections": [
+  17,
+  35,
+  63,
+  64,
+  66,
+  69,
+  75,
+  77,
+  78,
+  79
+ ],
+ "conditions": {
+  "read-original_fb-patched": {
+   "runs": {
+    "run 1": {
+     "candidates": 10,
+     "llm_errors": 0,
+     "first_pass_patched": 0,
+     "last_pass_patched": 2,
+     "last_none": 0,
+     "last_sep_orig_side": 5,
+     "last_sep_patch_side": 4,
+     "kept_fail_other": 4,
+     "pass_k": [
+      77,
+      79
+     ],
+     "pass_repos": [
+      "voluptuous",
+      "voluptuous"
+     ]
+    },
+    "run 2": {
+     "candidates": 10,
+     "llm_errors": 0,
+     "first_pass_patched": 0,
+     "last_pass_patched": 2,
+     "last_none": 1,
+     "last_sep_orig_side": 5,
+     "last_sep_patch_side": 5,
+     "kept_fail_other": 5,
+     "pass_k": [
+      77,
+      79
+     ],
+     "pass_repos": [
+      "voluptuous",
+      "voluptuous"
+     ]
+    },
+    "run 3": {
+     "candidates": 10,
+     "llm_errors": 0,
+     "first_pass_patched": 0,
+     "last_pass_patched": 2,
+     "last_none": 2,
+     "last_sep_orig_side": 3,
+     "last_sep_patch_side": 4,
+     "kept_fail_other": 4,
+     "pass_k": [
+      77,
+      79
+     ],
+     "pass_repos": [
+      "voluptuous",
+      "voluptuous"
+     ]
+    }
+   },
+   "total": {
+    "candidates": 30,
+    "llm_errors": 0,
+    "first_pass_patched": 0,
+    "last_pass_patched": 6,
+    "last_none": 3,
+    "last_sep_orig_side": 13,
+    "last_sep_patch_side": 13,
+    "kept_fail_other": 13,
+    "candidates_passing_at_least_once": 2
+   }
+  },
+  "read-patched_fb-original": {
+   "runs": {
+    "run 1": {
+     "candidates": 10,
+     "llm_errors": 0,
+     "first_pass_patched": 0,
+     "last_pass_patched": 0,
+     "last_none": 1,
+     "last_sep_orig_side": 8,
+     "last_sep_patch_side": 1,
+     "kept_fail_other": 8,
+     "pass_k": [],
+     "pass_repos": []
+    },
+    "run 2": {
+     "candidates": 10,
+     "llm_errors": 0,
+     "first_pass_patched": 0,
+     "last_pass_patched": 0,
+     "last_none": 1,
+     "last_sep_orig_side": 8,
+     "last_sep_patch_side": 1,
+     "kept_fail_other": 8,
+     "pass_k": [],
+     "pass_repos": []
+    },
+    "run 3": {
+     "candidates": 10,
+     "llm_errors": 0,
+     "first_pass_patched": 2,
+     "last_pass_patched": 2,
+     "last_none": 0,
+     "last_sep_orig_side": 7,
+     "last_sep_patch_side": 3,
+     "kept_fail_other": 7,
+     "pass_k": [
+      63,
+      77
+     ],
+     "pass_repos": [
+      "sqlparse",
+      "voluptuous"
+     ]
+    }
+   },
+   "total": {
+    "candidates": 30,
+    "llm_errors": 0,
+    "first_pass_patched": 2,
+    "last_pass_patched": 2,
+    "last_none": 2,
+    "last_sep_orig_side": 23,
+    "last_sep_patch_side": 5,
+    "kept_fail_other": 23,
+    "candidates_passing_at_least_once": 2
+   }
+  },
+  "read-original_fb-original_gemma4-31b": {
+   "runs": {
+    "run 1": {
+     "candidates": 10,
+     "llm_errors": 0,
+     "first_pass_patched": 0,
+     "last_pass_patched": 0,
+     "last_none": 0,
+     "last_sep_orig_side": 10,
+     "last_sep_patch_side": 0,
+     "kept_fail_other": 10,
+     "pass_k": [],
+     "pass_repos": []
+    },
+    "run 2": {
+     "candidates": 10,
+     "llm_errors": 0,
+     "first_pass_patched": 1,
+     "last_pass_patched": 0,
+     "last_none": 0,
+     "last_sep_orig_side": 10,
+     "last_sep_patch_side": 0,
+     "kept_fail_other": 10,
+     "pass_k": [],
+     "pass_repos": []
+    },
+    "run 3": {
+     "candidates": 10,
+     "llm_errors": 0,
+     "first_pass_patched": 1,
+     "last_pass_patched": 0,
+     "last_none": 0,
+     "last_sep_orig_side": 10,
+     "last_sep_patch_side": 0,
+     "kept_fail_other": 10,
+     "pass_k": [],
+     "pass_repos": []
+    }
+   },
+   "total": {
+    "candidates": 30,
+    "llm_errors": 0,
+    "first_pass_patched": 2,
+    "last_pass_patched": 0,
+    "last_none": 0,
+    "last_sep_orig_side": 30,
+    "last_sep_patch_side": 0,
+    "kept_fail_other": 30,
+    "candidates_passing_at_least_once": 0
+   }
+  },
+  "read-patched_fb-patched_gemma4-31b": {
+   "runs": {
+    "run 1": {
+     "candidates": 10,
+     "llm_errors": 0,
+     "first_pass_patched": 5,
+     "last_pass_patched": 9,
+     "last_none": 0,
+     "last_sep_orig_side": 0,
+     "last_sep_patch_side": 9,
+     "kept_fail_other": 9,
+     "pass_k": [
+      17,
+      35,
+      63,
+      64,
+      69,
+      75,
+      77,
+      78,
+      79
+     ],
+     "pass_repos": [
+      "flask-httpauth",
+      "more-itertools",
+      "sqlparse",
+      "sqlparse",
+      "validators",
+      "voluptuous",
+      "voluptuous",
+      "voluptuous",
+      "voluptuous"
+     ]
+    },
+    "run 2": {
+     "candidates": 10,
+     "llm_errors": 0,
+     "first_pass_patched": 5,
+     "last_pass_patched": 8,
+     "last_none": 1,
+     "last_sep_orig_side": 0,
+     "last_sep_patch_side": 7,
+     "kept_fail_other": 7,
+     "pass_k": [
+      17,
+      35,
+      64,
+      69,
+      75,
+      77,
+      78,
+      79
+     ],
+     "pass_repos": [
+      "flask-httpauth",
+      "more-itertools",
+      "sqlparse",
+      "validators",
+      "voluptuous",
+      "voluptuous",
+      "voluptuous",
+      "voluptuous"
+     ]
+    },
+    "run 3": {
+     "candidates": 10,
+     "llm_errors": 0,
+     "first_pass_patched": 5,
+     "last_pass_patched": 8,
+     "last_none": 0,
+     "last_sep_orig_side": 0,
+     "last_sep_patch_side": 9,
+     "kept_fail_other": 9,
+     "pass_k": [
+      17,
+      35,
+      64,
+      69,
+      75,
+      77,
+      78,
+      79
+     ],
+     "pass_repos": [
+      "flask-httpauth",
+      "more-itertools",
+      "sqlparse",
+      "validators",
+      "voluptuous",
+      "voluptuous",
+      "voluptuous",
+      "voluptuous"
+     ]
+    }
+   },
+   "total": {
+    "candidates": 30,
+    "llm_errors": 0,
+    "first_pass_patched": 15,
+    "last_pass_patched": 25,
+    "last_none": 1,
+    "last_sep_orig_side": 0,
+    "last_sep_patch_side": 25,
+    "kept_fail_other": 25,
+    "candidates_passing_at_least_once": 9
+   }
+  }
+ },
+ "controlled_comparison_diagonal": {
+  "original": {
+   "run 1": {
+    "candidates": 10,
+    "last_pass_patched": 0
+   },
+   "run 2": {
+    "candidates": 10,
+    "last_pass_patched": 0
+   },
+   "run 3": {
+    "candidates": 10,
+    "last_pass_patched": 0
+   }
+  },
+  "patched": {
+   "run 1": {
+    "candidates": 10,
+    "last_pass_patched": 6
+   },
+   "run 2": {
+    "candidates": 10,
+    "last_pass_patched": 4
+   },
+   "run 3": {
+    "candidates": 10,
+    "last_pass_patched": 7
+   }
+  }
+ }
+}

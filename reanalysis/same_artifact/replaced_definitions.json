@@ -1,0 +1,685 @@
+[
+ {
+  "k": 0,
+  "repo": "boltons",
+  "agg": "pylint_<ROOT>\\.full_mas_work\\boltons\\boltons\\debugutils.py_101",
+  "replaced_top": [],
+  "replaced_method": []
+ },
+ {
+  "k": 1,
+  "repo": "boltons",
+  "agg": "pylint_<ROOT>\\.full_mas_work\\boltons\\boltons\\fileutils.py_227",
+  "replaced_top": [],
+  "replaced_method": []
+ },
+ {
+  "k": 2,
+  "repo": "boltons",
+  "agg": "pylint_<ROOT>\\.full_mas_work\\boltons\\boltons\\fileutils.py_672",
+  "replaced_top": [],
+  "replaced_method": []
+ },
+ {
+  "k": 3,
+  "repo": "boltons",
+  "agg": "pylint_<ROOT>\\.full_mas_work\\boltons\\boltons\\iterutils.py_1043",
+  "replaced_top": [
+   "default_visit"
+  ],
+  "replaced_method": []
+ },
+ {
+  "k": 4,
+  "repo": "boltons",
+  "agg": "pylint_<ROOT>\\.full_mas_work\\boltons\\boltons\\ecoutils.py_238",
+  "replaced_top": [],
+  "replaced_method": []
+ },
+ {
+  "k": 5,
+  "repo": "boltons",
+  "agg": "pylint_<ROOT>\\.full_mas_work\\boltons\\boltons\\formatutils.py_176",
+  "replaced_top": [
+   "get_format_args"
+  ],
+  "replaced_method": []
+ },
+ {
+  "k": 6,
+  "repo": "boltons",
+  "agg": "pylint_<ROOT>\\.full_mas_work\\boltons\\boltons\\strutils.py_38",
+  "replaced_top": [],
+  "replaced_method": []
+ },
+ {
+  "k": 7,
+  "repo": "boltons",
+  "agg": "pylint_<ROOT>\\.full_mas_work\\boltons\\boltons\\strutils.py_566",
+  "replaced_top": [],
+  "replaced_method": []
+ },
+ {
+  "k": 8,
+  "repo": "boltons",
+  "agg": "pylint_<ROOT>\\.full_mas_work\\boltons\\boltons\\timeutils.py_231",
+  "replaced_top": [
+   "decimal_relative_time",
+   "relative_time"
+  ],
+  "replaced_method": []
+ },
+ {
+  "k": 9,
+  "repo": "boltons",
+  "agg": "pylint_<ROOT>\\.full_mas_work\\boltons\\boltons\\timeutils.py_411",
+  "replaced_top": [
+   "ConstantTZInfo"
+  ],
+  "replaced_method": []
+ },
+ {
+  "k": 10,
+  "repo": "funcy",
+  "agg": "sonarqube_funcy/_inspect.py_53",
+  "replaced_top": [],
+  "replaced_method": []
+ },
+ {
+  "k": 11,
+  "repo": "funcy",
+  "agg": "pylint_<ROOT>\\.full_mas_work\\funcy\\docs\\conf.py_232",
+  "replaced_top": [],
+  "replaced_method": []
+ },
+ {
+  "k": 12,
+  "repo": "funcy",
+  "agg": "pylint_<ROOT>\\.full_mas_work\\funcy\\docs\\conf.py_246",
+  "replaced_top": [],
+  "replaced_method": []
+ },
+ {
+  "k": 13,
+  "repo": "funcy",
+  "agg": "pylint_<ROOT>\\.full_mas_work\\funcy\\funcy\\debug.py_163",
+  "replaced_top": [
+   "log_durations"
+  ],
+  "replaced_method": []
+ },
+ {
+  "k": 14,
+  "repo": "jmespath",
+  "agg": "sonarqube_jmespath/parser.py_179",
+  "replaced_top": [],
+  "replaced_method": []
+ },
+ {
+  "k": 15,
+  "repo": "jmespath",
+  "agg": "sonarqube_jmespath/parser.py_250",
+  "replaced_top": [],
+  "replaced_method": [
+   "Parser._token_nud_current"
+  ]
+ },
+ {
+  "k": 16,
+  "repo": "jmespath",
+  "agg": "pylint_<ROOT>\\.full_mas_work\\jmespath\\perf\\perftest.py_10",
+  "replaced_top": [],
+  "replaced_method": []
+ },
+ {
+  "k": 17,
+  "repo": "more-itertools",
+  "agg": "sonarqube_more_itertools/recipes.py_1422",
+  "replaced_top": [
+   "_running_median_minheap_and_maxheap",
+   "_running_median_minheap_only",
+   "_running_median_windowed",
+   "running_median",
+   "_windowed_running_mean"
+  ],
+  "replaced_method": []
+ },
+ {
+  "k": 18,
+  "repo": "more-itertools",
+  "agg": "sonarqube_more_itertools/more.py_3810",
+  "replaced_top": [
+   "_sample_unweighted",
+   "_sample_weighted",
+   "sample"
+  ],
+  "replaced_method": []
+ },
+ {
+  "k": 19,
+  "repo": "more-itertools",
+  "agg": "sonarqube_more_itertools/more.py_4013",
+  "replaced_top": [
+   "AbortThread"
+  ],
+  "replaced_method": []
+ },
+ {
+  "k": 20,
+  "repo": "more-itertools",
+  "agg": "sonarqube_docs/conf.py_217",
+  "replaced_top": [],
+  "replaced_method": []
+ },
+ {
+  "k": 21,
+  "repo": "more-itertools",
+  "agg": "pylint_<ROOT>\\.full_mas_work\\more-itertools\\more_itertools\\recipes.py_238",
+  "replaced_top": [
+   "all_equal"
+  ],
+  "replaced_method": []
+ },
+ {
+  "k": 22,
+  "repo": "more-itertools",
+  "agg": "pylint_<ROOT>\\.full_mas_work\\more-itertools\\more_itertools\\more.py_2839",
+  "replaced_top": [
+   "consecutive_groups"
+  ],
+  "replaced_method": []
+ },
+ {
+  "k": 23,
+  "repo": "more-itertools",
+  "agg": "pylint_<ROOT>\\.full_mas_work\\more-itertools\\more_itertools\\more.py_1",
+  "replaced_top": [],
+  "replaced_method": []
+ },
+ {
+  "k": 24,
+  "repo": "toolz",
+  "agg": "sonarqube_toolz/itertoolz.py_414",
+  "replaced_top": [
+   "get"
+  ],
+  "replaced_method": []
+ },
+ {
+  "k": 25,
+  "repo": "toolz",
+  "agg": "sonarqube_doc/source/conf.py_186",
+  "replaced_top": [],
+  "replaced_method": []
+ },
+ {
+  "k": 26,
+  "repo": "toolz",
+  "agg": "sonarqube_tlz/_build_tlz.py_33",
+  "replaced_top": [],
+  "replaced_method": []
+ },
+ {
+  "k": 27,
+  "repo": "toolz",
+  "agg": "sonarqube_toolz/functoolz.py_451",
+  "replaced_top": [
+   "memoize"
+  ],
+  "replaced_method": []
+ },
+ {
+  "k": 28,
+  "repo": "toolz",
+  "agg": "pylint_<ROOT>\\.full_mas_work\\toolz\\toolz\\compatibility.py_30",
+  "replaced_top": [],
+  "replaced_method": []
+ },
+ {
+  "k": 29,
+  "repo": "toolz",
+  "agg": "pylint_<ROOT>\\.full_mas_work\\toolz\\toolz\\functoolz.py_153",
+  "replaced_top": [
+   "InstanceProperty"
+  ],
+  "replaced_method": []
+ },
+ {
+  "k": 30,
+  "repo": "toolz",
+  "agg": "pylint_<ROOT>\\.full_mas_work\\toolz\\toolz\\functoolz.py_1",
+  "replaced_top": [],
+  "replaced_method": []
+ },
+ {
+  "k": 31,
+  "repo": "toolz",
+  "agg": "pylint_<ROOT>\\.full_mas_work\\toolz\\toolz\\itertoolz.py_1",
+  "replaced_top": [],
+  "replaced_method": []
+ },
+ {
+  "k": 32,
+  "repo": "apispec",
+  "agg": "pylint_<ROOT>\\.dataset_work\\apispec\\src\\apispec\\ext\\marshmallow\\field_converter.py_236",
+  "replaced_top": [],
+  "replaced_method": []
+ },
+ {
+  "k": 33,
+  "repo": "apispec",
+  "agg": "pylint_<ROOT>\\.dataset_work\\apispec\\src\\apispec\\ext\\marshmallow\\schema_resolver.py_18",
+  "replaced_top": [
+   "SchemaResolver"
+  ],
+  "replaced_method": []
+ },
+ {
+  "k": 34,
+  "repo": "apispec",
+  "agg": "pylint_<ROOT>\\.dataset_work\\apispec\\src\\apispec\\ext\\marshmallow\\field_converter.py_419",
+  "replaced_top": [
+   "FieldConverterMixin"
+  ],
+  "replaced_method": []
+ },
+ {
+  "k": 35,
+  "repo": "flask-httpauth",
+  "agg": "pylint_<ROOT>\\.dataset_work\\flask-httpauth\\src\\flask_httpauth.py_429",
+  "replaced_top": [
+   "HTTPDigestAuth"
+  ],
+  "replaced_method": []
+ },
+ {
+  "k": 36,
+  "repo": "flask-httpauth",
+  "agg": "pylint_<ROOT>\\.dataset_work\\flask-httpauth\\docs\\conf.py_235",
+  "replaced_top": [],
+  "replaced_method": []
+ },
+ {
+  "k": 37,
+  "repo": "flask-httpauth",
+  "agg": "pylint_<ROOT>\\.dataset_work\\flask-httpauth\\docs\\conf.py_221",
+  "replaced_top": [],
+  "replaced_method": []
+ },
+ {
+  "k": 38,
+  "repo": "flask-httpauth",
+  "agg": "pylint_<ROOT>\\.dataset_work\\flask-httpauth\\docs\\conf.py_44",
+  "replaced_top": [],
+  "replaced_method": []
+ },
+ {
+  "k": 39,
+  "repo": "flask-httpauth",
+  "agg": "sonarqube_docs/conf.py_191",
+  "replaced_top": [],
+  "replaced_method": []
+ },
+ {
+  "k": 40,
+  "repo": "flask-httpauth",
+  "agg": "sonarqube_docs/_themes/flask_theme_support.py_21",
+  "replaced_top": [],
+  "replaced_method": []
+ },
+ {
+  "k": 41,
+  "repo": "flask-httpauth",
+  "agg": "sonarqube_examples/token_auth.py_26",
+  "replaced_top": [],
+  "replaced_method": []
+ },
+ {
+  "k": 42,
+  "repo": "flask-httpauth",
+  "agg": "sonarqube_examples/multi_auth.py_28",
+  "replaced_top": [
+   "verify_password"
+  ],
+  "replaced_method": []
+ },
+ {
+  "k": 43,
+  "repo": "flask-httpauth",
+  "agg": "sonarqube_examples/multi_auth.py_20",
+  "replaced_top": [],
+  "replaced_method": []
+ },
+ {
+  "k": 44,
+  "repo": "jsonschema",
+  "agg": "sonarqube_jsonschema/_keywords.py_215",
+  "replaced_top": [
+   "uniqueItems"
+  ],
+  "replaced_method": []
+ },
+ {
+  "k": 45,
+  "repo": "jsonschema",
+  "agg": "sonarqube_jsonschema/_keywords.py_167",
+  "replaced_top": [
+   "maximum"
+  ],
+  "replaced_method": []
+ },
+ {
+  "k": 46,
+  "repo": "jsonschema",
+  "agg": "sonarqube_jsonschema/_legacy_keywords.py_233",
+  "replaced_top": [
+   "recursiveRef"
+  ],
+  "replaced_method": []
+ },
+ {
+  "k": 47,
+  "repo": "jsonschema",
+  "agg": "sonarqube_jsonschema/_keywords.py_196",
+  "replaced_top": [
+   "minItems",
+   "maxItems"
+  ],
+  "replaced_method": []
+ },
+ {
+  "k": 48,
+  "repo": "markdown",
+  "agg": "sonarqube_markdown/extensions/attr_list.py_103",
+  "replaced_top": [
+   "isheader",
+   "AttrListExtension"
+  ],
+  "replaced_method": []
+ },
+ {
+  "k": 49,
+  "repo": "mistune",
+  "agg": "sonarqube_src/mistune/renderers/markdown.py_42",
+  "replaced_top": [],
+  "replaced_method": [
+   "MarkdownRenderer.render_children"
+  ]
+ },
+ {
+  "k": 50,
+  "repo": "mistune",
+  "agg": "sonarqube_src/mistune/toc.py_97",
+  "replaced_top": [
+   "normalize_toc_item"
+  ],
+  "replaced_method": []
+ },
+ {
+  "k": 51,
+  "repo": "mistune",
+  "agg": "pylint_<ROOT>\\.dataset_work\\mistune\\src\\mistune\\plugins\\footnotes.py_114",
+  "replaced_top": [
+   "render_footnote_ref",
+   "render_footnotes",
+   "render_footnote_item"
+  ],
+  "replaced_method": []
+ },
+ {
+  "k": 52,
+  "repo": "python-box",
+  "agg": "pylint_<ROOT>\\.dataset_work\\python-box\\box\\box.py_1",
+  "replaced_top": [],
+  "replaced_method": []
+ },
+ {
+  "k": 53,
+  "repo": "python-box",
+  "agg": "pylint_<ROOT>\\.dataset_work\\python-box\\box\\box.py_1018",
+  "replaced_top": [],
+  "replaced_method": []
+ },
+ {
+  "k": 54,
+  "repo": "python-box",
+  "agg": "pylint_<ROOT>\\.dataset_work\\python-box\\box\\box.py_193",
+  "replaced_top": [
+   "Box"
+  ],
+  "replaced_method": []
+ },
+ {
+  "k": 55,
+  "repo": "python-box",
+  "agg": "pylint_<ROOT>\\.dataset_work\\python-box\\box\\from_file.py_5",
+  "replaced_top": [],
+  "replaced_method": []
+ },
+ {
+  "k": 56,
+  "repo": "python-box",
+  "agg": "pylint_<ROOT>\\.dataset_work\\python-box\\box\\box_list.py_381",
+  "replaced_top": [
+   "BoxList"
+  ],
+  "replaced_method": []
+ },
+ {
+  "k": 57,
+  "repo": "python-box",
+  "agg": "pylint_<ROOT>\\.dataset_work\\python-box\\box\\box_list.py_324",
+  "replaced_top": [
+   "BoxList"
+  ],
+  "replaced_method": []
+ },
+ {
+  "k": 58,
+  "repo": "python-box",
+  "agg": "sonarqube_box/box.py_425",
+  "replaced_top": [],
+  "replaced_method": []
+ },
+ {
+  "k": 59,
+  "repo": "python-box",
+  "agg": "sonarqube_box/box.py_242",
+  "replaced_top": [
+   "Box"
+  ],
+  "replaced_method": []
+ },
+ {
+  "k": 60,
+  "repo": "python-box",
+  "agg": "sonarqube_test/common.py_44",
+  "replaced_top": [],
+  "replaced_method": []
+ },
+ {
+  "k": 61,
+  "repo": "python-box",
+  "agg": "sonarqube_box/box_list.py_63",
+  "replaced_top": [
+   "BoxList"
+  ],
+  "replaced_method": []
+ },
+ {
+  "k": 62,
+  "repo": "python-box",
+  "agg": "sonarqube_setup.py_70",
+  "replaced_top": [],
+  "replaced_method": []
+ },
+ {
+  "k": 63,
+  "repo": "sqlparse",
+  "agg": "pylint_<ROOT>\\.dataset_work\\sqlparse\\sqlparse\\filters\\reindent.py_221",
+  "replaced_top": [
+   "ReindentFilter"
+  ],
+  "replaced_method": []
+ },
+ {
+  "k": 64,
+  "repo": "sqlparse",
+  "agg": "pylint_<ROOT>\\.dataset_work\\sqlparse\\sqlparse\\filters\\others.py_55",
+  "replaced_top": [
+   "StripCommentsFilter",
+   "StripWhitespaceFilter"
+  ],
+  "replaced_method": []
+ },
+ {
+  "k": 65,
+  "repo": "sqlparse",
+  "agg": "sonarqube_sqlparse/utils.py_21",
+  "replaced_top": [],
+  "replaced_method": []
+ },
+ {
+  "k": 66,
+  "repo": "sqlparse",
+  "agg": "sonarqube_sqlparse/filters/others.py_18",
+  "replaced_top": [
+   "StripCommentsFilter"
+  ],
+  "replaced_method": []
+ },
+ {
+  "k": 67,
+  "repo": "validators",
+  "agg": "sonarqube_src/validators/i18n/fi.py_14",
+  "replaced_top": [
+   "_business_id_pattern",
+   "_ssn_pattern"
+  ],
+  "replaced_method": []
+ },
+ {
+  "k": 68,
+  "repo": "validators",
+  "agg": "sonarqube_src/validators/country.py_222",
+  "replaced_top": [],
+  "replaced_method": []
+ },
+ {
+  "k": 69,
+  "repo": "validators",
+  "agg": "sonarqube_src/validators/i18n/ind.py_47",
+  "replaced_top": [
+   "ind_pan"
+  ],
+  "replaced_method": []
+ },
+ {
+  "k": 70,
+  "repo": "voluptuous",
+  "agg": "sonarqube_voluptuous/validators.py_357",
+  "replaced_top": [],
+  "replaced_method": []
+ },
+ {
+  "k": 71,
+  "repo": "voluptuous",
+  "agg": "pylint_<ROOT>\\.dataset_work\\voluptuous\\voluptuous\\schema_builder.py_1",
+  "replaced_top": [],
+  "replaced_method": []
+ },
+ {
+  "k": 72,
+  "repo": "voluptuous",
+  "agg": "pylint_<ROOT>\\.dataset_work\\voluptuous\\voluptuous\\validators.py_652",
+  "replaced_top": [
+   "Range"
+  ],
+  "replaced_method": []
+ },
+ {
+  "k": 73,
+  "repo": "voluptuous",
+  "agg": "pylint_<ROOT>\\.dataset_work\\voluptuous\\voluptuous\\validators.py_1",
+  "replaced_top": [],
+  "replaced_method": []
+ },
+ {
+  "k": 74,
+  "repo": "voluptuous",
+  "agg": "pylint_<ROOT>\\.dataset_work\\voluptuous\\voluptuous\\schema_builder.py_1180",
+  "replaced_top": [
+   "Inclusive"
+  ],
+  "replaced_method": []
+ },
+ {
+  "k": 75,
+  "repo": "voluptuous",
+  "agg": "pylint_<ROOT>\\.dataset_work\\voluptuous\\voluptuous\\validators.py_245",
+  "replaced_top": [
+   "_WithSubValidators"
+  ],
+  "replaced_method": []
+ },
+ {
+  "k": 76,
+  "repo": "voluptuous",
+  "agg": "pylint_<ROOT>\\.dataset_work\\voluptuous\\voluptuous\\validators.py_41",
+  "replaced_top": [],
+  "replaced_method": []
+ },
+ {
+  "k": 77,
+  "repo": "voluptuous",
+  "agg": "pylint_<ROOT>\\.dataset_work\\voluptuous\\voluptuous\\util.py_5",
+  "replaced_top": [
+   "Lower",
+   "Upper"
+  ],
+  "replaced_method": []
+ },
+ {
+  "k": 78,
+  "repo": "voluptuous",
+  "agg": "sonarqube_voluptuous/validators.py_1053",
+  "replaced_top": [
+   "All"
+  ],
+  "replaced_method": []
+ },
+ {
+  "k": 79,
+  "repo": "voluptuous",
+  "agg": "sonarqube_voluptuous/validators.py_666",
+  "replaced_top": [
+   "Range"
+  ],
+  "replaced_method": []
+ },
+ {
+  "k": 80,
+  "repo": "voluptuous",
+  "agg": "sonarqube_voluptuous/validators.py_530",
+  "replaced_top": [
+   "_url_validation",
+   "FqdnUrl",
+   "Url"
+  ],
+  "replaced_method": []
+ },
+ {
+  "k": 81,
+  "repo": "voluptuous",
+  "agg": "sonarqube_examples/dataclasses_example.py_83",
+  "replaced_top": [],
+  "replaced_method": []
+ },
+ {
+  "k": 82,
+  "repo": "webargs",
+  "agg": "pylint_<ROOT>\\.dataset_work\\webargs\\examples\\falcon_example.py_64",
+  "replaced_top": [],
+  "replaced_method": []
+ }
+]

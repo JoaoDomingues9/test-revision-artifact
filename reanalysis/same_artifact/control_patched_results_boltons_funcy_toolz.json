@@ -1,0 +1,299 @@
+{
+ "model": "qwen3-coder-next:q8_0",
+ "options": {
+  "temperature": 0.2,
+  "num_predict": 8192,
+  "seed": 7
+ },
+ "attempts": 3,
+ "reference": "patched",
+ "system": "You write pytest characterisation tests for existing Python code. A characterisation test records what the code does now, so that any change in observable behaviour makes a test fail.",
+ "prompt": "Module `{dotted}` (file `{rel}`) contains the definitions below.\n\nWrite one pytest test file that characterises their CURRENT observable behaviour, so that a\nchange to that behaviour would make a test fail. Requirements:\n- import the code under test from `{dotted}`; never copy, redefine, or mock it;\n- use only pytest and the standard library;\n- cover typical inputs, edge cases, and error behaviour (exceptions and their types);\n- assert concrete expected values that the current code produces.\nReturn only the test file, in a single ```python block.\n\n```python\n{code}\n```",
+ "fix": "Running your test file against the unmodified module gave these failures:\n\n{fails}\n\nThe code is correct by definition: characterisation tests must match what it does now.\nReturn the complete corrected test file in a single ```python block.",
+ "rows": [
+  {
+   "k": 3,
+   "repo": "boltons",
+   "ref": "patched",
+   "targets": [
+    "default_visit"
+   ],
+   "module_imports": true,
+   "suite": "pass",
+   "code_sha": "9db67662f7fb",
+   "attempts": 1,
+   "a1": {
+    "collected": 9,
+    "passed": 9,
+    "failed": 0
+   },
+   "final_file_parses": true,
+   "unfiltered": {
+    "original": {
+     "collected": 9,
+     "passed": 9,
+     "failed": 0
+    },
+    "patched": {
+     "collected": 9,
+     "passed": 9,
+     "failed": 0
+    }
+   },
+   "verdict_unfiltered_patched": "pass",
+   "kept": 9,
+   "dropped": 0,
+   "kept_ids": [
+    "test_charac.TestDefaultVisit::test_basic_tuple_input",
+    "test_charac.TestDefaultVisit::test_complex_value",
+    "test_charac.TestDefaultVisit::test_empty_path",
+    "test_charac.TestDefaultVisit::test_function_is_idempotent_for_return_value",
+    "test_charac.TestDefaultVisit::test_key_as_various_types",
+    "test_charac.TestDefaultVisit::test_none_value",
+    "test_charac.TestDefaultVisit::test_path_mutation_does_not_affect_result",
+    "test_charac.TestDefaultVisit::test_path_with_multiple_elements",
+    "test_charac.TestDefaultVisit::test_single_element_path"
+   ],
+   "dropped_ids": [],
+   "kept_failing_on_other": 0,
+   "kept_failing_on_other_ids": [],
+   "verdict_kept_other": "pass",
+   "kept_reach_patched": false
+  },
+  {
+   "k": 5,
+   "repo": "boltons",
+   "ref": "patched",
+   "targets": [
+    "get_format_args"
+   ],
+   "module_imports": true,
+   "suite": "pass",
+   "code_sha": "5b4a7c8ea209",
+   "attempts": 3,
+   "a1": {
+    "collected": 24,
+    "passed": 13,
+    "failed": 11
+   },
+   "a2": {
+    "collected": 23,
+    "passed": 19,
+    "failed": 4
+   },
+   "a3": {
+    "collected": 23,
+    "passed": 23,
+    "failed": 0
+   },
+   "final_file_parses": true,
+   "unfiltered": {
+    "original": {
+     "collected": 23,
+     "passed": 23,
+     "failed": 0
+    },
+    "patched": {
+     "collected": 23,
+     "passed": 23,
+     "failed": 0
+    }
+   },
+   "verdict_unfiltered_patched": "pass",
+   "kept": 23,
+   "dropped": 0,
+   "kept_ids": [
+    "test_charac.TestGetFormatArgs::test_compound_format_arg_raises_error",
+    "test_charac.TestGetFormatArgs::test_compound_format_arg_with_index_raises_error",
+    "test_charac.TestGetFormatArgs::test_conversion_specifiers_ignored",
+    "test_charac.TestGetFormatArgs::test_empty_format_field_raises_error",
+    "test_charac.TestGetFormatArgs::test_empty_string",
+    "test_charac.TestGetFormatArgs::test_escaped_braces_no_args",
+    "test_charac.TestGetFormatArgs::test_escaped_braces_with_format_field",
+    "test_charac.TestGetFormatArgs::test_explicit_positional_arg",
+    "test_charac.TestGetFormatArgs::test_format_field_with_whitespace_in_spec",
+    "test_charac.TestGetFormatArgs::test_format_spec_with_multiple_chars",
+    "test_charac.TestGetFormatArgs::test_format_type_char_mapping",
+    "test_charac.TestGetFormatArgs::test_keyword_args_with_format_spec",
+    "test_charac.TestGetFormatArgs::test_mixed_positional_and_keyword_args",
+    "test_charac.TestGetFormatArgs::test_multiple_explicit_positional_args",
+    "test_charac.TestGetFormatArgs::test_multiple_keyword_args",
+    "test_charac.TestGetFormatArgs::test_negative_positional_index_works",
+    "test_charac.TestGetFormatArgs::test_no_format_fields",
+    "test_charac.TestGetFormatArgs::test_non_digit_keyword_arg",
+    "test_charac.TestGetFormatArgs::test_positional_args_with_conversion_and_format_spec_ignored",
+    "test_charac.TestGetFormatArgs::test_positional_args_with_conversion_ignored",
+    "test_charac.TestGetFormatArgs::test_positional_args_with_format_spec",
+    "test_charac.TestGetFormatArgs::test_repeated_args_not_duplicated",
+    "test_charac.TestGetFormatArgs::test_single_keyword_arg"
+   ],
+   "dropped_ids": [],
+   "kept_failing_on_other": 0,
+   "kept_failing_on_other_ids": [],
+   "verdict_kept_other": "pass",
+   "kept_reach_patched": true
+  },
+  {
+   "k": 9,
+   "repo": "boltons",
+   "ref": "patched",
+   "targets": [
+    "ConstantTZInfo"
+   ],
+   "module_imports": false,
+   "suite": "fail",
+   "code_sha": "98a42907ceda",
+   "attempts": 3,
+   "a1": {
+    "collected": 1,
+    "passed": 0,
+    "failed": 1
+   },
+   "a2": {
+    "collected": 0,
+    "passed": 0,
+    "failed": 0
+   },
+   "a3": {
+    "collected": 0,
+    "passed": 0,
+    "failed": 0
+   },
+   "final_file_parses": true,
+   "unfiltered": {
+    "original": {
+     "collected": 0,
+     "passed": 0,
+     "failed": 0
+    },
+    "patched": {
+     "collected": 0,
+     "passed": 0,
+     "failed": 0
+    }
+   },
+   "verdict_unfiltered_patched": "fail",
+   "kept": 0,
+   "dropped": 0,
+   "kept_ids": [],
+   "dropped_ids": [],
+   "verdict_kept_other": "unavailable"
+  },
+  {
+   "k": 13,
+   "repo": "funcy",
+   "ref": "patched",
+   "targets": [
+    "log_durations"
+   ],
+   "module_imports": false,
+   "suite": "fail",
+   "code_sha": "0556c17ed1d7",
+   "attempts": 3,
+   "a1": {
+    "collected": 1,
+    "passed": 0,
+    "failed": 1
+   },
+   "a2": {
+    "collected": 1,
+    "passed": 0,
+    "failed": 1
+   },
+   "a3": {
+    "collected": 1,
+    "passed": 0,
+    "failed": 1
+   },
+   "final_file_parses": true,
+   "unfiltered": {
+    "original": {
+     "collected": 21,
+     "passed": 17,
+     "failed": 4
+    },
+    "patched": {
+     "collected": 1,
+     "passed": 0,
+     "failed": 1
+    }
+   },
+   "verdict_unfiltered_patched": "fail",
+   "kept": 0,
+   "dropped": 1,
+   "kept_ids": [],
+   "dropped_ids": [
+    "::test_charac"
+   ],
+   "verdict_kept_other": "unavailable"
+  },
+  {
+   "k": 29,
+   "repo": "toolz",
+   "ref": "patched",
+   "targets": [
+    "InstanceProperty"
+   ],
+   "module_imports": true,
+   "suite": "pass",
+   "code_sha": "cd21cc9e7b1f",
+   "attempts": 3,
+   "a1": {
+    "collected": 15,
+    "passed": 2,
+    "failed": 13
+   },
+   "a2": {
+    "collected": 15,
+    "passed": 13,
+    "failed": 2
+   },
+   "a3": {
+    "collected": 17,
+    "passed": 8,
+    "failed": 9
+   },
+   "final_file_parses": true,
+   "unfiltered": {
+    "original": {
+     "collected": 17,
+     "passed": 8,
+     "failed": 9
+    },
+    "patched": {
+     "collected": 17,
+     "passed": 8,
+     "failed": 9
+    }
+   },
+   "verdict_unfiltered_patched": "fail",
+   "kept": 8,
+   "dropped": 9,
+   "kept_ids": [
+    "test_charac.TestInstanceProperty::test_instanceproperty_default_classval_is_none",
+    "test_charac.TestInstanceProperty::test_instanceproperty_descriptor_protocol",
+    "test_charac.TestInstanceProperty::test_instanceproperty_reduce_method",
+    "test_charac.TestInstanceProperty::test_instanceproperty_with_complex_classval",
+    "test_charac.TestInstanceProperty::test_instanceproperty_with_deleter_descriptor",
+    "test_charac.TestInstanceProperty::test_instanceproperty_with_none_classval",
+    "test_charac.TestInstanceProperty::test_instanceproperty_with_setter_descriptor",
+    "test_charac.TestInstanceProperty::test_instanceproperty_works_as_decorator"
+   ],
+   "dropped_ids": [
+    "test_charac.TestInstanceProperty::test_instanceproperty_classval_with_various_types",
+    "test_charac.TestInstanceProperty::test_instanceproperty_docstring_preservation_descriptor",
+    "test_charac.TestInstanceProperty::test_instanceproperty_inheritance_behavior",
+    "test_charac.TestInstanceProperty::test_instanceproperty_preserves_docstring",
+    "test_charac.TestInstanceProperty::test_instanceproperty_returns_classval_on_class_access",
+    "test_charac.TestInstanceProperty::test_instanceproperty_returns_instance_value_on_instance_access",
+    "test_charac.TestInstanceProperty::test_instanceproperty_with_custom_classval",
+    "test_charac.TestInstanceProperty::test_instanceproperty_with_deleter",
+    "test_charac.TestInstanceProperty::test_instanceproperty_with_setter_stores_value"
+   ],
+   "kept_failing_on_other": 0,
+   "kept_failing_on_other_ids": [],
+   "verdict_kept_other": "pass",
+   "kept_reach_patched": true
+  }
+ ]
+}

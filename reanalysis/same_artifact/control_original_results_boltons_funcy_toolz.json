@@ -1,0 +1,354 @@
+{
+ "model": "qwen3-coder-next:q8_0",
+ "options": {
+  "temperature": 0.2,
+  "num_predict": 8192,
+  "seed": 7
+ },
+ "attempts": 3,
+ "reference": "original",
+ "system": "You write pytest characterisation tests for existing Python code. A characterisation test records what the code does now, so that any change in observable behaviour makes a test fail.",
+ "prompt": "Module `{dotted}` (file `{rel}`) contains the definitions below.\n\nWrite one pytest test file that characterises their CURRENT observable behaviour, so that a\nchange to that behaviour would make a test fail. Requirements:\n- import the code under test from `{dotted}`; never copy, redefine, or mock it;\n- use only pytest and the standard library;\n- cover typical inputs, edge cases, and error behaviour (exceptions and their types);\n- assert concrete expected values that the current code produces.\nReturn only the test file, in a single ```python block.\n\n```python\n{code}\n```",
+ "fix": "Running your test file against the unmodified module gave these failures:\n\n{fails}\n\nThe code is correct by definition: characterisation tests must match what it does now.\nReturn the complete corrected test file in a single ```python block.",
+ "rows": [
+  {
+   "k": 3,
+   "repo": "boltons",
+   "ref": "original",
+   "targets": [
+    "default_visit"
+   ],
+   "module_imports": true,
+   "suite": "pass",
+   "code_sha": "1669b763a12f",
+   "attempts": 2,
+   "a1": {
+    "collected": 33,
+    "passed": 1,
+    "failed": 30
+   },
+   "a2": {
+    "collected": 20,
+    "passed": 20,
+    "failed": 0
+   },
+   "final_file_parses": true,
+   "unfiltered": {
+    "original": {
+     "collected": 20,
+     "passed": 20,
+     "failed": 0
+    },
+    "patched": {
+     "collected": 20,
+     "passed": 20,
+     "failed": 0
+    }
+   },
+   "verdict_unfiltered_patched": "pass",
+   "kept": 20,
+   "dropped": 0,
+   "kept_ids": [
+    "test_charac.TestIterutils::test_default_visit_consistency",
+    "test_charac.TestIterutils::test_default_visit_function_exists",
+    "test_charac.TestIterutils::test_default_visit_returns_key_value_tuple",
+    "test_charac.TestIterutils::test_default_visit_returns_tuple",
+    "test_charac.TestIterutils::test_default_visit_with_boolean_value",
+    "test_charac.TestIterutils::test_default_visit_with_bytes_value",
+    "test_charac.TestIterutils::test_default_visit_with_callable_value",
+    "test_charac.TestIterutils::test_default_visit_with_complex_path",
+    "test_charac.TestIterutils::test_default_visit_with_dict_value",
+    "test_charac.TestIterutils::test_default_visit_with_emoji_key",
+    "test_charac.TestIterutils::test_default_visit_with_empty_string",
+    "test_charac.TestIterutils::test_default_visit_with_frozenset_value",
+    "test_charac.TestIterutils::test_default_visit_with_integer_key",
+    "test_charac.TestIterutils::test_default_visit_with_list_value",
+    "test_charac.TestIterutils::test_default_visit_with_none_key",
+    "test_charac.TestIterutils::test_default_visit_with_none_values",
+    "test_charac.TestIterutils::test_default_visit_with_numeric_types",
+    "test_charac.TestIterutils::test_default_visit_with_special_characters_in_key",
+    "test_charac.TestIterutils::test_default_visit_with_tuple_key",
+    "test_charac.TestIterutils::test_default_visit_with_unicode_key"
+   ],
+   "dropped_ids": [],
+   "kept_failing_on_other": 0,
+   "kept_failing_on_other_ids": [],
+   "verdict_kept_other": "pass",
+   "kept_reach_patched": false
+  },
+  {
+   "k": 5,
+   "repo": "boltons",
+   "ref": "original",
+   "targets": [
+    "get_format_args"
+   ],
+   "module_imports": true,
+   "suite": "pass",
+   "code_sha": "8516e1daaab9",
+   "attempts": 3,
+   "a1": {
+    "collected": 18,
+    "passed": 16,
+    "failed": 2
+   },
+   "a2": {
+    "collected": 18,
+    "passed": 16,
+    "failed": 2
+   },
+   "a3": {
+    "collected": 18,
+    "passed": 18,
+    "failed": 0
+   },
+   "final_file_parses": true,
+   "unfiltered": {
+    "original": {
+     "collected": 18,
+     "passed": 18,
+     "failed": 0
+    },
+    "patched": {
+     "collected": 18,
+     "passed": 16,
+     "failed": 2
+    }
+   },
+   "verdict_unfiltered_patched": "fail",
+   "kept": 18,
+   "dropped": 0,
+   "kept_ids": [
+    "test_charac.TestGetFormatArgs::test_anonymous_positional_argument_raises_error",
+    "test_charac.TestGetFormatArgs::test_attribute_access_raises_error",
+    "test_charac.TestGetFormatArgs::test_basic_named_with_type_specifier",
+    "test_charac.TestGetFormatArgs::test_basic_positional_with_type_specifier",
+    "test_charac.TestGetFormatArgs::test_complex_format_string",
+    "test_charac.TestGetFormatArgs::test_default_string_type",
+    "test_charac.TestGetFormatArgs::test_empty_format_string",
+    "test_charac.TestGetFormatArgs::test_format_spec_with_nested_format_string",
+    "test_charac.TestGetFormatArgs::test_format_spec_with_positional_reference",
+    "test_charac.TestGetFormatArgs::test_index_access_raises_error",
+    "test_charac.TestGetFormatArgs::test_mixed_positional_and_named",
+    "test_charac.TestGetFormatArgs::test_multiple_named_args",
+    "test_charac.TestGetFormatArgs::test_multiple_positional_args",
+    "test_charac.TestGetFormatArgs::test_no_format_args",
+    "test_charac.TestGetFormatArgs::test_repeated_argument_with_different_types",
+    "test_charac.TestGetFormatArgs::test_repeated_argument_with_same_type",
+    "test_charac.TestGetFormatArgs::test_type_map_coverage",
+    "test_charac.TestGetFormatArgs::test_various_type_specifiers"
+   ],
+   "dropped_ids": [],
+   "kept_failing_on_other": 2,
+   "kept_failing_on_other_ids": [
+    "test_charac.TestGetFormatArgs::test_format_spec_with_nested_format_string",
+    "test_charac.TestGetFormatArgs::test_format_spec_with_positional_reference"
+   ],
+   "verdict_kept_other": "fail",
+   "kept_reach_patched": true
+  },
+  {
+   "k": 9,
+   "repo": "boltons",
+   "ref": "original",
+   "targets": [
+    "ConstantTZInfo"
+   ],
+   "module_imports": false,
+   "suite": "fail",
+   "code_sha": "cf446ecaf2a0",
+   "attempts": 1,
+   "a1": {
+    "collected": 15,
+    "passed": 15,
+    "failed": 0
+   },
+   "final_file_parses": true,
+   "unfiltered": {
+    "original": {
+     "collected": 15,
+     "passed": 15,
+     "failed": 0
+    },
+    "patched": {
+     "collected": 1,
+     "passed": 0,
+     "failed": 1
+    }
+   },
+   "verdict_unfiltered_patched": "fail",
+   "kept": 15,
+   "dropped": 0,
+   "kept_ids": [
+    "test_charac.TestConstantTZInfo::test_custom_initialization",
+    "test_charac.TestConstantTZInfo::test_default_initialization",
+    "test_charac.TestConstantTZInfo::test_dst_method_returns_zero",
+    "test_charac.TestConstantTZInfo::test_fractional_hours_offset",
+    "test_charac.TestConstantTZInfo::test_large_negative_offset",
+    "test_charac.TestConstantTZInfo::test_large_positive_offset",
+    "test_charac.TestConstantTZInfo::test_negative_offset",
+    "test_charac.TestConstantTZInfo::test_offset_property_matches_stored_offset",
+    "test_charac.TestConstantTZInfo::test_offset_with_microseconds",
+    "test_charac.TestConstantTZInfo::test_offset_with_seconds_only",
+    "test_charac.TestConstantTZInfo::test_repr_with_custom_values",
+    "test_charac.TestConstantTZInfo::test_repr_with_default_values",
+    "test_charac.TestConstantTZInfo::test_tzname_method_returns_name",
+    "test_charac.TestConstantTZInfo::test_utcoffset_method_returns_offset",
+    "test_charac.TestConstantTZInfo::test_zero_offset"
+   ],
+   "dropped_ids": [],
+   "kept_failing_on_other": 15,
+   "kept_failing_on_other_ids": [
+    "test_charac.TestConstantTZInfo::test_custom_initialization",
+    "test_charac.TestConstantTZInfo::test_default_initialization",
+    "test_charac.TestConstantTZInfo::test_dst_method_returns_zero",
+    "test_charac.TestConstantTZInfo::test_fractional_hours_offset",
+    "test_charac.TestConstantTZInfo::test_large_negative_offset",
+    "test_charac.TestConstantTZInfo::test_large_positive_offset",
+    "test_charac.TestConstantTZInfo::test_negative_offset",
+    "test_charac.TestConstantTZInfo::test_offset_property_matches_stored_offset",
+    "test_charac.TestConstantTZInfo::test_offset_with_microseconds",
+    "test_charac.TestConstantTZInfo::test_offset_with_seconds_only",
+    "test_charac.TestConstantTZInfo::test_repr_with_custom_values",
+    "test_charac.TestConstantTZInfo::test_repr_with_default_values",
+    "test_charac.TestConstantTZInfo::test_tzname_method_returns_name",
+    "test_charac.TestConstantTZInfo::test_utcoffset_method_returns_offset",
+    "test_charac.TestConstantTZInfo::test_zero_offset"
+   ],
+   "verdict_kept_other": "fail"
+  },
+  {
+   "k": 13,
+   "repo": "funcy",
+   "ref": "original",
+   "targets": [
+    "log_durations"
+   ],
+   "module_imports": false,
+   "suite": "fail",
+   "code_sha": "d40635df27ca",
+   "attempts": 2,
+   "a1": {
+    "collected": 12,
+    "passed": 11,
+    "failed": 1
+   },
+   "a2": {
+    "collected": 14,
+    "passed": 14,
+    "failed": 0
+   },
+   "final_file_parses": true,
+   "unfiltered": {
+    "original": {
+     "collected": 14,
+     "passed": 13,
+     "failed": 1
+    },
+    "patched": {
+     "collected": 1,
+     "passed": 0,
+     "failed": 1
+    }
+   },
+   "verdict_unfiltered_patched": "fail",
+   "kept": 13,
+   "dropped": 1,
+   "kept_ids": [
+    "test_charac.TestLogDurations::test_auto_unit_behavior",
+    "test_charac.TestLogDurations::test_custom_label",
+    "test_charac.TestLogDurations::test_default_label_format",
+    "test_charac.TestLogDurations::test_different_time_units",
+    "test_charac.TestLogDurations::test_exception_handling_preserves_exception",
+    "test_charac.TestLogDurations::test_function_decorator_usage",
+    "test_charac.TestLogDurations::test_invalid_time_unit_raises_error",
+    "test_charac.TestLogDurations::test_label_with_default_format",
+    "test_charac.TestLogDurations::test_no_label_in_output_when_label_is_none",
+    "test_charac.TestLogDurations::test_repr_len_parameter",
+    "test_charac.TestLogDurations::test_threshold_allows_output_above_threshold",
+    "test_charac.TestLogDurations::test_threshold_blocks_output_below_threshold",
+    "test_charac.TestLogDurations::test_threshold_zero_allows_all_output"
+   ],
+   "dropped_ids": [
+    "test_charac.TestLogDurations::test_basic_context_manager_usage"
+   ],
+   "kept_failing_on_other": 13,
+   "kept_failing_on_other_ids": [
+    "test_charac.TestLogDurations::test_auto_unit_behavior",
+    "test_charac.TestLogDurations::test_custom_label",
+    "test_charac.TestLogDurations::test_default_label_format",
+    "test_charac.TestLogDurations::test_different_time_units",
+    "test_charac.TestLogDurations::test_exception_handling_preserves_exception",
+    "test_charac.TestLogDurations::test_function_decorator_usage",
+    "test_charac.TestLogDurations::test_invalid_time_unit_raises_error",
+    "test_charac.TestLogDurations::test_label_with_default_format",
+    "test_charac.TestLogDurations::test_no_label_in_output_when_label_is_none",
+    "test_charac.TestLogDurations::test_repr_len_parameter",
+    "test_charac.TestLogDurations::test_threshold_allows_output_above_threshold",
+    "test_charac.TestLogDurations::test_threshold_blocks_output_below_threshold",
+    "test_charac.TestLogDurations::test_threshold_zero_allows_all_output"
+   ],
+   "verdict_kept_other": "fail"
+  },
+  {
+   "k": 29,
+   "repo": "toolz",
+   "ref": "original",
+   "targets": [
+    "InstanceProperty"
+   ],
+   "module_imports": true,
+   "suite": "pass",
+   "code_sha": "210d2f995607",
+   "attempts": 2,
+   "a1": {
+    "collected": 14,
+    "passed": 7,
+    "failed": 7
+   },
+   "a2": {
+    "collected": 15,
+    "passed": 15,
+    "failed": 0
+   },
+   "final_file_parses": true,
+   "unfiltered": {
+    "original": {
+     "collected": 15,
+     "passed": 15,
+     "failed": 0
+    },
+    "patched": {
+     "collected": 15,
+     "passed": 15,
+     "failed": 0
+    }
+   },
+   "verdict_unfiltered_patched": "pass",
+   "kept": 15,
+   "dropped": 0,
+   "kept_ids": [
+    "test_charac.TestInstanceProperty::test_instanceproperty_as_descriptor_on_class_returns_classval",
+    "test_charac.TestInstanceProperty::test_instanceproperty_as_descriptor_on_instance",
+    "test_charac.TestInstanceProperty::test_instanceproperty_classval_with_setter_and_deleter",
+    "test_charac.TestInstanceProperty::test_instanceproperty_default_classval_is_none",
+    "test_charac.TestInstanceProperty::test_instanceproperty_docstring_via_fget",
+    "test_charac.TestInstanceProperty::test_instanceproperty_explicit_doc_parameter",
+    "test_charac.TestInstanceProperty::test_instanceproperty_inheritance_behavior",
+    "test_charac.TestInstanceProperty::test_instanceproperty_is_property_subclass",
+    "test_charac.TestInstanceProperty::test_instanceproperty_multiple_instances_independence",
+    "test_charac.TestInstanceProperty::test_instanceproperty_no_getter_on_instance_raises_attribute_error",
+    "test_charac.TestInstanceProperty::test_instanceproperty_reduce_method",
+    "test_charac.TestInstanceProperty::test_instanceproperty_reduce_with_all_parameters",
+    "test_charac.TestInstanceProperty::test_instanceproperty_various_classval_types",
+    "test_charac.TestInstanceProperty::test_instanceproperty_with_deleter_on_instance",
+    "test_charac.TestInstanceProperty::test_instanceproperty_with_setter_on_instance"
+   ],
+   "dropped_ids": [],
+   "kept_failing_on_other": 0,
+   "kept_failing_on_other_ids": [],
+   "verdict_kept_other": "pass",
+   "kept_reach_patched": true
+  }
+ ]
+}

@@ -1,0 +1,1318 @@
+{
+ "model": "gemma4:31b",
+ "think": "0",
+ "options": {
+  "temperature": 0.2,
+  "num_predict": 8192,
+  "seed": 7
+ },
+ "attempts": 3,
+ "read": "original",
+ "fb": "original",
+ "reuse_first": false,
+ "system": "You write pytest characterisation tests for existing Python code. A characterisation test records what the code does now, so that any change in observable behaviour makes a test fail.",
+ "prompt": "Module `{dotted}` (file `{rel}`) contains the definitions below.\n\nWrite one pytest test file that characterises their CURRENT observable behaviour, so that a\nchange to that behaviour would make a test fail. Requirements:\n- import the code under test from `{dotted}`; never copy, redefine, or mock it;\n- use only pytest and the standard library;\n- cover typical inputs, edge cases, and error behaviour (exceptions and their types);\n- assert concrete expected values that the current code produces.\nReturn only the test file, in a single ```python block.\n\n```python\n{code}\n```",
+ "fix": "Running your test file against the unmodified module gave these failures:\n\n{fails}\n\nThe code is correct by definition: characterisation tests must match what it does now.\nReturn the complete corrected test file in a single ```python block.",
+ "rows": [
+  {
+   "k": 17,
+   "repo": "more-itertools",
+   "read": "original",
+   "fb": "original",
+   "model": "gemma4:31b",
+   "targets": [
+    "_running_median_minheap_and_maxheap",
+    "_running_median_minheap_only",
+    "_running_median_windowed",
+    "running_median",
+    "_windowed_running_mean"
+   ],
+   "suite": "fail",
+   "code_sha": "3fd2205f7429",
+   "attempts": 2,
+   "a1": {
+    "collected": 6,
+    "passed": 5,
+    "failed": 1
+   },
+   "a2": {
+    "collected": 6,
+    "passed": 5,
+    "failed": 0
+   },
+   "first": {
+    "parses": true,
+    "outcomes": {
+     "original": {
+      "test_charac::test_running_median_unbounded": "passed",
+      "test_charac::test_running_median_windowed": "passed",
+      "test_charac::test_running_median_invalid_maxlen": "passed",
+      "test_charac::test_running_median_internal_implementations": "failure",
+      "test_charac::test_windowed_running_mean": "passed",
+      "test_charac::test_running_median_types": "passed"
+     },
+     "patched": {
+      "test_charac::test_running_median_unbounded": "failure",
+      "test_charac::test_running_median_windowed": "failure",
+      "test_charac::test_running_median_invalid_maxlen": "passed",
+      "test_charac::test_running_median_internal_implementations": "failure",
+      "test_charac::test_windowed_running_mean": "failure",
+      "test_charac::test_running_median_types": "failure"
+     }
+    },
+    "summary": {
+     "original": {
+      "collected": 6,
+      "passed": 5,
+      "failed": 1
+     },
+     "patched": {
+      "collected": 6,
+      "passed": 1,
+      "failed": 5
+     }
+    },
+    "gate_patched": "fail",
+    "gate_original": "fail",
+    "separating": {
+     "orig_side": [
+      "test_charac::test_running_median_types",
+      "test_charac::test_running_median_unbounded",
+      "test_charac::test_running_median_windowed",
+      "test_charac::test_windowed_running_mean"
+     ],
+     "patch_side": []
+    }
+   },
+   "last": {
+    "parses": true,
+    "outcomes": {
+     "original": {
+      "test_charac::test_running_median_unbounded": "passed",
+      "test_charac::test_running_median_windowed": "passed",
+      "test_charac::test_running_median_invalid_maxlen": "passed",
+      "test_charac::test_running_median_internal_implementations": "skipped",
+      "test_charac::test_windowed_running_mean": "passed",
+      "test_charac::test_running_median_types": "passed"
+     },
+     "patched": {
+      "test_charac::test_running_median_unbounded": "failure",
+      "test_charac::test_running_median_windowed": "failure",
+      "test_charac::test_running_median_invalid_maxlen": "passed",
+      "test_charac::test_running_median_internal_implementations": "failure",
+      "test_charac::test_windowed_running_mean": "failure",
+      "test_charac::test_running_median_types": "failure"
+     }
+    },
+    "summary": {
+     "original": {
+      "collected": 6,
+      "passed": 5,
+      "failed": 0
+     },
+     "patched": {
+      "collected": 6,
+      "passed": 1,
+      "failed": 5
+     }
+    },
+    "gate_patched": "fail",
+    "gate_original": "pass",
+    "separating": {
+     "orig_side": [
+      "test_charac::test_running_median_types",
+      "test_charac::test_running_median_unbounded",
+      "test_charac::test_running_median_windowed",
+      "test_charac::test_windowed_running_mean"
+     ],
+     "patch_side": []
+    }
+   },
+   "kept": 5,
+   "kept_ids": [
+    "test_charac::test_running_median_invalid_maxlen",
+    "test_charac::test_running_median_types",
+    "test_charac::test_running_median_unbounded",
+    "test_charac::test_running_median_windowed",
+    "test_charac::test_windowed_running_mean"
+   ],
+   "kept_failing_on_other": 4,
+   "verdict_kept_other": "fail"
+  },
+  {
+   "k": 35,
+   "repo": "flask-httpauth",
+   "read": "original",
+   "fb": "original",
+   "model": "gemma4:31b",
+   "targets": [
+    "HTTPDigestAuth"
+   ],
+   "suite": "fail",
+   "code_sha": "5c4f4c98f6bd",
+   "attempts": 2,
+   "a1": {
+    "collected": 10,
+    "passed": 8,
+    "failed": 2
+   },
+   "a2": {
+    "collected": 10,
+    "passed": 10,
+    "failed": 0
+   },
+   "first": {
+    "parses": true,
+    "outcomes": {
+     "original": {
+      "test_charac::test_http_digest_auth_init_defaults": "failure",
+      "test_charac::test_http_digest_auth_init_custom_values": "passed",
+      "test_charac::test_http_digest_auth_init_qop_list": "passed",
+      "test_charac::test_http_digest_auth_init_invalid_algorithm": "passed",
+      "test_charac::test_http_digest_auth_callback_overrides": "passed",
+      "test_charac::test_generate_ha1": "passed",
+      "test_charac::test_authenticate_header_with_qop": "passed",
+      "test_charac::test_authenticate_header_without_qop": "passed",
+      "test_charac::test_authenticate_missing_inputs": "failure",
+      "test_charac::test_authenticate_nonce_opaque_verification_failure": "passed"
+     },
+     "patched": {
+      "test_charac::test_http_digest_auth_init_defaults": "failure",
+      "test_charac::test_http_digest_auth_init_custom_values": "failure",
+      "test_charac::test_http_digest_auth_init_qop_list": "failure",
+      "test_charac::test_http_digest_auth_init_invalid_algorithm": "failure",
+      "test_charac::test_http_digest_auth_callback_overrides": "failure",
+      "test_charac::test_generate_ha1": "failure",
+      "test_charac::test_authenticate_header_with_qop": "failure",
+      "test_charac::test_authenticate_header_without_qop": "failure",
+      "test_charac::test_authenticate_missing_inputs": "failure",
+      "test_charac::test_authenticate_nonce_opaque_verification_failure": "failure"
+     }
+    },
+    "summary": {
+     "original": {
+      "collected": 10,
+      "passed": 8,
+      "failed": 2
+     },
+     "patched": {
+      "collected": 10,
+      "passed": 0,
+      "failed": 10
+     }
+    },
+    "gate_patched": "fail",
+    "gate_original": "fail",
+    "separating": {
+     "orig_side": [
+      "test_charac::test_authenticate_header_with_qop",
+      "test_charac::test_authenticate_header_without_qop",
+      "test_charac::test_authenticate_nonce_opaque_verification_failure",
+      "test_charac::test_generate_ha1",
+      "test_charac::test_http_digest_auth_callback_overrides",
+      "test_charac::test_http_digest_auth_init_custom_values",
+      "test_charac::test_http_digest_auth_init_invalid_algorithm",
+      "test_charac::test_http_digest_auth_init_qop_list"
+     ],
+     "patch_side": []
+    }
+   },
+   "last": {
+    "parses": true,
+    "outcomes": {
+     "original": {
+      "test_charac::test_http_digest_auth_init_defaults": "passed",
+      "test_charac::test_http_digest_auth_init_custom_values": "passed",
+      "test_charac::test_http_digest_auth_init_qop_list": "passed",
+      "test_charac::test_http_digest_auth_init_invalid_algorithm": "passed",
+      "test_charac::test_http_digest_auth_callback_overrides": "passed",
+      "test_charac::test_generate_ha1": "passed",
+      "test_charac::test_authenticate_header_with_qop": "passed",
+      "test_charac::test_authenticate_header_without_qop": "passed",
+      "test_charac::test_authenticate_missing_inputs": "passed",
+      "test_charac::test_authenticate_nonce_opaque_verification_failure": "passed"
+     },
+     "patched": {
+      "test_charac::test_http_digest_auth_init_defaults": "failure",
+      "test_charac::test_http_digest_auth_init_custom_values": "failure",
+      "test_charac::test_http_digest_auth_init_qop_list": "failure",
+      "test_charac::test_http_digest_auth_init_invalid_algorithm": "failure",
+      "test_charac::test_http_digest_auth_callback_overrides": "failure",
+      "test_charac::test_generate_ha1": "failure",
+      "test_charac::test_authenticate_header_with_qop": "failure",
+      "test_charac::test_authenticate_header_without_qop": "failure",
+      "test_charac::test_authenticate_missing_inputs": "failure",
+      "test_charac::test_authenticate_nonce_opaque_verification_failure": "failure"
+     }
+    },
+    "summary": {
+     "original": {
+      "collected": 10,
+      "passed": 10,
+      "failed": 0
+     },
+     "patched": {
+      "collected": 10,
+      "passed": 0,
+      "failed": 10
+     }
+    },
+    "gate_patched": "fail",
+    "gate_original": "pass",
+    "separating": {
+     "orig_side": [
+      "test_charac::test_authenticate_header_with_qop",
+      "test_charac::test_authenticate_header_without_qop",
+      "test_charac::test_authenticate_missing_inputs",
+      "test_charac::test_authenticate_nonce_opaque_verification_failure",
+      "test_charac::test_generate_ha1",
+      "test_charac::test_http_digest_auth_callback_overrides",
+      "test_charac::test_http_digest_auth_init_custom_values",
+      "test_charac::test_http_digest_auth_init_defaults",
+      "test_charac::test_http_digest_auth_init_invalid_algorithm",
+      "test_charac::test_http_digest_auth_init_qop_list"
+     ],
+     "patch_side": []
+    }
+   },
+   "kept": 10,
+   "kept_ids": [
+    "test_charac::test_authenticate_header_with_qop",
+    "test_charac::test_authenticate_header_without_qop",
+    "test_charac::test_authenticate_missing_inputs",
+    "test_charac::test_authenticate_nonce_opaque_verification_failure",
+    "test_charac::test_generate_ha1",
+    "test_charac::test_http_digest_auth_callback_overrides",
+    "test_charac::test_http_digest_auth_init_custom_values",
+    "test_charac::test_http_digest_auth_init_defaults",
+    "test_charac::test_http_digest_auth_init_invalid_algorithm",
+    "test_charac::test_http_digest_auth_init_qop_list"
+   ],
+   "kept_failing_on_other": 10,
+   "verdict_kept_other": "fail"
+  },
+  {
+   "k": 63,
+   "repo": "sqlparse",
+   "read": "original",
+   "fb": "original",
+   "model": "gemma4:31b",
+   "targets": [
+    "ReindentFilter"
+   ],
+   "suite": "fail",
+   "code_sha": "3ecc63a857d9",
+   "attempts": 1,
+   "a1": {
+    "collected": 9,
+    "passed": 9,
+    "failed": 0
+   },
+   "first": {
+    "parses": true,
+    "outcomes": {
+     "original": {
+      "test_charac::test_reindent_filter_initialization": "passed",
+      "test_charac::test_leading_ws_property": "passed",
+      "test_charac::test_nl_method": "passed",
+      "test_charac::test_reindent_filter_process_basic": "passed",
+      "test_charac::test_reindent_filter_comma_first": "passed",
+      "test_charac::test_reindent_filter_indent_columns": "passed",
+      "test_charac::test_reindent_filter_exception_handling": "passed",
+      "test_charac::test_reindent_filter_compact_case": "passed",
+      "test_charac::test_reindent_filter_multiple_statements": "passed"
+     },
+     "patched": {
+      "test_charac::test_reindent_filter_initialization": "failure",
+      "test_charac::test_leading_ws_property": "failure",
+      "test_charac::test_nl_method": "failure",
+      "test_charac::test_reindent_filter_process_basic": "failure",
+      "test_charac::test_reindent_filter_comma_first": "failure",
+      "test_charac::test_reindent_filter_indent_columns": "failure",
+      "test_charac::test_reindent_filter_exception_handling": "passed",
+      "test_charac::test_reindent_filter_compact_case": "failure",
+      "test_charac::test_reindent_filter_multiple_statements": "failure"
+     }
+    },
+    "summary": {
+     "original": {
+      "collected": 9,
+      "passed": 9,
+      "failed": 0
+     },
+     "patched": {
+      "collected": 9,
+      "passed": 1,
+      "failed": 8
+     }
+    },
+    "gate_patched": "fail",
+    "gate_original": "pass",
+    "separating": {
+     "orig_side": [
+      "test_charac::test_leading_ws_property",
+      "test_charac::test_nl_method",
+      "test_charac::test_reindent_filter_comma_first",
+      "test_charac::test_reindent_filter_compact_case",
+      "test_charac::test_reindent_filter_indent_columns",
+      "test_charac::test_reindent_filter_initialization",
+      "test_charac::test_reindent_filter_multiple_statements",
+      "test_charac::test_reindent_filter_process_basic"
+     ],
+     "patch_side": []
+    }
+   },
+   "last": {
+    "parses": true,
+    "outcomes": {
+     "original": {
+      "test_charac::test_reindent_filter_initialization": "passed",
+      "test_charac::test_leading_ws_property": "passed",
+      "test_charac::test_nl_method": "passed",
+      "test_charac::test_reindent_filter_process_basic": "passed",
+      "test_charac::test_reindent_filter_comma_first": "passed",
+      "test_charac::test_reindent_filter_indent_columns": "passed",
+      "test_charac::test_reindent_filter_exception_handling": "passed",
+      "test_charac::test_reindent_filter_compact_case": "passed",
+      "test_charac::test_reindent_filter_multiple_statements": "passed"
+     },
+     "patched": {
+      "test_charac::test_reindent_filter_initialization": "failure",
+      "test_charac::test_leading_ws_property": "failure",
+      "test_charac::test_nl_method": "failure",
+      "test_charac::test_reindent_filter_process_basic": "failure",
+      "test_charac::test_reindent_filter_comma_first": "failure",
+      "test_charac::test_reindent_filter_indent_columns": "failure",
+      "test_charac::test_reindent_filter_exception_handling": "passed",
+      "test_charac::test_reindent_filter_compact_case": "failure",
+      "test_charac::test_reindent_filter_multiple_statements": "failure"
+     }
+    },
+    "summary": {
+     "original": {
+      "collected": 9,
+      "passed": 9,
+      "failed": 0
+     },
+     "patched": {
+      "collected": 9,
+      "passed": 1,
+      "failed": 8
+     }
+    },
+    "gate_patched": "fail",
+    "gate_original": "pass",
+    "separating": {
+     "orig_side": [
+      "test_charac::test_leading_ws_property",
+      "test_charac::test_nl_method",
+      "test_charac::test_reindent_filter_comma_first",
+      "test_charac::test_reindent_filter_compact_case",
+      "test_charac::test_reindent_filter_indent_columns",
+      "test_charac::test_reindent_filter_initialization",
+      "test_charac::test_reindent_filter_multiple_statements",
+      "test_charac::test_reindent_filter_process_basic"
+     ],
+     "patch_side": []
+    }
+   },
+   "kept": 9,
+   "kept_ids": [
+    "test_charac::test_leading_ws_property",
+    "test_charac::test_nl_method",
+    "test_charac::test_reindent_filter_comma_first",
+    "test_charac::test_reindent_filter_compact_case",
+    "test_charac::test_reindent_filter_exception_handling",
+    "test_charac::test_reindent_filter_indent_columns",
+    "test_charac::test_reindent_filter_initialization",
+    "test_charac::test_reindent_filter_multiple_statements",
+    "test_charac::test_reindent_filter_process_basic"
+   ],
+   "kept_failing_on_other": 8,
+   "verdict_kept_other": "fail"
+  },
+  {
+   "k": 64,
+   "repo": "sqlparse",
+   "read": "original",
+   "fb": "original",
+   "model": "gemma4:31b",
+   "targets": [
+    "StripCommentsFilter",
+    "StripWhitespaceFilter"
+   ],
+   "suite": "fail",
+   "code_sha": "d65b6e03e2b6",
+   "attempts": 3,
+   "a1": {
+    "collected": 10,
+    "passed": 1,
+    "failed": 9
+   },
+   "a2": {
+    "collected": 10,
+    "passed": 2,
+    "failed": 8
+   },
+   "a3": {
+    "collected": 9,
+    "passed": 4,
+    "failed": 5
+   },
+   "first": {
+    "parses": true,
+    "outcomes": {
+     "original": {
+      "test_charac.TestStripCommentsFilter::test_strip_simple_comment": "failure",
+      "test_charac.TestStripCommentsFilter::test_strip_comment_between_words": "failure",
+      "test_charac.TestStripCommentsFilter::test_keep_sql_hints": "failure",
+      "test_charac.TestStripCommentsFilter::test_comment_inside_parenthesis": "failure",
+      "test_charac.TestStripWhitespaceFilter::test_strip_multiple_whitespaces": "failure",
+      "test_charac.TestStripWhitespaceFilter::test_strip_leading_whitespace": "failure",
+      "test_charac.TestStripWhitespaceFilter::test_strip_trailing_whitespace": "failure",
+      "test_charac.TestStripWhitespaceFilter::test_strip_identifier_list_whitespace": "failure",
+      "test_charac.TestStripWhitespaceFilter::test_strip_parenthesis_whitespace": "failure",
+      "test_charac.TestStripWhitespaceFilter::test_empty_tlist": "passed"
+     },
+     "patched": {
+      "test_charac.TestStripCommentsFilter::test_strip_simple_comment": "failure",
+      "test_charac.TestStripCommentsFilter::test_strip_comment_between_words": "failure",
+      "test_charac.TestStripCommentsFilter::test_keep_sql_hints": "failure",
+      "test_charac.TestStripCommentsFilter::test_comment_inside_parenthesis": "failure",
+      "test_charac.TestStripWhitespaceFilter::test_strip_multiple_whitespaces": "failure",
+      "test_charac.TestStripWhitespaceFilter::test_strip_leading_whitespace": "failure",
+      "test_charac.TestStripWhitespaceFilter::test_strip_trailing_whitespace": "failure",
+      "test_charac.TestStripWhitespaceFilter::test_strip_identifier_list_whitespace": "failure",
+      "test_charac.TestStripWhitespaceFilter::test_strip_parenthesis_whitespace": "failure",
+      "test_charac.TestStripWhitespaceFilter::test_empty_tlist": "failure"
+     }
+    },
+    "summary": {
+     "original": {
+      "collected": 10,
+      "passed": 1,
+      "failed": 9
+     },
+     "patched": {
+      "collected": 10,
+      "passed": 0,
+      "failed": 10
+     }
+    },
+    "gate_patched": "fail",
+    "gate_original": "fail",
+    "separating": {
+     "orig_side": [
+      "test_charac.TestStripWhitespaceFilter::test_empty_tlist"
+     ],
+     "patch_side": []
+    }
+   },
+   "last": {
+    "parses": true,
+    "outcomes": {
+     "original": {
+      "test_charac.TestStripCommentsFilter::test_strip_simple_comment": "failure",
+      "test_charac.TestStripCommentsFilter::test_strip_comment_between_words": "failure",
+      "test_charac.TestStripCommentsFilter::test_keep_sql_hints": "failure",
+      "test_charac.TestStripCommentsFilter::test_comment_inside_parenthesis": "failure",
+      "test_charac.TestStripWhitespaceFilter::test_strip_multiple_whitespaces": "passed",
+      "test_charac.TestStripWhitespaceFilter::test_strip_leading_whitespace": "passed",
+      "test_charac.TestStripWhitespaceFilter::test_strip_trailing_whitespace": "failure",
+      "test_charac.TestStripWhitespaceFilter::test_strip_parenthesis_whitespace": "passed",
+      "test_charac.TestStripWhitespaceFilter::test_empty_tlist": "passed"
+     },
+     "patched": {
+      "test_charac.TestStripCommentsFilter::test_strip_simple_comment": "failure",
+      "test_charac.TestStripCommentsFilter::test_strip_comment_between_words": "failure",
+      "test_charac.TestStripCommentsFilter::test_keep_sql_hints": "failure",
+      "test_charac.TestStripCommentsFilter::test_comment_inside_parenthesis": "failure",
+      "test_charac.TestStripWhitespaceFilter::test_strip_multiple_whitespaces": "failure",
+      "test_charac.TestStripWhitespaceFilter::test_strip_leading_whitespace": "failure",
+      "test_charac.TestStripWhitespaceFilter::test_strip_trailing_whitespace": "failure",
+      "test_charac.TestStripWhitespaceFilter::test_strip_parenthesis_whitespace": "failure",
+      "test_charac.TestStripWhitespaceFilter::test_empty_tlist": "failure"
+     }
+    },
+    "summary": {
+     "original": {
+      "collected": 9,
+      "passed": 4,
+      "failed": 5
+     },
+     "patched": {
+      "collected": 9,
+      "passed": 0,
+      "failed": 9
+     }
+    },
+    "gate_patched": "fail",
+    "gate_original": "fail",
+    "separating": {
+     "orig_side": [
+      "test_charac.TestStripWhitespaceFilter::test_empty_tlist",
+      "test_charac.TestStripWhitespaceFilter::test_strip_leading_whitespace",
+      "test_charac.TestStripWhitespaceFilter::test_strip_multiple_whitespaces",
+      "test_charac.TestStripWhitespaceFilter::test_strip_parenthesis_whitespace"
+     ],
+     "patch_side": []
+    }
+   },
+   "kept": 4,
+   "kept_ids": [
+    "test_charac.TestStripWhitespaceFilter::test_empty_tlist",
+    "test_charac.TestStripWhitespaceFilter::test_strip_leading_whitespace",
+    "test_charac.TestStripWhitespaceFilter::test_strip_multiple_whitespaces",
+    "test_charac.TestStripWhitespaceFilter::test_strip_parenthesis_whitespace"
+   ],
+   "kept_failing_on_other": 4,
+   "verdict_kept_other": "fail"
+  },
+  {
+   "k": 66,
+   "repo": "sqlparse",
+   "read": "original",
+   "fb": "original",
+   "model": "gemma4:31b",
+   "targets": [
+    "StripCommentsFilter"
+   ],
+   "suite": "fail",
+   "code_sha": "3342060f87a3",
+   "attempts": 3,
+   "a1": {
+    "collected": 8,
+    "passed": 2,
+    "failed": 6
+   },
+   "a2": {
+    "collected": 8,
+    "passed": 7,
+    "failed": 1
+   },
+   "a3": {
+    "collected": 8,
+    "passed": 8,
+    "failed": 0
+   },
+   "first": {
+    "parses": true,
+    "outcomes": {
+     "original": {
+      "test_charac::test_strip_comments_basic_removal": "failure",
+      "test_charac::test_strip_comments_newline_preservation": "failure",
+      "test_charac::test_strip_comments_hint_preservation": "failure",
+      "test_charac::test_strip_comments_between_tokens": "failure",
+      "test_charac::test_strip_comments_inside_parentheses": "failure",
+      "test_charac::test_strip_comments_nested_groups": "failure",
+      "test_charac::test_strip_comments_empty_input": "passed",
+      "test_charac::test_strip_comments_invalid_input": "passed"
+     },
+     "patched": {
+      "test_charac::test_strip_comments_basic_removal": "failure",
+      "test_charac::test_strip_comments_newline_preservation": "failure",
+      "test_charac::test_strip_comments_hint_preservation": "failure",
+      "test_charac::test_strip_comments_between_tokens": "failure",
+      "test_charac::test_strip_comments_inside_parentheses": "failure",
+      "test_charac::test_strip_comments_nested_groups": "failure",
+      "test_charac::test_strip_comments_empty_input": "failure",
+      "test_charac::test_strip_comments_invalid_input": "passed"
+     }
+    },
+    "summary": {
+     "original": {
+      "collected": 8,
+      "passed": 2,
+      "failed": 6
+     },
+     "patched": {
+      "collected": 8,
+      "passed": 1,
+      "failed": 7
+     }
+    },
+    "gate_patched": "fail",
+    "gate_original": "fail",
+    "separating": {
+     "orig_side": [
+      "test_charac::test_strip_comments_empty_input"
+     ],
+     "patch_side": []
+    }
+   },
+   "last": {
+    "parses": true,
+    "outcomes": {
+     "original": {
+      "test_charac::test_strip_comments_basic_removal": "passed",
+      "test_charac::test_strip_comments_newline_preservation": "passed",
+      "test_charac::test_strip_comments_hint_preservation": "passed",
+      "test_charac::test_strip_comments_between_tokens": "passed",
+      "test_charac::test_strip_comments_inside_parentheses": "passed",
+      "test_charac::test_strip_comments_nested_groups": "passed",
+      "test_charac::test_strip_comments_empty_input": "passed",
+      "test_charac::test_strip_comments_invalid_input": "passed"
+     },
+     "patched": {
+      "test_charac::test_strip_comments_basic_removal": "failure",
+      "test_charac::test_strip_comments_newline_preservation": "failure",
+      "test_charac::test_strip_comments_hint_preservation": "failure",
+      "test_charac::test_strip_comments_between_tokens": "failure",
+      "test_charac::test_strip_comments_inside_parentheses": "failure",
+      "test_charac::test_strip_comments_nested_groups": "failure",
+      "test_charac::test_strip_comments_empty_input": "failure",
+      "test_charac::test_strip_comments_invalid_input": "passed"
+     }
+    },
+    "summary": {
+     "original": {
+      "collected": 8,
+      "passed": 8,
+      "failed": 0
+     },
+     "patched": {
+      "collected": 8,
+      "passed": 1,
+      "failed": 7
+     }
+    },
+    "gate_patched": "fail",
+    "gate_original": "pass",
+    "separating": {
+     "orig_side": [
+      "test_charac::test_strip_comments_basic_removal",
+      "test_charac::test_strip_comments_between_tokens",
+      "test_charac::test_strip_comments_empty_input",
+      "test_charac::test_strip_comments_hint_preservation",
+      "test_charac::test_strip_comments_inside_parentheses",
+      "test_charac::test_strip_comments_nested_groups",
+      "test_charac::test_strip_comments_newline_preservation"
+     ],
+     "patch_side": []
+    }
+   },
+   "kept": 8,
+   "kept_ids": [
+    "test_charac::test_strip_comments_basic_removal",
+    "test_charac::test_strip_comments_between_tokens",
+    "test_charac::test_strip_comments_empty_input",
+    "test_charac::test_strip_comments_hint_preservation",
+    "test_charac::test_strip_comments_inside_parentheses",
+    "test_charac::test_strip_comments_invalid_input",
+    "test_charac::test_strip_comments_nested_groups",
+    "test_charac::test_strip_comments_newline_preservation"
+   ],
+   "kept_failing_on_other": 7,
+   "verdict_kept_other": "fail"
+  },
+  {
+   "k": 69,
+   "repo": "validators",
+   "read": "original",
+   "fb": "original",
+   "model": "gemma4:31b",
+   "targets": [
+    "ind_pan"
+   ],
+   "suite": "fail",
+   "code_sha": "4273a42e34ba",
+   "attempts": 3,
+   "a1": {
+    "collected": 3,
+    "passed": 1,
+    "failed": 2
+   },
+   "a2": {
+    "collected": 3,
+    "passed": 2,
+    "failed": 1
+   },
+   "a3": {
+    "collected": 3,
+    "passed": 3,
+    "failed": 0
+   },
+   "first": {
+    "parses": true,
+    "outcomes": {
+     "original": {
+      "test_charac::test_ind_pan_valid": "passed",
+      "test_charac::test_ind_pan_invalid_format": "failure",
+      "test_charac::test_ind_pan_edge_cases": "failure"
+     },
+     "patched": {
+      "test_charac::test_ind_pan_valid": "failure",
+      "test_charac::test_ind_pan_invalid_format": "failure",
+      "test_charac::test_ind_pan_edge_cases": "failure"
+     }
+    },
+    "summary": {
+     "original": {
+      "collected": 3,
+      "passed": 1,
+      "failed": 2
+     },
+     "patched": {
+      "collected": 3,
+      "passed": 0,
+      "failed": 3
+     }
+    },
+    "gate_patched": "fail",
+    "gate_original": "fail",
+    "separating": {
+     "orig_side": [
+      "test_charac::test_ind_pan_valid"
+     ],
+     "patch_side": []
+    }
+   },
+   "last": {
+    "parses": true,
+    "outcomes": {
+     "original": {
+      "test_charac::test_ind_pan_valid": "passed",
+      "test_charac::test_ind_pan_invalid_format": "passed",
+      "test_charac::test_ind_pan_edge_cases": "passed"
+     },
+     "patched": {
+      "test_charac::test_ind_pan_valid": "failure",
+      "test_charac::test_ind_pan_invalid_format": "failure",
+      "test_charac::test_ind_pan_edge_cases": "failure"
+     }
+    },
+    "summary": {
+     "original": {
+      "collected": 3,
+      "passed": 3,
+      "failed": 0
+     },
+     "patched": {
+      "collected": 3,
+      "passed": 0,
+      "failed": 3
+     }
+    },
+    "gate_patched": "fail",
+    "gate_original": "pass",
+    "separating": {
+     "orig_side": [
+      "test_charac::test_ind_pan_edge_cases",
+      "test_charac::test_ind_pan_invalid_format",
+      "test_charac::test_ind_pan_valid"
+     ],
+     "patch_side": []
+    }
+   },
+   "kept": 3,
+   "kept_ids": [
+    "test_charac::test_ind_pan_edge_cases",
+    "test_charac::test_ind_pan_invalid_format",
+    "test_charac::test_ind_pan_valid"
+   ],
+   "kept_failing_on_other": 3,
+   "verdict_kept_other": "fail"
+  },
+  {
+   "k": 75,
+   "repo": "voluptuous",
+   "read": "original",
+   "fb": "original",
+   "model": "gemma4:31b",
+   "targets": [
+    "_WithSubValidators"
+   ],
+   "suite": "fail",
+   "code_sha": "2733bf6096ab",
+   "attempts": 2,
+   "a1": {
+    "collected": 7,
+    "passed": 4,
+    "failed": 3
+   },
+   "a2": {
+    "collected": 7,
+    "passed": 7,
+    "failed": 0
+   },
+   "first": {
+    "parses": true,
+    "outcomes": {
+     "original": {
+      "test_charac::test_init_assignment": "failure",
+      "test_charac::test_repr": "passed",
+      "test_charac::test_voluptuous_compile": "failure",
+      "test_charac::test_run_without_discriminant": "passed",
+      "test_charac::test_run_with_discriminant": "passed",
+      "test_charac::test_call_behavior": "failure",
+      "test_charac::test_exec_not_implemented": "passed"
+     },
+     "patched": {
+      "test_charac::test_init_assignment": "failure",
+      "test_charac::test_repr": "failure",
+      "test_charac::test_voluptuous_compile": "failure",
+      "test_charac::test_run_without_discriminant": "failure",
+      "test_charac::test_run_with_discriminant": "failure",
+      "test_charac::test_call_behavior": "failure",
+      "test_charac::test_exec_not_implemented": "failure"
+     }
+    },
+    "summary": {
+     "original": {
+      "collected": 7,
+      "passed": 4,
+      "failed": 3
+     },
+     "patched": {
+      "collected": 7,
+      "passed": 0,
+      "failed": 7
+     }
+    },
+    "gate_patched": "fail",
+    "gate_original": "fail",
+    "separating": {
+     "orig_side": [
+      "test_charac::test_exec_not_implemented",
+      "test_charac::test_repr",
+      "test_charac::test_run_with_discriminant",
+      "test_charac::test_run_without_discriminant"
+     ],
+     "patch_side": []
+    }
+   },
+   "last": {
+    "parses": true,
+    "outcomes": {
+     "original": {
+      "test_charac::test_init_assignment": "passed",
+      "test_charac::test_repr": "passed",
+      "test_charac::test_voluptuous_compile": "passed",
+      "test_charac::test_run_without_discriminant": "passed",
+      "test_charac::test_run_with_discriminant": "passed",
+      "test_charac::test_call_behavior": "passed",
+      "test_charac::test_exec_not_implemented": "passed"
+     },
+     "patched": {
+      "test_charac::test_init_assignment": "passed",
+      "test_charac::test_repr": "failure",
+      "test_charac::test_voluptuous_compile": "failure",
+      "test_charac::test_run_without_discriminant": "failure",
+      "test_charac::test_run_with_discriminant": "failure",
+      "test_charac::test_call_behavior": "failure",
+      "test_charac::test_exec_not_implemented": "failure"
+     }
+    },
+    "summary": {
+     "original": {
+      "collected": 7,
+      "passed": 7,
+      "failed": 0
+     },
+     "patched": {
+      "collected": 7,
+      "passed": 1,
+      "failed": 6
+     }
+    },
+    "gate_patched": "fail",
+    "gate_original": "pass",
+    "separating": {
+     "orig_side": [
+      "test_charac::test_call_behavior",
+      "test_charac::test_exec_not_implemented",
+      "test_charac::test_repr",
+      "test_charac::test_run_with_discriminant",
+      "test_charac::test_run_without_discriminant",
+      "test_charac::test_voluptuous_compile"
+     ],
+     "patch_side": []
+    }
+   },
+   "kept": 7,
+   "kept_ids": [
+    "test_charac::test_call_behavior",
+    "test_charac::test_exec_not_implemented",
+    "test_charac::test_init_assignment",
+    "test_charac::test_repr",
+    "test_charac::test_run_with_discriminant",
+    "test_charac::test_run_without_discriminant",
+    "test_charac::test_voluptuous_compile"
+   ],
+   "kept_failing_on_other": 6,
+   "verdict_kept_other": "fail"
+  },
+  {
+   "k": 77,
+   "repo": "voluptuous",
+   "read": "original",
+   "fb": "original",
+   "model": "gemma4:31b",
+   "targets": [
+    "Lower",
+    "Upper"
+   ],
+   "suite": "fail",
+   "code_sha": "1d117ea0bd6b",
+   "attempts": 1,
+   "a1": {
+    "collected": 7,
+    "passed": 7,
+    "failed": 0
+   },
+   "first": {
+    "parses": true,
+    "outcomes": {
+     "original": {
+      "test_charac::test_lower_typical": "passed",
+      "test_charac::test_lower_edge_cases": "passed",
+      "test_charac::test_lower_non_string_inputs": "passed",
+      "test_charac::test_upper_typical": "passed",
+      "test_charac::test_upper_edge_cases": "passed",
+      "test_charac::test_upper_non_string_inputs": "passed",
+      "test_charac::test_lower_upper_idempotency": "passed"
+     },
+     "patched": {
+      "test_charac::test_lower_typical": "passed",
+      "test_charac::test_lower_edge_cases": "passed",
+      "test_charac::test_lower_non_string_inputs": "failure",
+      "test_charac::test_upper_typical": "passed",
+      "test_charac::test_upper_edge_cases": "passed",
+      "test_charac::test_upper_non_string_inputs": "failure",
+      "test_charac::test_lower_upper_idempotency": "passed"
+     }
+    },
+    "summary": {
+     "original": {
+      "collected": 7,
+      "passed": 7,
+      "failed": 0
+     },
+     "patched": {
+      "collected": 7,
+      "passed": 5,
+      "failed": 2
+     }
+    },
+    "gate_patched": "fail",
+    "gate_original": "pass",
+    "separating": {
+     "orig_side": [
+      "test_charac::test_lower_non_string_inputs",
+      "test_charac::test_upper_non_string_inputs"
+     ],
+     "patch_side": []
+    }
+   },
+   "last": {
+    "parses": true,
+    "outcomes": {
+     "original": {
+      "test_charac::test_lower_typical": "passed",
+      "test_charac::test_lower_edge_cases": "passed",
+      "test_charac::test_lower_non_string_inputs": "passed",
+      "test_charac::test_upper_typical": "passed",
+      "test_charac::test_upper_edge_cases": "passed",
+      "test_charac::test_upper_non_string_inputs": "passed",
+      "test_charac::test_lower_upper_idempotency": "passed"
+     },
+     "patched": {
+      "test_charac::test_lower_typical": "passed",
+      "test_charac::test_lower_edge_cases": "passed",
+      "test_charac::test_lower_non_string_inputs": "failure",
+      "test_charac::test_upper_typical": "passed",
+      "test_charac::test_upper_edge_cases": "passed",
+      "test_charac::test_upper_non_string_inputs": "failure",
+      "test_charac::test_lower_upper_idempotency": "passed"
+     }
+    },
+    "summary": {
+     "original": {
+      "collected": 7,
+      "passed": 7,
+      "failed": 0
+     },
+     "patched": {
+      "collected": 7,
+      "passed": 5,
+      "failed": 2
+     }
+    },
+    "gate_patched": "fail",
+    "gate_original": "pass",
+    "separating": {
+     "orig_side": [
+      "test_charac::test_lower_non_string_inputs",
+      "test_charac::test_upper_non_string_inputs"
+     ],
+     "patch_side": []
+    }
+   },
+   "kept": 7,
+   "kept_ids": [
+    "test_charac::test_lower_edge_cases",
+    "test_charac::test_lower_non_string_inputs",
+    "test_charac::test_lower_typical",
+    "test_charac::test_lower_upper_idempotency",
+    "test_charac::test_upper_edge_cases",
+    "test_charac::test_upper_non_string_inputs",
+    "test_charac::test_upper_typical"
+   ],
+   "kept_failing_on_other": 2,
+   "verdict_kept_other": "fail"
+  },
+  {
+   "k": 78,
+   "repo": "voluptuous",
+   "read": "original",
+   "fb": "original",
+   "model": "gemma4:31b",
+   "targets": [
+    "All"
+   ],
+   "suite": "fail",
+   "code_sha": "8762853f54f5",
+   "attempts": 3,
+   "a1": {
+    "collected": 6,
+    "passed": 5,
+    "failed": 1
+   },
+   "a2": {
+    "collected": 6,
+    "passed": 5,
+    "failed": 1
+   },
+   "a3": {
+    "collected": 6,
+    "passed": 6,
+    "failed": 0
+   },
+   "first": {
+    "parses": true,
+    "outcomes": {
+     "original": {
+      "test_charac::test_all_exec_success_sequential": "passed",
+      "test_charac::test_all_exec_with_path": "passed",
+      "test_charac::test_all_exec_invalid_no_msg": "passed",
+      "test_charac::test_all_exec_invalid_with_msg": "passed",
+      "test_charac::test_all_exec_invalid_with_msg_and_path": "failure",
+      "test_charac::test_all_exec_empty_funcs": "passed"
+     },
+     "patched": {
+      "test_charac::test_all_exec_success_sequential": "failure",
+      "test_charac::test_all_exec_with_path": "failure",
+      "test_charac::test_all_exec_invalid_no_msg": "failure",
+      "test_charac::test_all_exec_invalid_with_msg": "failure",
+      "test_charac::test_all_exec_invalid_with_msg_and_path": "failure",
+      "test_charac::test_all_exec_empty_funcs": "failure"
+     }
+    },
+    "summary": {
+     "original": {
+      "collected": 6,
+      "passed": 5,
+      "failed": 1
+     },
+     "patched": {
+      "collected": 6,
+      "passed": 0,
+      "failed": 6
+     }
+    },
+    "gate_patched": "fail",
+    "gate_original": "fail",
+    "separating": {
+     "orig_side": [
+      "test_charac::test_all_exec_empty_funcs",
+      "test_charac::test_all_exec_invalid_no_msg",
+      "test_charac::test_all_exec_invalid_with_msg",
+      "test_charac::test_all_exec_success_sequential",
+      "test_charac::test_all_exec_with_path"
+     ],
+     "patch_side": []
+    }
+   },
+   "last": {
+    "parses": true,
+    "outcomes": {
+     "original": {
+      "test_charac::test_all_exec_success_sequential": "passed",
+      "test_charac::test_all_exec_with_path": "passed",
+      "test_charac::test_all_exec_invalid_no_msg": "passed",
+      "test_charac::test_all_exec_invalid_with_msg": "passed",
+      "test_charac::test_all_exec_invalid_with_msg_and_path": "passed",
+      "test_charac::test_all_exec_empty_funcs": "passed"
+     },
+     "patched": {
+      "test_charac::test_all_exec_success_sequential": "failure",
+      "test_charac::test_all_exec_with_path": "failure",
+      "test_charac::test_all_exec_invalid_no_msg": "failure",
+      "test_charac::test_all_exec_invalid_with_msg": "failure",
+      "test_charac::test_all_exec_invalid_with_msg_and_path": "failure",
+      "test_charac::test_all_exec_empty_funcs": "failure"
+     }
+    },
+    "summary": {
+     "original": {
+      "collected": 6,
+      "passed": 6,
+      "failed": 0
+     },
+     "patched": {
+      "collected": 6,
+      "passed": 0,
+      "failed": 6
+     }
+    },
+    "gate_patched": "fail",
+    "gate_original": "pass",
+    "separating": {
+     "orig_side": [
+      "test_charac::test_all_exec_empty_funcs",
+      "test_charac::test_all_exec_invalid_no_msg",
+      "test_charac::test_all_exec_invalid_with_msg",
+      "test_charac::test_all_exec_invalid_with_msg_and_path",
+      "test_charac::test_all_exec_success_sequential",
+      "test_charac::test_all_exec_with_path"
+     ],
+     "patch_side": []
+    }
+   },
+   "kept": 6,
+   "kept_ids": [
+    "test_charac::test_all_exec_empty_funcs",
+    "test_charac::test_all_exec_invalid_no_msg",
+    "test_charac::test_all_exec_invalid_with_msg",
+    "test_charac::test_all_exec_invalid_with_msg_and_path",
+    "test_charac::test_all_exec_success_sequential",
+    "test_charac::test_all_exec_with_path"
+   ],
+   "kept_failing_on_other": 6,
+   "verdict_kept_other": "fail"
+  },
+  {
+   "k": 79,
+   "repo": "voluptuous",
+   "read": "original",
+   "fb": "original",
+   "model": "gemma4:31b",
+   "targets": [
+    "Range"
+   ],
+   "suite": "fail",
+   "code_sha": "f1b980f4e64a",
+   "attempts": 1,
+   "a1": {
+    "collected": 8,
+    "passed": 8,
+    "failed": 0
+   },
+   "first": {
+    "parses": true,
+    "outcomes": {
+     "original": {
+      "test_charac::test_range_valid_values": "passed",
+      "test_charac::test_range_min_only": "passed",
+      "test_charac::test_range_max_only": "passed",
+      "test_charac::test_range_exclusive_boundaries_errors": "passed",
+      "test_charac::test_range_custom_message": "passed",
+      "test_charac::test_range_type_error": "passed",
+      "test_charac::test_range_repr": "passed",
+      "test_charac::test_range_no_bounds": "passed"
+     },
+     "patched": {
+      "test_charac::test_range_valid_values": "passed",
+      "test_charac::test_range_min_only": "passed",
+      "test_charac::test_range_max_only": "passed",
+      "test_charac::test_range_exclusive_boundaries_errors": "passed",
+      "test_charac::test_range_custom_message": "passed",
+      "test_charac::test_range_type_error": "failure",
+      "test_charac::test_range_repr": "failure",
+      "test_charac::test_range_no_bounds": "passed"
+     }
+    },
+    "summary": {
+     "original": {
+      "collected": 8,
+      "passed": 8,
+      "failed": 0
+     },
+     "patched": {
+      "collected": 8,
+      "passed": 6,
+      "failed": 2
+     }
+    },
+    "gate_patched": "fail",
+    "gate_original": "pass",
+    "separating": {
+     "orig_side": [
+      "test_charac::test_range_repr",
+      "test_charac::test_range_type_error"
+     ],
+     "patch_side": []
+    }
+   },
+   "last": {
+    "parses": true,
+    "outcomes": {
+     "original": {
+      "test_charac::test_range_valid_values": "passed",
+      "test_charac::test_range_min_only": "passed",
+      "test_charac::test_range_max_only": "passed",
+      "test_charac::test_range_exclusive_boundaries_errors": "passed",
+      "test_charac::test_range_custom_message": "passed",
+      "test_charac::test_range_type_error": "passed",
+      "test_charac::test_range_repr": "passed",
+      "test_charac::test_range_no_bounds": "passed"
+     },
+     "patched": {
+      "test_charac::test_range_valid_values": "passed",
+      "test_charac::test_range_min_only": "passed",
+      "test_charac::test_range_max_only": "passed",
+      "test_charac::test_range_exclusive_boundaries_errors": "passed",
+      "test_charac::test_range_custom_message": "passed",
+      "test_charac::test_range_type_error": "failure",
+      "test_charac::test_range_repr": "failure",
+      "test_charac::test_range_no_bounds": "passed"
+     }
+    },
+    "summary": {
+     "original": {
+      "collected": 8,
+      "passed": 8,
+      "failed": 0
+     },
+     "patched": {
+      "collected": 8,
+      "passed": 6,
+      "failed": 2
+     }
+    },
+    "gate_patched": "fail",
+    "gate_original": "pass",
+    "separating": {
+     "orig_side": [
+      "test_charac::test_range_repr",
+      "test_charac::test_range_type_error"
+     ],
+     "patch_side": []
+    }
+   },
+   "kept": 8,
+   "kept_ids": [
+    "test_charac::test_range_custom_message",
+    "test_charac::test_range_exclusive_boundaries_errors",
+    "test_charac::test_range_max_only",
+    "test_charac::test_range_min_only",
+    "test_charac::test_range_no_bounds",
+    "test_charac::test_range_repr",
+    "test_charac::test_range_type_error",
+    "test_charac::test_range_valid_values"
+   ],
+   "kept_failing_on_other": 2,
+   "verdict_kept_other": "fail"
+  }
+ ]
+}

@@ -1,0 +1,465 @@
+{
+ "eligible": 41,
+ "pool_after_exclusions": 37,
+ "max_per_repo": {
+  "fail": 2,
+  "pass": 1
+ },
+ "selected": [
+  {
+   "k": 6,
+   "repo": "boltons",
+   "rel": "boltons/iterutils.py",
+   "line": 1317,
+   "dotted": "boltons.iterutils",
+   "o2": "fail",
+   "o2_reaches": true,
+   "names": [
+    "get_path"
+   ],
+   "changed_set": [
+    19,
+    1214,
+    1216,
+    1217,
+    1218,
+    1219,
+    1220,
+    1221,
+    1222,
+    1223,
+    1224,
+    1225,
+    1226,
+    1227,
+    1228,
+    1229,
+    1230,
+    1231,
+    1232,
+    1233,
+    1244,
+    1245,
+    1247,
+    1248,
+    1249,
+    1250,
+    1251,
+    1252,
+    1253
+   ]
+  },
+  {
+   "k": 7,
+   "repo": "boltons",
+   "rel": "boltons/fileutils.py",
+   "line": 492,
+   "dotted": "boltons.fileutils",
+   "o2": "pass",
+   "o2_reaches": true,
+   "names": [
+    "iter_find_files"
+   ],
+   "changed_set": [
+    12,
+    13,
+    408,
+    409,
+    410,
+    411,
+    412,
+    413,
+    414,
+    415,
+    416,
+    417,
+    418,
+    419,
+    420,
+    421,
+    422,
+    423,
+    424,
+    425,
+    426,
+    427,
+    428,
+    440,
+    441,
+    443,
+    444,
+    445,
+    446,
+    448,
+    449,
+    450,
+    451,
+    452,
+    453,
+    454,
+    455,
+    456,
+    457,
+    458,
+    459,
+    460,
+    461,
+    462
+   ]
+  },
+  {
+   "k": 10,
+   "repo": "boltons",
+   "rel": "boltons/namedutils.py",
+   "line": 282,
+   "dotted": "boltons.namedutils",
+   "o2": "fail",
+   "o2_reaches": true,
+   "names": [
+    "namedlist"
+   ],
+   "changed_set": [
+    20,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105,
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115,
+    116,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    134,
+    135,
+    136,
+    137
+   ]
+  },
+  {
+   "k": 17,
+   "repo": "funcy",
+   "rel": "funcy/flow.py",
+   "line": 137,
+   "dotted": "funcy.flow",
+   "o2": "fail",
+   "o2_reaches": true,
+   "names": [
+    "ErrorRateExceeded",
+    "limit_error_rate"
+   ],
+   "changed_set": [
+    7,
+    126,
+    127,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    141,
+    143,
+    144
+   ]
+  },
+  {
+   "k": 18,
+   "repo": "funcy",
+   "rel": "funcy/_inspect.py",
+   "line": 100,
+   "dotted": "funcy._inspect",
+   "o2": "pass",
+   "o2_reaches": false,
+   "names": [
+    "get_spec"
+   ],
+   "changed_set": [
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    38,
+    44,
+    45,
+    46,
+    47,
+    48
+   ]
+  },
+  {
+   "k": 19,
+   "repo": "funcy",
+   "rel": "funcy/decorators.py",
+   "line": 108,
+   "dotted": "funcy.decorators",
+   "o2": "fail",
+   "o2_reaches": true,
+   "names": [
+    "get_argnames",
+    "arggetter"
+   ],
+   "changed_set": [
+    6,
+    7,
+    8,
+    97,
+    98,
+    99,
+    101,
+    102,
+    103,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    115,
+    116,
+    117,
+    118,
+    119,
+    120,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134
+   ]
+  },
+  {
+   "k": 34,
+   "repo": "jmespath",
+   "rel": "jmespath/visitor.py",
+   "line": 227,
+   "dotted": "jmespath.visitor",
+   "o2": "fail",
+   "o2_reaches": false,
+   "names": [
+    "TreeInterpreter"
+   ],
+   "changed_set": [
+    58,
+    60,
+    61,
+    63,
+    64,
+    75
+   ]
+  },
+  {
+   "k": 36,
+   "repo": "jmespath",
+   "rel": "perf/perftest.py",
+   "line": 89,
+   "dotted": "perf.perftest",
+   "o2": "pass",
+   "o2_reaches": false,
+   "names": [
+    "_parse_time"
+   ],
+   "changed_set": [
+    17
+   ]
+  },
+  {
+   "k": 39,
+   "repo": "jmespath",
+   "rel": "jmespath/functions.py",
+   "line": 327,
+   "dotted": "jmespath.functions",
+   "o2": "fail",
+   "o2_reaches": true,
+   "names": [
+    "Functions"
+   ],
+   "changed_set": [
+    245,
+    247
+   ]
+  },
+  {
+   "k": 53,
+   "repo": "more-itertools",
+   "rel": "more_itertools/recipes.py",
+   "line": 660,
+   "dotted": "more_itertools.recipes",
+   "o2": "fail",
+   "o2_reaches": true,
+   "names": [
+    "random_combination_with_replacement",
+    "nth_combination"
+   ],
+   "changed_set": [
+    22,
+    23,
+    530,
+    531,
+    532,
+    535,
+    540,
+    544,
+    547,
+    552
+   ]
+  },
+  {
+   "k": 54,
+   "repo": "more-itertools",
+   "rel": "more_itertools/recipes.py",
+   "line": 1279,
+   "dotted": "more_itertools.recipes",
+   "o2": "pass",
+   "o2_reaches": true,
+   "names": [
+    "loops"
+   ],
+   "changed_set": [
+    1075,
+    1076,
+    1077,
+    1078,
+    1079,
+    1080,
+    1081,
+    1082,
+    1084,
+    1085
+   ]
+  },
+  {
+   "k": 55,
+   "repo": "more-itertools",
+   "rel": "more_itertools/more.py",
+   "line": 4450,
+   "dotted": "more_itertools.more",
+   "o2": "fail",
+   "o2_reaches": true,
+   "names": [
+    "combination_with_replacement_index"
+   ],
+   "changed_set": [
+    3806,
+    3807,
+    3808,
+    3809,
+    3810,
+    3811,
+    3812,
+    3813,
+    3814,
+    3827,
+    3828
+   ]
+  },
+  {
+   "k": 64,
+   "repo": "toolz",
+   "rel": "toolz/functoolz.py",
+   "line": 393,
+   "dotted": "toolz.functoolz",
+   "o2": "fail",
+   "o2_reaches": true,
+   "names": [
+    "memoize"
+   ],
+   "changed_set": [
+    351,
+    352,
+    353,
+    354,
+    355,
+    356,
+    357,
+    358,
+    359,
+    372,
+    374,
+    375,
+    376,
+    377,
+    378,
+    379,
+    380,
+    381,
+    382,
+    383,
+    384,
+    795,
+    796
+   ]
+  },
+  {
+   "k": 66,
+   "repo": "toolz",
+   "rel": "toolz/functoolz.py",
+   "line": 310,
+   "dotted": "toolz.functoolz",
+   "o2": "fail",
+   "o2_reaches": true,
+   "names": [
+    "curry"
+   ],
+   "changed_set": [
+    278,
+    282
+   ]
+  },
+  {
+   "k": 68,
+   "repo": "toolz",
+   "rel": "toolz/_signatures.py",
+   "line": 736,
+   "dotted": "toolz._signatures",
+   "o2": "pass",
+   "o2_reaches": true,
+   "names": [
+    "check_varargs",
+    "_has_varargs"
+   ],
+   "changed_set": [
+    155,
+    165
+   ]
+  }
+ ]
+}

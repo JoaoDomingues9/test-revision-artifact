@@ -1,0 +1,152 @@
+[
+ {
+  "repo": "boltons",
+  "aggregate_id": "pylint_<ROOT>\\.full_mas_work\\boltons\\boltons\\debugutils.py_101",
+  "task_id_prefix": "55ddf294",
+  "qa_outcome": "rejected; the retry produced no candidate; recorded as completed, never applied"
+ },
+ {
+  "repo": "boltons",
+  "aggregate_id": "pylint_<ROOT>\\.full_mas_work\\boltons\\boltons\\timeutils.py_231",
+  "task_id_prefix": "137f3500",
+  "qa_outcome": "rejected; the retry produced no candidate; recorded as completed, never applied"
+ },
+ {
+  "repo": "jmespath",
+  "aggregate_id": "sonarqube_jmespath/parser.py_179",
+  "task_id_prefix": "b2f17d10",
+  "qa_outcome": "rejected; the retry produced no candidate; recorded as completed, never applied"
+ },
+ {
+  "repo": "jmespath",
+  "aggregate_id": "sonarqube_jmespath/parser.py_250",
+  "task_id_prefix": "8cf586c9",
+  "qa_outcome": "rejected; the retry produced no candidate; recorded as completed, never applied"
+ },
+ {
+  "repo": "more-itertools",
+  "aggregate_id": "sonarqube_more_itertools/more.py_3810",
+  "task_id_prefix": "576c322c",
+  "qa_outcome": "rejected; the retry produced no candidate; recorded as completed, never applied"
+ },
+ {
+  "repo": "more-itertools",
+  "aggregate_id": "pylint_<ROOT>\\.full_mas_work\\more-itertools\\more_itertools\\more.py_2839",
+  "task_id_prefix": "c44d0fd1",
+  "qa_outcome": "rejected; the retry produced no candidate; recorded as completed, never applied"
+ },
+ {
+  "repo": "toolz",
+  "aggregate_id": "sonarqube_toolz/itertoolz.py_414",
+  "task_id_prefix": "9dd925ca",
+  "qa_outcome": "rejected; the retry produced no candidate; recorded as completed, never applied"
+ },
+ {
+  "repo": "toolz",
+  "aggregate_id": "sonarqube_tlz/_build_tlz.py_33",
+  "task_id_prefix": "0d8c36d1",
+  "qa_outcome": "rejected; the retry produced no candidate; recorded as completed, never applied"
+ },
+ {
+  "repo": "toolz",
+  "aggregate_id": "sonarqube_toolz/functoolz.py_451",
+  "task_id_prefix": "5f6e84a0",
+  "qa_outcome": "rejected; the retry produced no candidate; recorded as completed, never applied"
+ },
+ {
+  "repo": "apispec",
+  "aggregate_id": "pylint_<ROOT>\\.dataset_work\\apispec\\src\\apispec\\ext\\marshmallow\\schema_resolver.py_18",
+  "task_id_prefix": "9ccf5e42",
+  "qa_outcome": "rejected; the retry produced no candidate; recorded as completed, never applied"
+ },
+ {
+  "repo": "apispec",
+  "aggregate_id": "pylint_<ROOT>\\.dataset_work\\apispec\\src\\apispec\\ext\\marshmallow\\field_converter.py_419",
+  "task_id_prefix": "61b84fcc",
+  "qa_outcome": "rejected; the retry produced no candidate; recorded as completed, never applied"
+ },
+ {
+  "repo": "flask-httpauth",
+  "aggregate_id": "sonarqube_examples/multi_auth.py_28",
+  "task_id_prefix": "c7548bd2",
+  "qa_outcome": "rejected; the retry produced no candidate; recorded as completed, never applied"
+ },
+ {
+  "repo": "jsonschema",
+  "aggregate_id": "sonarqube_jsonschema/_keywords.py_215",
+  "task_id_prefix": "503d2d49",
+  "qa_outcome": "rejected; the retry produced no candidate; recorded as completed, never applied"
+ },
+ {
+  "repo": "jsonschema",
+  "aggregate_id": "sonarqube_jsonschema/_keywords.py_167",
+  "task_id_prefix": "7ff6cde9",
+  "qa_outcome": "rejected; the retry produced no candidate; recorded as completed, never applied"
+ },
+ {
+  "repo": "jsonschema",
+  "aggregate_id": "sonarqube_jsonschema/_legacy_keywords.py_233",
+  "task_id_prefix": "117f4ac5",
+  "qa_outcome": "rejected; the retry produced no candidate; recorded as completed, never applied"
+ },
+ {
+  "repo": "jsonschema",
+  "aggregate_id": "sonarqube_jsonschema/_keywords.py_196",
+  "task_id_prefix": "14512db1",
+  "qa_outcome": "rejected; the retry produced no candidate; recorded as completed, never applied"
+ },
+ {
+  "repo": "markdown",
+  "aggregate_id": "sonarqube_markdown/extensions/attr_list.py_103",
+  "task_id_prefix": "0c144cc2",
+  "qa_outcome": "rejected; the retry produced no candidate; recorded as completed, never applied"
+ },
+ {
+  "repo": "mistune",
+  "aggregate_id": "sonarqube_src/mistune/renderers/markdown.py_42",
+  "task_id_prefix": "627f240e",
+  "qa_outcome": "rejected; the retry produced no candidate; recorded as completed, never applied"
+ },
+ {
+  "repo": "mistune",
+  "aggregate_id": "sonarqube_src/mistune/toc.py_97",
+  "task_id_prefix": "fd87e701",
+  "qa_outcome": "rejected; the retry produced no candidate; recorded as completed, never applied"
+ },
+ {
+  "repo": "mistune",
+  "aggregate_id": "pylint_<ROOT>\\.dataset_work\\mistune\\src\\mistune\\plugins\\footnotes.py_114",
+  "task_id_prefix": "cea3e175",
+  "qa_outcome": "rejected; the retry produced no candidate; recorded as completed, never applied"
+ },
+ {
+  "repo": "python-box",
+  "aggregate_id": "pylint_<ROOT>\\.dataset_work\\python-box\\box\\box_list.py_324",
+  "task_id_prefix": "444a8243",
+  "qa_outcome": "rejected; the retry produced no candidate; recorded as completed, never applied"
+ },
+ {
+  "repo": "python-box",
+  "aggregate_id": "sonarqube_box/box.py_425",
+  "task_id_prefix": "892f9988",
+  "qa_outcome": "rejected; the retry produced no candidate; recorded as completed, never applied"
+ },
+ {
+  "repo": "python-box",
+  "aggregate_id": "sonarqube_box/box.py_242",
+  "task_id_prefix": "2967f26d",
+  "qa_outcome": "rejected; the retry produced no candidate; recorded as completed, never applied"
+ },
+ {
+  "repo": "validators",
+  "aggregate_id": "sonarqube_src/validators/i18n/fi.py_14",
+  "task_id_prefix": "20f0f189",
+  "qa_outcome": "rejected; the retry produced no candidate; recorded as completed, never applied"
+ },
+ {
+  "repo": "webargs",
+  "aggregate_id": "pylint_<ROOT>\\.dataset_work\\webargs\\examples\\falcon_example.py_64",
+  "task_id_prefix": "4e594dfd",
+  "qa_outcome": "rejected; the retry produced no candidate; recorded as completed, never applied"
+ }
+]

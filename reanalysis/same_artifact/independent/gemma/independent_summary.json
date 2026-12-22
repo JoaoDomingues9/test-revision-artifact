@@ -1,0 +1,101 @@
+{
+ "candidates": 74,
+ "repositories": [
+  "boltons",
+  "funcy",
+  "jmespath",
+  "more-itertools",
+  "toolz"
+ ],
+ "artifact": {
+  "built": 56,
+  "unavailable: no definition to replace": 18
+ },
+ "built_judged": {
+  "n": 56,
+  "suite_rejects": 45,
+  "module_imports": 41,
+  "importable_suite_rejects": 31,
+  "suite_timeouts": 0
+ },
+ "generated_test_on_importable": {
+  "with_test": 33,
+  "suite_rejects_with_test": 25,
+  "suite_rejects_test_passes": 1,
+  "of_which_reaches": 1,
+  "of_which_fails_on_original": 1,
+  "suite_accepts_with_test": 8,
+  "suite_accepts_test_passes": 2
+ },
+ "selection": {
+  "eligible": 41,
+  "pool_after_exclusions": 37,
+  "selected": 15,
+  "max_per_repo": {
+   "fail": 2,
+   "pass": 1
+  }
+ },
+ "compared": 15,
+ "llm_errors": 0,
+ "suite_rejects": {
+  "n": 10,
+  "repositories": 5,
+  "original_last_file_on_patched": {
+   "fail": 9,
+   "pass": 0,
+   "unknown": 1
+  },
+  "original_kept_on_patched": {
+   "fail": 9,
+   "pass": 0,
+   "unknown": 1
+  },
+  "patched_last_file_on_patched": {
+   "fail": 4,
+   "pass": 6,
+   "unknown": 0
+  },
+  "patched_kept_on_original": {
+   "fail": 8,
+   "pass": 2,
+   "unknown": 0
+  },
+  "pairs_original_vs_patched_last_file": {
+   "fail/pass": 6,
+   "fail/fail": 3,
+   "unknown/fail": 1
+  }
+ },
+ "suite_accepts": {
+  "n": 5,
+  "repositories": 5,
+  "original_last_file_on_patched": {
+   "fail": 2,
+   "pass": 2,
+   "unknown": 1
+  },
+  "original_kept_on_patched": {
+   "fail": 2,
+   "pass": 2,
+   "unknown": 1
+  },
+  "patched_last_file_on_patched": {
+   "fail": 2,
+   "pass": 2,
+   "unknown": 1
+  },
+  "patched_kept_on_original": {
+   "fail": 1,
+   "pass": 3,
+   "unknown": 1
+  },
+  "pairs_original_vs_patched_last_file": {
+   "fail/fail": 1,
+   "unknown/unknown": 1,
+   "pass/fail": 1,
+   "fail/pass": 1,
+   "pass/pass": 1
+  }
+ }
+}

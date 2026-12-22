@@ -1,0 +1,64 @@
+{
+ "study": {
+  "n": 20,
+  "read-original_fb-original": 0,
+  "read-original_fb-patched": 1,
+  "read-patched_fb-original": 0,
+  "read-patched_fb-patched": 5,
+  "crossed_sep_orig_side": {
+   "read-original_fb-patched": 7,
+   "read-patched_fb-original": 11
+  },
+  "crossed_kept_fail_other": {
+   "read-original_fb-patched": 7,
+   "read-patched_fb-original": 11
+  },
+  "revision": {
+   "more": 5,
+   "fewer": 0,
+   "sign_p": 0.0625
+  },
+  "reading": {
+   "more": 5,
+   "fewer": 1,
+   "sign_p": 0.2188
+  }
+ },
+ "gemma": {
+  "n": 10,
+  "read-original_fb-original": 0,
+  "read-original_fb-patched": 2,
+  "read-patched_fb-original": 0,
+  "read-patched_fb-patched": 6,
+  "crossed_sep_orig_side": {
+   "read-original_fb-patched": 4,
+   "read-patched_fb-original": 9
+  },
+  "crossed_kept_fail_other": {
+   "read-original_fb-patched": 4,
+   "read-patched_fb-original": 9
+  },
+  "revision": {
+   "more": 6,
+   "fewer": 0,
+   "sign_p": 0.0312
+  },
+  "reading": {
+   "more": 4,
+   "fewer": 0,
+   "sign_p": 0.125
+  }
+ },
+ "pooled": {
+  "revision": {
+   "more": 11,
+   "fewer": 0,
+   "sign_p": 0.001
+  },
+  "reading": {
+   "more": 9,
+   "fewer": 1,
+   "sign_p": 0.0215
+  }
+ }
+}

@@ -1,0 +1,175 @@
+[
+ {
+  "set": "accepted 23",
+  "k": 29,
+  "repo": "toolz",
+  "body_lines": [
+   136,
+   138,
+   145,
+   163
+  ],
+  "suite": "pass",
+  "suite_reached": [
+   163
+  ],
+  "char": "pass",
+  "char_reached": [
+   163
+  ]
+ },
+ {
+  "set": "accepted 23",
+  "k": 63,
+  "repo": "sqlparse",
+  "body_lines": [
+   9,
+   10,
+   14,
+   17,
+   21,
+   24,
+   32
+  ],
+  "suite": "fail",
+  "suite_reached": [],
+  "o0": "fail",
+  "o0_reached": []
+ },
+ {
+  "set": "accepted 23",
+  "k": 64,
+  "repo": "sqlparse",
+  "body_lines": [
+   8,
+   12
+  ],
+  "suite": "fail",
+  "suite_reached": [],
+  "o0": "pass",
+  "o0_reached": [],
+  "char": "fail",
+  "char_reached": []
+ },
+ {
+  "set": "accepted 23",
+  "k": 66,
+  "repo": "sqlparse",
+  "body_lines": [
+   12,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   25,
+   28,
+   29,
+   30,
+   31,
+   32,
+   33,
+   36,
+   37,
+   38,
+   39,
+   41,
+   42,
+   43
+  ],
+  "suite": "fail",
+  "suite_reached": [],
+  "o0": "pass",
+  "o0_reached": [
+   12,
+   14,
+   15,
+   16,
+   17,
+   18,
+   19,
+   20,
+   21,
+   22,
+   23,
+   24,
+   29,
+   30,
+   31,
+   32,
+   33,
+   36,
+   37,
+   38,
+   39,
+   41,
+   43
+  ],
+  "char": "fail",
+  "char_reached": []
+ },
+ {
+  "set": "study_generator",
+  "k": 184,
+  "repo": "sqlparse",
+  "body_lines": [
+   21,
+   25,
+   26,
+   28
+  ],
+  "suite": "pass",
+  "suite_reached": [],
+  "o0": "fail",
+  "o0_reached": [],
+  "char": "fail",
+  "char_reached": []
+ },
+ {
+  "set": "study_generator",
+  "k": 199,
+  "repo": "toolz",
+  "body_lines": [
+   98
+  ],
+  "suite": "pass",
+  "suite_reached": [
+   98
+  ],
+  "o0": "pass",
+  "o0_reached": [
+   98
+  ],
+  "char": "pass",
+  "char_reached": [
+   98
+  ]
+ },
+ {
+  "set": "gemma4_latest",
+  "k": 68,
+  "repo": "toolz",
+  "body_lines": [
+   155,
+   165
+  ],
+  "suite": "pass",
+  "suite_reached": [
+   155,
+   165
+  ],
+  "o0": "fail",
+  "o0_reached": [],
+  "char": "pass",
+  "char_reached": [
+   155,
+   165
+  ]
+ }
+]

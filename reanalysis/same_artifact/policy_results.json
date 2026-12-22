@@ -1,0 +1,1235 @@
+{
+ "tiers": {
+  "O0 only (pipeline's own test)": [
+   "O0"
+  ],
+  "O2 only": [
+   "O2"
+  ],
+  "O2 + O0orig": [
+   "O2",
+   "O0orig"
+  ],
+  "O2 + O0orig + O0 + P": [
+   "O2",
+   "O0orig",
+   "O0",
+   "P"
+  ]
+ },
+ "summary": {
+  "O0 only (pipeline's own test)": {
+   "accept": 1,
+   "reject": 4,
+   "refer": 53,
+   "accepted_k": [
+    79
+   ],
+   "accepted_suite_rejects": [
+    79
+   ],
+   "known_changes_rejected": [],
+   "suite_rejections_rejected": 4,
+   "built_referred": 18
+  },
+  "O2 only": {
+   "accept": 3,
+   "reject": 18,
+   "refer": 37,
+   "accepted_k": [
+    5,
+    21,
+    29
+   ],
+   "accepted_suite_rejects": [],
+   "known_changes_rejected": [],
+   "suite_rejections_rejected": 18,
+   "built_referred": 2
+  },
+  "O2 + O0orig": {
+   "accept": 2,
+   "reject": 20,
+   "refer": 36,
+   "accepted_k": [
+    21,
+    29
+   ],
+   "accepted_suite_rejects": [],
+   "known_changes_rejected": [
+    "get_format_args",
+    "AbortThread"
+   ],
+   "suite_rejections_rejected": 18,
+   "built_referred": 1
+  },
+  "O2 + O0orig + O0 + P": {
+   "accept": 2,
+   "reject": 20,
+   "refer": 36,
+   "accepted_k": [
+    21,
+    29
+   ],
+   "accepted_suite_rejects": [],
+   "known_changes_rejected": [
+    "get_format_args",
+    "AbortThread"
+   ],
+   "suite_rejections_rejected": 18,
+   "built_referred": 1
+  }
+ },
+ "rows": [
+  {
+   "k": 1,
+   "repo": "boltons",
+   "built": false,
+   "module_imports": null,
+   "suite": null,
+   "checks": {},
+   "O0 only (pipeline's own test)": "refer",
+   "O2 only": "refer",
+   "O2 + O0orig": "refer",
+   "O2 + O0orig + O0 + P": "refer"
+  },
+  {
+   "k": 2,
+   "repo": "boltons",
+   "built": false,
+   "module_imports": null,
+   "suite": null,
+   "checks": {},
+   "O0 only (pipeline's own test)": "refer",
+   "O2 only": "refer",
+   "O2 + O0orig": "refer",
+   "O2 + O0orig + O0 + P": "refer"
+  },
+  {
+   "k": 3,
+   "repo": "boltons",
+   "built": true,
+   "module_imports": true,
+   "suite": "pass",
+   "checks": {
+    "O2": {
+     "pristine": "pass",
+     "patched": "pass",
+     "reaches": false,
+     "class": "support"
+    },
+    "O0": {
+     "pristine": "pass",
+     "patched": "pass",
+     "reaches": false,
+     "class": "support"
+    },
+    "O0orig": {
+     "pristine": "pass",
+     "patched": "pass",
+     "reaches": false,
+     "class": "support"
+    },
+    "P": {
+     "pristine": "pass",
+     "patched": "pass",
+     "reaches": false,
+     "class": "support"
+    }
+   },
+   "O0 only (pipeline's own test)": "refer",
+   "O2 only": "refer",
+   "O2 + O0orig": "refer",
+   "O2 + O0orig + O0 + P": "refer"
+  },
+  {
+   "k": 4,
+   "repo": "boltons",
+   "built": false,
+   "module_imports": null,
+   "suite": null,
+   "checks": {},
+   "O0 only (pipeline's own test)": "refer",
+   "O2 only": "refer",
+   "O2 + O0orig": "refer",
+   "O2 + O0orig + O0 + P": "refer"
+  },
+  {
+   "k": 5,
+   "repo": "boltons",
+   "built": true,
+   "module_imports": true,
+   "suite": "pass",
+   "checks": {
+    "O2": {
+     "pristine": "pass",
+     "patched": "pass",
+     "reaches": true,
+     "class": "support"
+    },
+    "O0": {
+     "pristine": "fail",
+     "patched": "fail",
+     "reaches": false,
+     "class": "none"
+    },
+    "O0orig": {
+     "pristine": "pass",
+     "patched": "fail",
+     "reaches": true,
+     "class": "change"
+    },
+    "P": {
+     "pristine": "pass",
+     "patched": "pass",
+     "reaches": true,
+     "class": "support"
+    }
+   },
+   "O0 only (pipeline's own test)": "refer",
+   "O2 only": "accept",
+   "O2 + O0orig": "reject",
+   "O2 + O0orig + O0 + P": "reject"
+  },
+  {
+   "k": 6,
+   "repo": "boltons",
+   "built": false,
+   "module_imports": null,
+   "suite": null,
+   "checks": {},
+   "O0 only (pipeline's own test)": "refer",
+   "O2 only": "refer",
+   "O2 + O0orig": "refer",
+   "O2 + O0orig + O0 + P": "refer"
+  },
+  {
+   "k": 7,
+   "repo": "boltons",
+   "built": false,
+   "module_imports": null,
+   "suite": null,
+   "checks": {},
+   "O0 only (pipeline's own test)": "refer",
+   "O2 only": "refer",
+   "O2 + O0orig": "refer",
+   "O2 + O0orig + O0 + P": "refer"
+  },
+  {
+   "k": 9,
+   "repo": "boltons",
+   "built": true,
+   "module_imports": false,
+   "suite": "fail",
+   "checks": {
+    "O2": {
+     "pristine": "pass",
+     "patched": "fail",
+     "reaches": false,
+     "class": "change"
+    },
+    "O0": {
+     "pristine": "fail",
+     "patched": "fail",
+     "reaches": false,
+     "class": "none"
+    },
+    "O0orig": {
+     "pristine": "pass",
+     "patched": "fail",
+     "reaches": false,
+     "class": "change"
+    }
+   },
+   "O0 only (pipeline's own test)": "refer",
+   "O2 only": "reject",
+   "O2 + O0orig": "reject",
+   "O2 + O0orig + O0 + P": "reject"
+  },
+  {
+   "k": 10,
+   "repo": "funcy",
+   "built": false,
+   "module_imports": null,
+   "suite": null,
+   "checks": {},
+   "O0 only (pipeline's own test)": "refer",
+   "O2 only": "refer",
+   "O2 + O0orig": "refer",
+   "O2 + O0orig + O0 + P": "refer"
+  },
+  {
+   "k": 11,
+   "repo": "funcy",
+   "built": false,
+   "module_imports": null,
+   "suite": null,
+   "checks": {},
+   "O0 only (pipeline's own test)": "refer",
+   "O2 only": "refer",
+   "O2 + O0orig": "refer",
+   "O2 + O0orig + O0 + P": "refer"
+  },
+  {
+   "k": 12,
+   "repo": "funcy",
+   "built": false,
+   "module_imports": null,
+   "suite": null,
+   "checks": {},
+   "O0 only (pipeline's own test)": "refer",
+   "O2 only": "refer",
+   "O2 + O0orig": "refer",
+   "O2 + O0orig + O0 + P": "refer"
+  },
+  {
+   "k": 13,
+   "repo": "funcy",
+   "built": true,
+   "module_imports": false,
+   "suite": "fail",
+   "checks": {
+    "O2": {
+     "pristine": "pass",
+     "patched": "fail",
+     "reaches": false,
+     "class": "change"
+    },
+    "O0orig": {
+     "pristine": "pass",
+     "patched": "fail",
+     "reaches": false,
+     "class": "change"
+    }
+   },
+   "O0 only (pipeline's own test)": "refer",
+   "O2 only": "reject",
+   "O2 + O0orig": "reject",
+   "O2 + O0orig + O0 + P": "reject"
+  },
+  {
+   "k": 16,
+   "repo": "jmespath",
+   "built": false,
+   "module_imports": null,
+   "suite": null,
+   "checks": {},
+   "O0 only (pipeline's own test)": "refer",
+   "O2 only": "refer",
+   "O2 + O0orig": "refer",
+   "O2 + O0orig + O0 + P": "refer"
+  },
+  {
+   "k": 17,
+   "repo": "more-itertools",
+   "built": true,
+   "module_imports": true,
+   "suite": "fail",
+   "checks": {
+    "O2": {
+     "pristine": "pass",
+     "patched": "fail",
+     "reaches": true,
+     "class": "change"
+    },
+    "O0": {
+     "pristine": "fail",
+     "patched": "fail",
+     "reaches": false,
+     "class": "none"
+    },
+    "O0orig": {
+     "pristine": "pass",
+     "patched": "fail",
+     "reaches": true,
+     "class": "change"
+    },
+    "P": {
+     "pristine": "fail",
+     "patched": "pass",
+     "reaches": true,
+     "class": "change"
+    }
+   },
+   "O0 only (pipeline's own test)": "refer",
+   "O2 only": "reject",
+   "O2 + O0orig": "reject",
+   "O2 + O0orig + O0 + P": "reject"
+  },
+  {
+   "k": 19,
+   "repo": "more-itertools",
+   "built": true,
+   "module_imports": true,
+   "suite": "pass",
+   "checks": {
+    "O2": {
+     "pristine": "pass",
+     "patched": "pass",
+     "reaches": false,
+     "class": "support"
+    },
+    "O0orig": {
+     "pristine": "pass",
+     "patched": "fail",
+     "reaches": false,
+     "class": "change"
+    },
+    "P": {
+     "pristine": "fail",
+     "patched": "pass",
+     "reaches": false,
+     "class": "change"
+    }
+   },
+   "O0 only (pipeline's own test)": "refer",
+   "O2 only": "refer",
+   "O2 + O0orig": "reject",
+   "O2 + O0orig + O0 + P": "reject"
+  },
+  {
+   "k": 20,
+   "repo": "more-itertools",
+   "built": false,
+   "module_imports": null,
+   "suite": null,
+   "checks": {},
+   "O0 only (pipeline's own test)": "refer",
+   "O2 only": "refer",
+   "O2 + O0orig": "refer",
+   "O2 + O0orig + O0 + P": "refer"
+  },
+  {
+   "k": 21,
+   "repo": "more-itertools",
+   "built": true,
+   "module_imports": true,
+   "suite": "pass",
+   "checks": {
+    "O2": {
+     "pristine": "pass",
+     "patched": "pass",
+     "reaches": true,
+     "class": "support"
+    },
+    "O0": {
+     "pristine": "pass",
+     "patched": "pass",
+     "reaches": false,
+     "class": "support"
+    },
+    "O0orig": {
+     "pristine": "pass",
+     "patched": "pass",
+     "reaches": true,
+     "class": "support"
+    },
+    "P": {
+     "pristine": "pass",
+     "patched": "pass",
+     "reaches": true,
+     "class": "support"
+    }
+   },
+   "O0 only (pipeline's own test)": "refer",
+   "O2 only": "accept",
+   "O2 + O0orig": "accept",
+   "O2 + O0orig + O0 + P": "accept"
+  },
+  {
+   "k": 23,
+   "repo": "more-itertools",
+   "built": false,
+   "module_imports": null,
+   "suite": null,
+   "checks": {},
+   "O0 only (pipeline's own test)": "refer",
+   "O2 only": "refer",
+   "O2 + O0orig": "refer",
+   "O2 + O0orig + O0 + P": "refer"
+  },
+  {
+   "k": 25,
+   "repo": "toolz",
+   "built": false,
+   "module_imports": null,
+   "suite": null,
+   "checks": {},
+   "O0 only (pipeline's own test)": "refer",
+   "O2 only": "refer",
+   "O2 + O0orig": "refer",
+   "O2 + O0orig + O0 + P": "refer"
+  },
+  {
+   "k": 28,
+   "repo": "toolz",
+   "built": false,
+   "module_imports": null,
+   "suite": null,
+   "checks": {},
+   "O0 only (pipeline's own test)": "refer",
+   "O2 only": "refer",
+   "O2 + O0orig": "refer",
+   "O2 + O0orig + O0 + P": "refer"
+  },
+  {
+   "k": 29,
+   "repo": "toolz",
+   "built": true,
+   "module_imports": true,
+   "suite": "pass",
+   "checks": {
+    "O2": {
+     "pristine": "pass",
+     "patched": "pass",
+     "reaches": true,
+     "class": "support"
+    },
+    "O0orig": {
+     "pristine": "pass",
+     "patched": "pass",
+     "reaches": true,
+     "class": "support"
+    },
+    "P": {
+     "pristine": "pass",
+     "patched": "pass",
+     "reaches": true,
+     "class": "support"
+    }
+   },
+   "O0 only (pipeline's own test)": "refer",
+   "O2 only": "accept",
+   "O2 + O0orig": "accept",
+   "O2 + O0orig + O0 + P": "accept"
+  },
+  {
+   "k": 30,
+   "repo": "toolz",
+   "built": false,
+   "module_imports": null,
+   "suite": null,
+   "checks": {},
+   "O0 only (pipeline's own test)": "refer",
+   "O2 only": "refer",
+   "O2 + O0orig": "refer",
+   "O2 + O0orig + O0 + P": "refer"
+  },
+  {
+   "k": 31,
+   "repo": "toolz",
+   "built": false,
+   "module_imports": null,
+   "suite": null,
+   "checks": {},
+   "O0 only (pipeline's own test)": "refer",
+   "O2 only": "refer",
+   "O2 + O0orig": "refer",
+   "O2 + O0orig + O0 + P": "refer"
+  },
+  {
+   "k": 32,
+   "repo": "apispec",
+   "built": false,
+   "module_imports": null,
+   "suite": null,
+   "checks": {},
+   "O0 only (pipeline's own test)": "refer",
+   "O2 only": "refer",
+   "O2 + O0orig": "refer",
+   "O2 + O0orig + O0 + P": "refer"
+  },
+  {
+   "k": 35,
+   "repo": "flask-httpauth",
+   "built": true,
+   "module_imports": true,
+   "suite": "fail",
+   "checks": {
+    "O2": {
+     "pristine": "pass",
+     "patched": "fail",
+     "reaches": false,
+     "class": "change"
+    },
+    "O0orig": {
+     "pristine": "pass",
+     "patched": "fail",
+     "reaches": false,
+     "class": "change"
+    },
+    "P": {
+     "pristine": "fail",
+     "patched": "pass",
+     "reaches": false,
+     "class": "change"
+    }
+   },
+   "O0 only (pipeline's own test)": "refer",
+   "O2 only": "reject",
+   "O2 + O0orig": "reject",
+   "O2 + O0orig + O0 + P": "reject"
+  },
+  {
+   "k": 36,
+   "repo": "flask-httpauth",
+   "built": false,
+   "module_imports": null,
+   "suite": null,
+   "checks": {},
+   "O0 only (pipeline's own test)": "refer",
+   "O2 only": "refer",
+   "O2 + O0orig": "refer",
+   "O2 + O0orig + O0 + P": "refer"
+  },
+  {
+   "k": 37,
+   "repo": "flask-httpauth",
+   "built": false,
+   "module_imports": null,
+   "suite": null,
+   "checks": {},
+   "O0 only (pipeline's own test)": "refer",
+   "O2 only": "refer",
+   "O2 + O0orig": "refer",
+   "O2 + O0orig + O0 + P": "refer"
+  },
+  {
+   "k": 38,
+   "repo": "flask-httpauth",
+   "built": false,
+   "module_imports": null,
+   "suite": null,
+   "checks": {},
+   "O0 only (pipeline's own test)": "refer",
+   "O2 only": "refer",
+   "O2 + O0orig": "refer",
+   "O2 + O0orig + O0 + P": "refer"
+  },
+  {
+   "k": 39,
+   "repo": "flask-httpauth",
+   "built": false,
+   "module_imports": null,
+   "suite": null,
+   "checks": {},
+   "O0 only (pipeline's own test)": "refer",
+   "O2 only": "refer",
+   "O2 + O0orig": "refer",
+   "O2 + O0orig + O0 + P": "refer"
+  },
+  {
+   "k": 40,
+   "repo": "flask-httpauth",
+   "built": false,
+   "module_imports": null,
+   "suite": null,
+   "checks": {},
+   "O0 only (pipeline's own test)": "refer",
+   "O2 only": "refer",
+   "O2 + O0orig": "refer",
+   "O2 + O0orig + O0 + P": "refer"
+  },
+  {
+   "k": 41,
+   "repo": "flask-httpauth",
+   "built": false,
+   "module_imports": null,
+   "suite": null,
+   "checks": {},
+   "O0 only (pipeline's own test)": "refer",
+   "O2 only": "refer",
+   "O2 + O0orig": "refer",
+   "O2 + O0orig + O0 + P": "refer"
+  },
+  {
+   "k": 43,
+   "repo": "flask-httpauth",
+   "built": false,
+   "module_imports": null,
+   "suite": null,
+   "checks": {},
+   "O0 only (pipeline's own test)": "refer",
+   "O2 only": "refer",
+   "O2 + O0orig": "refer",
+   "O2 + O0orig + O0 + P": "refer"
+  },
+  {
+   "k": 52,
+   "repo": "python-box",
+   "built": false,
+   "module_imports": null,
+   "suite": null,
+   "checks": {},
+   "O0 only (pipeline's own test)": "refer",
+   "O2 only": "refer",
+   "O2 + O0orig": "refer",
+   "O2 + O0orig + O0 + P": "refer"
+  },
+  {
+   "k": 53,
+   "repo": "python-box",
+   "built": false,
+   "module_imports": null,
+   "suite": null,
+   "checks": {},
+   "O0 only (pipeline's own test)": "refer",
+   "O2 only": "refer",
+   "O2 + O0orig": "refer",
+   "O2 + O0orig + O0 + P": "refer"
+  },
+  {
+   "k": 54,
+   "repo": "python-box",
+   "built": true,
+   "module_imports": false,
+   "suite": "fail",
+   "checks": {
+    "O2": {
+     "pristine": "pass",
+     "patched": "fail",
+     "reaches": false,
+     "class": "change"
+    }
+   },
+   "O0 only (pipeline's own test)": "refer",
+   "O2 only": "reject",
+   "O2 + O0orig": "reject",
+   "O2 + O0orig + O0 + P": "reject"
+  },
+  {
+   "k": 55,
+   "repo": "python-box",
+   "built": false,
+   "module_imports": null,
+   "suite": null,
+   "checks": {},
+   "O0 only (pipeline's own test)": "refer",
+   "O2 only": "refer",
+   "O2 + O0orig": "refer",
+   "O2 + O0orig + O0 + P": "refer"
+  },
+  {
+   "k": 56,
+   "repo": "python-box",
+   "built": true,
+   "module_imports": false,
+   "suite": "fail",
+   "checks": {
+    "O2": {
+     "pristine": "pass",
+     "patched": "fail",
+     "reaches": false,
+     "class": "change"
+    },
+    "O0orig": {
+     "pristine": "pass",
+     "patched": "fail",
+     "reaches": false,
+     "class": "change"
+    }
+   },
+   "O0 only (pipeline's own test)": "refer",
+   "O2 only": "reject",
+   "O2 + O0orig": "reject",
+   "O2 + O0orig + O0 + P": "reject"
+  },
+  {
+   "k": 60,
+   "repo": "python-box",
+   "built": false,
+   "module_imports": null,
+   "suite": null,
+   "checks": {},
+   "O0 only (pipeline's own test)": "refer",
+   "O2 only": "refer",
+   "O2 + O0orig": "refer",
+   "O2 + O0orig + O0 + P": "refer"
+  },
+  {
+   "k": 61,
+   "repo": "python-box",
+   "built": true,
+   "module_imports": false,
+   "suite": "fail",
+   "checks": {
+    "O2": {
+     "pristine": "pass",
+     "patched": "fail",
+     "reaches": false,
+     "class": "change"
+    }
+   },
+   "O0 only (pipeline's own test)": "refer",
+   "O2 only": "reject",
+   "O2 + O0orig": "reject",
+   "O2 + O0orig + O0 + P": "reject"
+  },
+  {
+   "k": 62,
+   "repo": "python-box",
+   "built": false,
+   "module_imports": null,
+   "suite": null,
+   "checks": {},
+   "O0 only (pipeline's own test)": "refer",
+   "O2 only": "refer",
+   "O2 + O0orig": "refer",
+   "O2 + O0orig + O0 + P": "refer"
+  },
+  {
+   "k": 63,
+   "repo": "sqlparse",
+   "built": true,
+   "module_imports": true,
+   "suite": "fail",
+   "checks": {
+    "O2": {
+     "pristine": "pass",
+     "patched": "fail",
+     "reaches": false,
+     "class": "change"
+    },
+    "O0": {
+     "pristine": "fail",
+     "patched": "fail",
+     "reaches": false,
+     "class": "none"
+    },
+    "P": {
+     "pristine": "fail",
+     "patched": "pass",
+     "reaches": false,
+     "class": "change"
+    }
+   },
+   "O0 only (pipeline's own test)": "refer",
+   "O2 only": "reject",
+   "O2 + O0orig": "reject",
+   "O2 + O0orig + O0 + P": "reject"
+  },
+  {
+   "k": 64,
+   "repo": "sqlparse",
+   "built": true,
+   "module_imports": true,
+   "suite": "fail",
+   "checks": {
+    "O2": {
+     "pristine": "pass",
+     "patched": "fail",
+     "reaches": false,
+     "class": "change"
+    },
+    "O0": {
+     "pristine": "pass",
+     "patched": "pass",
+     "reaches": false,
+     "class": "support"
+    },
+    "O0orig": {
+     "pristine": "pass",
+     "patched": "fail",
+     "reaches": false,
+     "class": "change"
+    },
+    "P": {
+     "pristine": "fail",
+     "patched": "pass",
+     "reaches": false,
+     "class": "change"
+    }
+   },
+   "O0 only (pipeline's own test)": "refer",
+   "O2 only": "reject",
+   "O2 + O0orig": "reject",
+   "O2 + O0orig + O0 + P": "reject"
+  },
+  {
+   "k": 65,
+   "repo": "sqlparse",
+   "built": false,
+   "module_imports": null,
+   "suite": null,
+   "checks": {},
+   "O0 only (pipeline's own test)": "refer",
+   "O2 only": "refer",
+   "O2 + O0orig": "refer",
+   "O2 + O0orig + O0 + P": "refer"
+  },
+  {
+   "k": 66,
+   "repo": "sqlparse",
+   "built": true,
+   "module_imports": true,
+   "suite": "fail",
+   "checks": {
+    "O2": {
+     "pristine": "pass",
+     "patched": "fail",
+     "reaches": false,
+     "class": "change"
+    },
+    "O0": {
+     "pristine": "fail",
+     "patched": "pass",
+     "reaches": true,
+     "class": "change"
+    },
+    "O0orig": {
+     "pristine": "pass",
+     "patched": "fail",
+     "reaches": false,
+     "class": "change"
+    },
+    "P": {
+     "pristine": "fail",
+     "patched": "pass",
+     "reaches": true,
+     "class": "change"
+    }
+   },
+   "O0 only (pipeline's own test)": "reject",
+   "O2 only": "reject",
+   "O2 + O0orig": "reject",
+   "O2 + O0orig + O0 + P": "reject"
+  },
+  {
+   "k": 68,
+   "repo": "validators",
+   "built": false,
+   "module_imports": null,
+   "suite": null,
+   "checks": {},
+   "O0 only (pipeline's own test)": "refer",
+   "O2 only": "refer",
+   "O2 + O0orig": "refer",
+   "O2 + O0orig + O0 + P": "refer"
+  },
+  {
+   "k": 69,
+   "repo": "validators",
+   "built": true,
+   "module_imports": true,
+   "suite": "fail",
+   "checks": {
+    "O2": {
+     "pristine": "pass",
+     "patched": "fail",
+     "reaches": true,
+     "class": "change"
+    },
+    "O0": {
+     "pristine": "fail",
+     "patched": "pass",
+     "reaches": true,
+     "class": "change"
+    },
+    "O0orig": {
+     "pristine": "pass",
+     "patched": "fail",
+     "reaches": true,
+     "class": "change"
+    },
+    "P": {
+     "pristine": "fail",
+     "patched": "pass",
+     "reaches": true,
+     "class": "change"
+    }
+   },
+   "O0 only (pipeline's own test)": "reject",
+   "O2 only": "reject",
+   "O2 + O0orig": "reject",
+   "O2 + O0orig + O0 + P": "reject"
+  },
+  {
+   "k": 70,
+   "repo": "voluptuous",
+   "built": false,
+   "module_imports": null,
+   "suite": null,
+   "checks": {},
+   "O0 only (pipeline's own test)": "refer",
+   "O2 only": "refer",
+   "O2 + O0orig": "refer",
+   "O2 + O0orig + O0 + P": "refer"
+  },
+  {
+   "k": 71,
+   "repo": "voluptuous",
+   "built": false,
+   "module_imports": null,
+   "suite": null,
+   "checks": {},
+   "O0 only (pipeline's own test)": "refer",
+   "O2 only": "refer",
+   "O2 + O0orig": "refer",
+   "O2 + O0orig + O0 + P": "refer"
+  },
+  {
+   "k": 72,
+   "repo": "voluptuous",
+   "built": true,
+   "module_imports": false,
+   "suite": "fail",
+   "checks": {
+    "O2": {
+     "pristine": "pass",
+     "patched": "fail",
+     "reaches": false,
+     "class": "change"
+    },
+    "O0orig": {
+     "pristine": "pass",
+     "patched": "fail",
+     "reaches": false,
+     "class": "change"
+    }
+   },
+   "O0 only (pipeline's own test)": "refer",
+   "O2 only": "reject",
+   "O2 + O0orig": "reject",
+   "O2 + O0orig + O0 + P": "reject"
+  },
+  {
+   "k": 73,
+   "repo": "voluptuous",
+   "built": false,
+   "module_imports": null,
+   "suite": null,
+   "checks": {},
+   "O0 only (pipeline's own test)": "refer",
+   "O2 only": "refer",
+   "O2 + O0orig": "refer",
+   "O2 + O0orig + O0 + P": "refer"
+  },
+  {
+   "k": 74,
+   "repo": "voluptuous",
+   "built": true,
+   "module_imports": false,
+   "suite": "fail",
+   "checks": {
+    "O2": {
+     "pristine": "pass",
+     "patched": "fail",
+     "reaches": false,
+     "class": "change"
+    },
+    "O0": {
+     "pristine": "pass",
+     "patched": "fail",
+     "reaches": false,
+     "class": "change"
+    },
+    "O0orig": {
+     "pristine": "pass",
+     "patched": "fail",
+     "reaches": false,
+     "class": "change"
+    }
+   },
+   "O0 only (pipeline's own test)": "reject",
+   "O2 only": "reject",
+   "O2 + O0orig": "reject",
+   "O2 + O0orig + O0 + P": "reject"
+  },
+  {
+   "k": 75,
+   "repo": "voluptuous",
+   "built": true,
+   "module_imports": true,
+   "suite": "fail",
+   "checks": {
+    "O2": {
+     "pristine": "pass",
+     "patched": "fail",
+     "reaches": false,
+     "class": "change"
+    },
+    "O0orig": {
+     "pristine": "pass",
+     "patched": "fail",
+     "reaches": false,
+     "class": "change"
+    },
+    "P": {
+     "pristine": "fail",
+     "patched": "pass",
+     "reaches": false,
+     "class": "change"
+    }
+   },
+   "O0 only (pipeline's own test)": "refer",
+   "O2 only": "reject",
+   "O2 + O0orig": "reject",
+   "O2 + O0orig + O0 + P": "reject"
+  },
+  {
+   "k": 76,
+   "repo": "voluptuous",
+   "built": false,
+   "module_imports": null,
+   "suite": null,
+   "checks": {},
+   "O0 only (pipeline's own test)": "refer",
+   "O2 only": "refer",
+   "O2 + O0orig": "refer",
+   "O2 + O0orig + O0 + P": "refer"
+  },
+  {
+   "k": 77,
+   "repo": "voluptuous",
+   "built": true,
+   "module_imports": true,
+   "suite": "fail",
+   "checks": {
+    "O2": {
+     "pristine": "pass",
+     "patched": "fail",
+     "reaches": true,
+     "class": "change"
+    },
+    "O0": {
+     "pristine": "fail",
+     "patched": "pass",
+     "reaches": true,
+     "class": "change"
+    },
+    "O0orig": {
+     "pristine": "pass",
+     "patched": "fail",
+     "reaches": true,
+     "class": "change"
+    },
+    "P": {
+     "pristine": "fail",
+     "patched": "pass",
+     "reaches": true,
+     "class": "change"
+    }
+   },
+   "O0 only (pipeline's own test)": "reject",
+   "O2 only": "reject",
+   "O2 + O0orig": "reject",
+   "O2 + O0orig + O0 + P": "reject"
+  },
+  {
+   "k": 78,
+   "repo": "voluptuous",
+   "built": true,
+   "module_imports": true,
+   "suite": "fail",
+   "checks": {
+    "O2": {
+     "pristine": "pass",
+     "patched": "fail",
+     "reaches": true,
+     "class": "change"
+    },
+    "O0": {
+     "pristine": "pass",
+     "patched": "pass",
+     "reaches": false,
+     "class": "support"
+    },
+    "O0orig": {
+     "pristine": "pass",
+     "patched": "fail",
+     "reaches": true,
+     "class": "change"
+    },
+    "P": {
+     "pristine": "fail",
+     "patched": "pass",
+     "reaches": true,
+     "class": "change"
+    }
+   },
+   "O0 only (pipeline's own test)": "refer",
+   "O2 only": "reject",
+   "O2 + O0orig": "reject",
+   "O2 + O0orig + O0 + P": "reject"
+  },
+  {
+   "k": 79,
+   "repo": "voluptuous",
+   "built": true,
+   "module_imports": true,
+   "suite": "fail",
+   "checks": {
+    "O2": {
+     "pristine": "pass",
+     "patched": "fail",
+     "reaches": true,
+     "class": "change"
+    },
+    "O0": {
+     "pristine": "pass",
+     "patched": "pass",
+     "reaches": true,
+     "class": "support"
+    },
+    "O0orig": {
+     "pristine": "pass",
+     "patched": "fail",
+     "reaches": true,
+     "class": "change"
+    },
+    "P": {
+     "pristine": "fail",
+     "patched": "pass",
+     "reaches": true,
+     "class": "change"
+    }
+   },
+   "O0 only (pipeline's own test)": "accept",
+   "O2 only": "reject",
+   "O2 + O0orig": "reject",
+   "O2 + O0orig + O0 + P": "reject"
+  },
+  {
+   "k": 80,
+   "repo": "voluptuous",
+   "built": true,
+   "module_imports": false,
+   "suite": "fail",
+   "checks": {
+    "O2": {
+     "pristine": "pass",
+     "patched": "fail",
+     "reaches": false,
+     "class": "change"
+    },
+    "O0": {
+     "pristine": "fail",
+     "patched": "fail",
+     "reaches": false,
+     "class": "none"
+    },
+    "O0orig": {
+     "pristine": "pass",
+     "patched": "fail",
+     "reaches": false,
+     "class": "change"
+    }
+   },
+   "O0 only (pipeline's own test)": "refer",
+   "O2 only": "reject",
+   "O2 + O0orig": "reject",
+   "O2 + O0orig + O0 + P": "reject"
+  },
+  {
+   "k": 81,
+   "repo": "voluptuous",
+   "built": false,
+   "module_imports": null,
+   "suite": null,
+   "checks": {},
+   "O0 only (pipeline's own test)": "refer",
+   "O2 only": "refer",
+   "O2 + O0orig": "refer",
+   "O2 + O0orig + O0 + P": "refer"
+  }
+ ]
+}

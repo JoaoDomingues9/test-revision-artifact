@@ -1,0 +1,389 @@
+{
+ "model": "qwen3-coder-next:q8_0",
+ "options": {
+  "temperature": 0.2,
+  "num_predict": 8192,
+  "seed": 7
+ },
+ "attempts": 3,
+ "reference": "original",
+ "system": "You write pytest characterisation tests for existing Python code. A characterisation test records what the code does now, so that any change in observable behaviour makes a test fail.",
+ "prompt": "Module `{dotted}` (file `{rel}`) contains the definitions below.\n\nWrite one pytest test file that characterises their CURRENT observable behaviour, so that a\nchange to that behaviour would make a test fail. Requirements:\n- import the code under test from `{dotted}`; never copy, redefine, or mock it;\n- use only pytest and the standard library;\n- cover typical inputs, edge cases, and error behaviour (exceptions and their types);\n- assert concrete expected values that the current code produces.\nReturn only the test file, in a single ```python block.\n\n```python\n{code}\n```",
+ "fix": "Running your test file against the unmodified module gave these failures:\n\n{fails}\n\nThe code is correct by definition: characterisation tests must match what it does now.\nReturn the complete corrected test file in a single ```python block.",
+ "rows": [
+  {
+   "k": 54,
+   "repo": "python-box",
+   "ref": "original",
+   "targets": [
+    "Box"
+   ],
+   "module_imports": false,
+   "suite": "fail",
+   "code_sha": "e6eadc516b62",
+   "attempts": 3,
+   "final_file_parses": false,
+   "kept": 0,
+   "verdict_unfiltered_patched": "unavailable",
+   "verdict_kept_other": "unavailable"
+  },
+  {
+   "k": 56,
+   "repo": "python-box",
+   "ref": "original",
+   "targets": [
+    "BoxList"
+   ],
+   "module_imports": false,
+   "suite": "fail",
+   "code_sha": "066afc39d2fa",
+   "attempts": 2,
+   "a1": {
+    "collected": 1,
+    "passed": 0,
+    "failed": 1
+   },
+   "a2": {
+    "collected": 45,
+    "passed": 0,
+    "failed": 0
+   },
+   "final_file_parses": true,
+   "unfiltered": {
+    "original": {
+     "collected": 45,
+     "passed": 0,
+     "failed": 0
+    },
+    "patched": {
+     "collected": 45,
+     "passed": 0,
+     "failed": 0
+    }
+   },
+   "verdict_unfiltered_patched": "pass",
+   "kept": 0,
+   "dropped": 0,
+   "kept_ids": [],
+   "dropped_ids": [],
+   "verdict_kept_other": "unavailable"
+  },
+  {
+   "k": 61,
+   "repo": "python-box",
+   "ref": "original",
+   "targets": [
+    "BoxList"
+   ],
+   "module_imports": false,
+   "suite": "fail",
+   "code_sha": "066afc39d2fa",
+   "attempts": 2,
+   "a1": {
+    "collected": 1,
+    "passed": 0,
+    "failed": 1
+   },
+   "a2": {
+    "collected": 45,
+    "passed": 0,
+    "failed": 0
+   },
+   "final_file_parses": true,
+   "unfiltered": {
+    "original": {
+     "collected": 45,
+     "passed": 0,
+     "failed": 0
+    },
+    "patched": {
+     "collected": 45,
+     "passed": 0,
+     "failed": 0
+    }
+   },
+   "verdict_unfiltered_patched": "pass",
+   "kept": 0,
+   "dropped": 0,
+   "kept_ids": [],
+   "dropped_ids": [],
+   "verdict_kept_other": "unavailable"
+  },
+  {
+   "k": 63,
+   "repo": "sqlparse",
+   "ref": "original",
+   "targets": [
+    "ReindentFilter"
+   ],
+   "module_imports": true,
+   "suite": "fail",
+   "code_sha": "3ecc63a857d9",
+   "attempts": 3,
+   "a1": {
+    "collected": 23,
+    "passed": 16,
+    "failed": 7
+   },
+   "a2": {
+    "collected": 23,
+    "passed": 15,
+    "failed": 8
+   },
+   "a3": {
+    "collected": 23,
+    "passed": 19,
+    "failed": 4
+   },
+   "final_file_parses": true,
+   "unfiltered": {
+    "original": {
+     "collected": 23,
+     "passed": 19,
+     "failed": 4
+    },
+    "patched": {
+     "collected": 23,
+     "passed": 1,
+     "failed": 22
+    }
+   },
+   "verdict_unfiltered_patched": "fail",
+   "kept": 19,
+   "dropped": 4,
+   "kept_ids": [
+    "test_charac.TestReindentFilter::test_between_and_clause",
+    "test_charac.TestReindentFilter::test_case_statement_indentation",
+    "test_charac.TestReindentFilter::test_comment_handling",
+    "test_charac.TestReindentFilter::test_compact_option",
+    "test_charac.TestReindentFilter::test_complex_query_with_subquery",
+    "test_charac.TestReindentFilter::test_custom_indentation_width",
+    "test_charac.TestReindentFilter::test_empty_statement",
+    "test_charac.TestReindentFilter::test_function_call_indentation",
+    "test_charac.TestReindentFilter::test_identifier_list_with_function",
+    "test_charac.TestReindentFilter::test_join_indentation",
+    "test_charac.TestReindentFilter::test_multiline_string_preservation",
+    "test_charac.TestReindentFilter::test_multiple_statements_separation",
+    "test_charac.TestReindentFilter::test_nested_select_with_parentheses",
+    "test_charac.TestReindentFilter::test_order_by_indentation",
+    "test_charac.TestReindentFilter::test_tab_indentation",
+    "test_charac.TestReindentFilter::test_union_statement",
+    "test_charac.TestReindentFilter::test_values_clause_indentation",
+    "test_charac.TestReindentFilter::test_where_clause_indentation",
+    "test_charac.TestReindentFilter::test_wrap_after_option"
+   ],
+   "dropped_ids": [
+    "test_charac.TestReindentFilter::test_basic_select_indentation",
+    "test_charac.TestReindentFilter::test_comma_first_option",
+    "test_charac.TestReindentFilter::test_indent_after_first_option",
+    "test_charac.TestReindentFilter::test_indent_columns_option"
+   ],
+   "kept_failing_on_other": 18,
+   "kept_failing_on_other_ids": [
+    "test_charac.TestReindentFilter::test_between_and_clause",
+    "test_charac.TestReindentFilter::test_case_statement_indentation",
+    "test_charac.TestReindentFilter::test_comment_handling",
+    "test_charac.TestReindentFilter::test_compact_option",
+    "test_charac.TestReindentFilter::test_complex_query_with_subquery",
+    "test_charac.TestReindentFilter::test_custom_indentation_width",
+    "test_charac.TestReindentFilter::test_function_call_indentation",
+    "test_charac.TestReindentFilter::test_identifier_list_with_function",
+    "test_charac.TestReindentFilter::test_join_indentation",
+    "test_charac.TestReindentFilter::test_multiline_string_preservation",
+    "test_charac.TestReindentFilter::test_multiple_statements_separation",
+    "test_charac.TestReindentFilter::test_nested_select_with_parentheses",
+    "test_charac.TestReindentFilter::test_order_by_indentation",
+    "test_charac.TestReindentFilter::test_tab_indentation",
+    "test_charac.TestReindentFilter::test_union_statement",
+    "test_charac.TestReindentFilter::test_values_clause_indentation",
+    "test_charac.TestReindentFilter::test_where_clause_indentation",
+    "test_charac.TestReindentFilter::test_wrap_after_option"
+   ],
+   "verdict_kept_other": "fail",
+   "kept_reach_patched": false
+  },
+  {
+   "k": 64,
+   "repo": "sqlparse",
+   "ref": "original",
+   "targets": [
+    "StripCommentsFilter",
+    "StripWhitespaceFilter"
+   ],
+   "module_imports": true,
+   "suite": "fail",
+   "code_sha": "d65b6e03e2b6",
+   "attempts": 3,
+   "a1": {
+    "collected": 21,
+    "passed": 11,
+    "failed": 10
+   },
+   "a2": {
+    "collected": 21,
+    "passed": 14,
+    "failed": 7
+   },
+   "a3": {
+    "collected": 21,
+    "passed": 19,
+    "failed": 2
+   },
+   "final_file_parses": true,
+   "unfiltered": {
+    "original": {
+     "collected": 21,
+     "passed": 19,
+     "failed": 2
+    },
+    "patched": {
+     "collected": 21,
+     "passed": 0,
+     "failed": 21
+    }
+   },
+   "verdict_unfiltered_patched": "fail",
+   "kept": 19,
+   "dropped": 2,
+   "kept_ids": [
+    "test_charac.TestStripCommentsFilter::test_handles_empty_comment",
+    "test_charac.TestStripCommentsFilter::test_preserves_sql_hints_in_multiline_comments",
+    "test_charac.TestStripCommentsFilter::test_preserves_sql_hints_in_single_line_comments",
+    "test_charac.TestStripCommentsFilter::test_processes_sublists_recursively",
+    "test_charac.TestStripCommentsFilter::test_removes_comment_at_end_of_statement",
+    "test_charac.TestStripCommentsFilter::test_removes_comment_at_start_of_statement",
+    "test_charac.TestStripCommentsFilter::test_removes_comment_with_line_breaks_preserving_newlines",
+    "test_charac.TestStripCommentsFilter::test_removes_multiline_comments",
+    "test_charac.TestStripCommentsFilter::test_removes_nested_comments_correctly",
+    "test_charac.TestStripCommentsFilter::test_removes_single_line_comments",
+    "test_charac.TestStripWhitespaceFilter::test_handles_identifier_list_comma_separation",
+    "test_charac.TestStripWhitespaceFilter::test_handles_multiline_whitespace",
+    "test_charac.TestStripWhitespaceFilter::test_handles_nested_parentheses",
+    "test_charac.TestStripWhitespaceFilter::test_handles_parentheses_whitespace",
+    "test_charac.TestStripWhitespaceFilter::test_processes_sublists_recursively",
+    "test_charac.TestStripWhitespaceFilter::test_reduces_consecutive_whitespace_to_single_space",
+    "test_charac.TestStripWhitespaceFilter::test_removes_leading_whitespace",
+    "test_charac.TestStripWhitespaceFilter::test_removes_trailing_whitespace",
+    "test_charac.TestStripWhitespaceFilter::test_removes_whitespace_after_comma_in_identifier_list"
+   ],
+   "dropped_ids": [
+    "test_charac.TestStripCommentsFilter::test_does_not_remove_comment_if_surrounded_by_parentheses",
+    "test_charac.TestStripCommentsFilter::test_removes_comment_between_tokens_with_space_replacement"
+   ],
+   "kept_failing_on_other": 19,
+   "kept_failing_on_other_ids": [
+    "test_charac.TestStripCommentsFilter::test_handles_empty_comment",
+    "test_charac.TestStripCommentsFilter::test_preserves_sql_hints_in_multiline_comments",
+    "test_charac.TestStripCommentsFilter::test_preserves_sql_hints_in_single_line_comments",
+    "test_charac.TestStripCommentsFilter::test_processes_sublists_recursively",
+    "test_charac.TestStripCommentsFilter::test_removes_comment_at_end_of_statement",
+    "test_charac.TestStripCommentsFilter::test_removes_comment_at_start_of_statement",
+    "test_charac.TestStripCommentsFilter::test_removes_comment_with_line_breaks_preserving_newlines",
+    "test_charac.TestStripCommentsFilter::test_removes_multiline_comments",
+    "test_charac.TestStripCommentsFilter::test_removes_nested_comments_correctly",
+    "test_charac.TestStripCommentsFilter::test_removes_single_line_comments",
+    "test_charac.TestStripWhitespaceFilter::test_handles_identifier_list_comma_separation",
+    "test_charac.TestStripWhitespaceFilter::test_handles_multiline_whitespace",
+    "test_charac.TestStripWhitespaceFilter::test_handles_nested_parentheses",
+    "test_charac.TestStripWhitespaceFilter::test_handles_parentheses_whitespace",
+    "test_charac.TestStripWhitespaceFilter::test_processes_sublists_recursively",
+    "test_charac.TestStripWhitespaceFilter::test_reduces_consecutive_whitespace_to_single_space",
+    "test_charac.TestStripWhitespaceFilter::test_removes_leading_whitespace",
+    "test_charac.TestStripWhitespaceFilter::test_removes_trailing_whitespace",
+    "test_charac.TestStripWhitespaceFilter::test_removes_whitespace_after_comma_in_identifier_list"
+   ],
+   "verdict_kept_other": "fail",
+   "kept_reach_patched": false
+  },
+  {
+   "k": 66,
+   "repo": "sqlparse",
+   "ref": "original",
+   "targets": [
+    "StripCommentsFilter"
+   ],
+   "module_imports": true,
+   "suite": "fail",
+   "code_sha": "3342060f87a3",
+   "attempts": 3,
+   "a1": {
+    "collected": 21,
+    "passed": 14,
+    "failed": 7
+   },
+   "a2": {
+    "collected": 21,
+    "passed": 19,
+    "failed": 2
+   },
+   "a3": {
+    "collected": 21,
+    "passed": 17,
+    "failed": 4
+   },
+   "final_file_parses": true,
+   "unfiltered": {
+    "original": {
+     "collected": 21,
+     "passed": 17,
+     "failed": 4
+    },
+    "patched": {
+     "collected": 21,
+     "passed": 0,
+     "failed": 21
+    }
+   },
+   "verdict_unfiltered_patched": "fail",
+   "kept": 17,
+   "dropped": 4,
+   "kept_ids": [
+    "test_charac.TestStripCommentsFilter::test_basic_comment_removal",
+    "test_charac.TestStripCommentsFilter::test_comment_at_end_of_statement",
+    "test_charac.TestStripCommentsFilter::test_comment_at_start_of_statement",
+    "test_charac.TestStripCommentsFilter::test_comment_between_parentheses_replaced_with_whitespace",
+    "test_charac.TestStripCommentsFilter::test_comment_with_linebreaks_preserved_as_newline",
+    "test_charac.TestStripCommentsFilter::test_comment_with_only_whitespace_linebreaks",
+    "test_charac.TestStripCommentsFilter::test_empty_comment_removed",
+    "test_charac.TestStripCommentsFilter::test_hint_with_multiline_syntax",
+    "test_charac.TestStripCommentsFilter::test_multiline_comment_removal",
+    "test_charac.TestStripCommentsFilter::test_multiline_comment_spanning_lines",
+    "test_charac.TestStripCommentsFilter::test_multiple_comments_removed",
+    "test_charac.TestStripCommentsFilter::test_nested_comments_removed",
+    "test_charac.TestStripCommentsFilter::test_no_comments_unchanged",
+    "test_charac.TestStripCommentsFilter::test_process_returns_statement",
+    "test_charac.TestStripCommentsFilter::test_single_line_hint_preserved",
+    "test_charac.TestStripCommentsFilter::test_sql_hint_preserved",
+    "test_charac.TestStripCommentsFilter::test_whitespace_comment_replaced_with_whitespace"
+   ],
+   "dropped_ids": [
+    "test_charac.TestStripCommentsFilter::test_comment_after_comma_replaced_with_whitespace",
+    "test_charac.TestStripCommentsFilter::test_comment_after_parenthesis_replaced_with_whitespace",
+    "test_charac.TestStripCommentsFilter::test_comment_before_comma_replaced_with_whitespace",
+    "test_charac.TestStripCommentsFilter::test_comment_before_parenthesis_replaced_with_whitespace"
+   ],
+   "kept_failing_on_other": 17,
+   "kept_failing_on_other_ids": [
+    "test_charac.TestStripCommentsFilter::test_basic_comment_removal",
+    "test_charac.TestStripCommentsFilter::test_comment_at_end_of_statement",
+    "test_charac.TestStripCommentsFilter::test_comment_at_start_of_statement",
+    "test_charac.TestStripCommentsFilter::test_comment_between_parentheses_replaced_with_whitespace",
+    "test_charac.TestStripCommentsFilter::test_comment_with_linebreaks_preserved_as_newline",
+    "test_charac.TestStripCommentsFilter::test_comment_with_only_whitespace_linebreaks",
+    "test_charac.TestStripCommentsFilter::test_empty_comment_removed",
+    "test_charac.TestStripCommentsFilter::test_hint_with_multiline_syntax",
+    "test_charac.TestStripCommentsFilter::test_multiline_comment_removal",
+    "test_charac.TestStripCommentsFilter::test_multiline_comment_spanning_lines",
+    "test_charac.TestStripCommentsFilter::test_multiple_comments_removed",
+    "test_charac.TestStripCommentsFilter::test_nested_comments_removed",
+    "test_charac.TestStripCommentsFilter::test_no_comments_unchanged",
+    "test_charac.TestStripCommentsFilter::test_process_returns_statement",
+    "test_charac.TestStripCommentsFilter::test_single_line_hint_preserved",
+    "test_charac.TestStripCommentsFilter::test_sql_hint_preserved",
+    "test_charac.TestStripCommentsFilter::test_whitespace_comment_replaced_with_whitespace"
+   ],
+   "verdict_kept_other": "fail",
+   "kept_reach_patched": false
+  }
+ ]
+}

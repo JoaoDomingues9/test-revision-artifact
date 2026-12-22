@@ -1,0 +1,16 @@
+name,group,family,url,pinned_sha,license,max_source_file_lines,archive
+more-itertools,pilot,lib,https://github.com/more-itertools/more-itertools,d82024d025ec48f1197f92d5b66560a537a78184,MIT,5541,datasets/more-itertools.zip
+toolz,pilot,lib,https://github.com/pytoolz/toolz,568c2b8393973cd172a466546c9d95779c452438,BSD-3-Clause,1057,datasets/toolz.zip
+boltons,pilot,lib,https://github.com/mahmoud/boltons,979fa9b613fa8c0a455ae16ea6f2ec91c11ecafe,BSD-2-Clause,1652,datasets/boltons.zip
+jmespath,pilot,algo,https://github.com/jmespath/jmespath.py,2812594e69d43098ef60f81f4efc404c071b0418,MIT,534,datasets/jmespath.zip
+funcy,pilot,lib,https://github.com/Suor/funcy,9eb04473e31b6b60bd459e4dda24f6b1db5a3773,BSD-3-Clause,504,datasets/funcy.zip
+python-box,protocol,lib,https://github.com/cdgriffith/Box,a4c10e977b574114613431394b30412b50aaacce,MIT,1277,datasets/python-box.zip
+validators,protocol,lib,https://github.com/python-validators/validators,70de324322def13a49a93d222f798ec1ab700885,MIT,355,datasets/validators.zip
+apispec,protocol,web,https://github.com/marshmallow-code/apispec,41ef1e56a5aa39ca37b5644a986ba3a77f34ade7,MIT,720,datasets/apispec.zip
+flask-httpauth,protocol,web,https://github.com/miguelgrinberg/flask-httpauth,97fcec9800ea0c0377b3bbddf451b661d2c9888a,MIT,675,datasets/flask-httpauth.zip
+webargs,protocol,web,https://github.com/marshmallow-code/webargs,53477b4baa3d6765a0e0caf0f5e07c8d173e2fa0,MIT,883,datasets/webargs.zip
+jsonschema,protocol,validation,https://github.com/python-jsonschema/jsonschema,97c044c48d6c6c08f88142ad27edc590f2a2cb07,MIT,1410,datasets/jsonschema.zip
+voluptuous,protocol,validation,https://github.com/alecthomas/voluptuous,44593ce7c330faf9418252c4b5448f4736144a7f,BSD-3-Clause,1411,datasets/voluptuous.zip
+markdown,protocol,text,https://github.com/Python-Markdown/markdown,8453df010daf9547efcc20a05bb12c0e2fd2016a,BSD-3-Clause,996,datasets/markdown.zip
+mistune,protocol,text,https://github.com/lepture/mistune,060f73ac87e8cf6d9e9b48f2df28c0654d845a4c,BSD-3-Clause,943,datasets/mistune.zip
+sqlparse,protocol,text,https://github.com/andialbrecht/sqlparse,f80af6a4007f11ada847218df8c29dc859238290,BSD-3-Clause,1005,datasets/sqlparse.zip

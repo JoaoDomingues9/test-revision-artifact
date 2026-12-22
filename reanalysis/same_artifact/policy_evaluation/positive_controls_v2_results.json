@@ -1,0 +1,4361 @@
+{
+ "python": "3.12.15 (main, Sep 30 2026, 22:04:19) [Clang 21.0.0 (clang-2100.3.34.2)]",
+ "rope": "1.15.0",
+ "dry": false,
+ "summary": {
+  "rename": {
+   "controls": 10,
+   "policy_O2_accept": 7,
+   "policy_O2_reject": 0,
+   "policy_O2_refer": 3,
+   "policy_O2_O0orig_accept": 8,
+   "policy_O2_O0orig_reject": 0,
+   "policy_O2_O0orig_refer": 2,
+   "policy_O2_O0orig_each_function_accept": 8,
+   "policy_O2_O0orig_each_function_reject": 0,
+   "policy_O2_O0orig_each_function_refer": 2
+  },
+  "extract": {
+   "controls": 16,
+   "policy_O2_accept": 11,
+   "policy_O2_reject": 0,
+   "policy_O2_refer": 5,
+   "policy_O2_O0orig_accept": 12,
+   "policy_O2_O0orig_reject": 0,
+   "policy_O2_O0orig_refer": 4,
+   "policy_O2_O0orig_each_function_accept": 12,
+   "policy_O2_O0orig_each_function_reject": 0,
+   "policy_O2_O0orig_each_function_refer": 4
+  },
+  "helper": {
+   "controls": 16,
+   "policy_O2_accept": 12,
+   "policy_O2_reject": 0,
+   "policy_O2_refer": 4,
+   "policy_O2_O0orig_accept": 14,
+   "policy_O2_O0orig_reject": 0,
+   "policy_O2_O0orig_refer": 2,
+   "policy_O2_O0orig_each_function_accept": 14,
+   "policy_O2_O0orig_each_function_reject": 0,
+   "policy_O2_O0orig_each_function_refer": 2
+  },
+  "methobj": {
+   "controls": 11,
+   "policy_O2_accept": 8,
+   "policy_O2_reject": 0,
+   "policy_O2_refer": 3,
+   "policy_O2_O0orig_accept": 9,
+   "policy_O2_O0orig_reject": 0,
+   "policy_O2_O0orig_refer": 2,
+   "policy_O2_O0orig_each_function_accept": 9,
+   "policy_O2_O0orig_each_function_reject": 0,
+   "policy_O2_O0orig_each_function_refer": 2
+  },
+  "decorator": {
+   "controls": 4,
+   "policy_O2_accept": 0,
+   "policy_O2_reject": 0,
+   "policy_O2_refer": 4,
+   "policy_O2_O0orig_accept": 0,
+   "policy_O2_O0orig_reject": 0,
+   "policy_O2_O0orig_refer": 4,
+   "policy_O2_O0orig_each_function_accept": 0,
+   "policy_O2_O0orig_each_function_reject": 0,
+   "policy_O2_O0orig_each_function_refer": 4
+  },
+  "param": {
+   "controls": 11,
+   "policy_O2_accept": 8,
+   "policy_O2_reject": 0,
+   "policy_O2_refer": 3,
+   "policy_O2_O0orig_accept": 10,
+   "policy_O2_O0orig_reject": 0,
+   "policy_O2_O0orig_refer": 1,
+   "policy_O2_O0orig_each_function_accept": 10,
+   "policy_O2_O0orig_each_function_reject": 0,
+   "policy_O2_O0orig_each_function_refer": 1
+  },
+  "all": {
+   "controls": 68,
+   "policy_O2_accept": 46,
+   "policy_O2_reject": 0,
+   "policy_O2_refer": 22,
+   "policy_O2_O0orig_accept": 53,
+   "policy_O2_O0orig_reject": 0,
+   "policy_O2_O0orig_refer": 15,
+   "policy_O2_O0orig_each_function_accept": 53,
+   "policy_O2_O0orig_each_function_reject": 0,
+   "policy_O2_O0orig_each_function_refer": 15
+  },
+  "defective": {
+   "controls": 4,
+   "policy_O2_accept": 0,
+   "policy_O2_reject": 4,
+   "policy_O2_refer": 0,
+   "policy_O2_O0orig_accept": 0,
+   "policy_O2_O0orig_reject": 4,
+   "policy_O2_O0orig_refer": 0,
+   "policy_O2_O0orig_each_function_accept": 0,
+   "policy_O2_O0orig_each_function_reject": 4,
+   "policy_O2_O0orig_each_function_refer": 0
+  }
+ },
+ "rows": [
+  {
+   "k": 3,
+   "repo": "boltons",
+   "target": "default_visit",
+   "kind": "rename",
+   "control": "not applicable",
+   "how": "no local variable rope could rename"
+  },
+  {
+   "k": 3,
+   "repo": "boltons",
+   "target": "default_visit",
+   "kind": "extract",
+   "control": "not applicable",
+   "how": "no block rope could extract"
+  },
+  {
+   "k": 3,
+   "repo": "boltons",
+   "target": "default_visit",
+   "kind": "helper",
+   "control": "not applicable",
+   "how": "no block rope could extract to module level"
+  },
+  {
+   "k": 3,
+   "repo": "boltons",
+   "target": "default_visit",
+   "kind": "decorator",
+   "control": "not applicable",
+   "how": "no decorator"
+  },
+  {
+   "k": 3,
+   "repo": "boltons",
+   "target": "default_visit",
+   "kind": "param",
+   "control": "not applicable",
+   "how": "no literal in the body"
+  },
+  {
+   "k": 3,
+   "repo": "boltons",
+   "rel": "boltons/iterutils.py",
+   "target": "default_visit",
+   "kind": "methobj",
+   "how": "default_visit -> _DefaultVisitObject.__call__",
+   "defective": null,
+   "changed_lines": 11,
+   "diff": "--- original\n+++ methobj\n@@ -974,3 +974,13 @@\n def default_visit(path, key, value):\n-    return (key, value)\n+    return _DefaultVisitObject(path, key, value)()\n+\n+class _DefaultVisitObject(object):\n+\n+    def __init__(self, path, key, value):\n+        self.path = path\n+        self.key = key\n+        self.value = value\n+\n+    def __call__(self):\n+        return (self.key, self.value)\n _orig_default_visit = default_visit\n",
+   "imports": true,
+   "body_lines": [
+    975,
+    976,
+    978,
+    980,
+    981,
+    982,
+    983,
+    985
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [],
+   "char_reached": [
+    975,
+    980,
+    981,
+    982,
+    985
+   ],
+   "char_on_original": "pass",
+   "char_on_control": "pass",
+   "char_failing_on_control": [],
+   "char_failing_on_original": [],
+   "changed_functions": {
+    "default_visit": [
+     975
+    ],
+    "<module or class level>": [
+     976,
+     978,
+     983
+    ],
+    "_DefaultVisitObject.__init__": [
+     980,
+     981,
+     982
+    ],
+    "_DefaultVisitObject.__call__": [
+     985
+    ]
+   },
+   "policy_O2": "refer",
+   "policy_O2_O0orig": "accept",
+   "policy_O2_O0orig_each_function": "accept"
+  },
+  {
+   "k": 5,
+   "repo": "boltons",
+   "target": "get_format_args",
+   "kind": "decorator",
+   "control": "not applicable",
+   "how": "no decorator"
+  },
+  {
+   "k": 5,
+   "repo": "boltons",
+   "rel": "boltons/formatutils.py",
+   "target": "get_format_args",
+   "kind": "rename",
+   "how": "formatter -> formatter_value",
+   "defective": null,
+   "changed_lines": 3,
+   "diff": "--- original\n+++ rename\n@@ -109,3 +109,3 @@\n     \"\"\"\n-    formatter = Formatter()\n+    formatter_value = Formatter()\n     fargs, fkwargs, _dedup = ([], [], set())\n@@ -120,3 +120,3 @@\n                 fkwargs.append((argname, argtype))\n-    for lit, fname, fspec, conv in formatter.parse(fstr):\n+    for lit, fname, fspec, conv in formatter_value.parse(fstr):\n         if fname is not None:\n@@ -132,3 +132,3 @@\n             _add_arg(fname, type_char)\n-            for sublit, subfname, _, _ in formatter.parse(fspec):\n+            for sublit, subfname, _, _ in formatter_value.parse(fspec):\n                 if subfname is not None:\n",
+   "imports": true,
+   "body_lines": [
+    110,
+    121,
+    133
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [
+    110,
+    121,
+    133
+   ],
+   "char_reached": [
+    110,
+    121,
+    133
+   ],
+   "char_on_original": "pass",
+   "char_on_control": "pass",
+   "char_failing_on_control": [],
+   "char_failing_on_original": [],
+   "changed_functions": {
+    "get_format_args": [
+     110,
+     121,
+     133
+    ]
+   },
+   "policy_O2": "accept",
+   "policy_O2_O0orig": "accept",
+   "policy_O2_O0orig_each_function": "accept"
+  },
+  {
+   "k": 5,
+   "repo": "boltons",
+   "rel": "boltons/formatutils.py",
+   "target": "get_format_args",
+   "kind": "extract",
+   "how": "lines 121-135 (15 lines) -> _extracted_get_format_args",
+   "defective": null,
+   "changed_lines": 4,
+   "diff": "--- original\n+++ extract\n@@ -120,2 +120,6 @@\n                 fkwargs.append((argname, argtype))\n+    _extracted_get_format_args(formatter, fstr, _add_arg)\n+    return (fargs, fkwargs)\n+\n+def _extracted_get_format_args(formatter, fstr, _add_arg):\n     for lit, fname, fspec, conv in formatter.parse(fstr):\n@@ -135,3 +139,2 @@\n                     _add_arg(subfname)\n-    return (fargs, fkwargs)\n \n",
+   "imports": true,
+   "body_lines": [
+    121,
+    122,
+    123
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [
+    121,
+    122
+   ],
+   "char_reached": [
+    121,
+    122
+   ],
+   "char_on_original": "pass",
+   "char_on_control": "pass",
+   "char_failing_on_control": [],
+   "char_failing_on_original": [],
+   "changed_functions": {
+    "get_format_args": [
+     121,
+     122
+    ],
+    "<module or class level>": [
+     123
+    ]
+   },
+   "policy_O2": "accept",
+   "policy_O2_O0orig": "accept",
+   "policy_O2_O0orig_each_function": "accept"
+  },
+  {
+   "k": 5,
+   "repo": "boltons",
+   "rel": "boltons/formatutils.py",
+   "target": "get_format_args",
+   "kind": "helper",
+   "how": "lines 121-135 (15 lines) -> module-level _helper_get_format_args",
+   "defective": null,
+   "changed_lines": 4,
+   "diff": "--- original\n+++ helper\n@@ -120,2 +120,6 @@\n                 fkwargs.append((argname, argtype))\n+    _helper_get_format_args(formatter, fstr, _add_arg)\n+    return (fargs, fkwargs)\n+\n+def _helper_get_format_args(formatter, fstr, _add_arg):\n     for lit, fname, fspec, conv in formatter.parse(fstr):\n@@ -135,3 +139,2 @@\n                     _add_arg(subfname)\n-    return (fargs, fkwargs)\n \n",
+   "imports": true,
+   "body_lines": [
+    121,
+    122,
+    123
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [
+    121,
+    122
+   ],
+   "char_reached": [
+    121,
+    122
+   ],
+   "char_on_original": "pass",
+   "char_on_control": "pass",
+   "char_failing_on_control": [],
+   "char_failing_on_original": [],
+   "changed_functions": {
+    "get_format_args": [
+     121,
+     122
+    ],
+    "<module or class level>": [
+     123
+    ]
+   },
+   "policy_O2": "accept",
+   "policy_O2_O0orig": "accept",
+   "policy_O2_O0orig_each_function": "accept"
+  },
+  {
+   "k": 5,
+   "repo": "boltons",
+   "rel": "boltons/formatutils.py",
+   "target": "get_format_args",
+   "kind": "methobj",
+   "how": "get_format_args -> _GetFormatArgsObject.__call__",
+   "defective": null,
+   "changed_lines": 34,
+   "diff": "--- original\n+++ methobj\n@@ -109,29 +109,37 @@\n     \"\"\"\n-    formatter = Formatter()\n-    fargs, fkwargs, _dedup = ([], [], set())\n-\n-    def _add_arg(argname, type_char='s'):\n-        if argname not in _dedup:\n-            _dedup.add(argname)\n-            argtype = _TYPE_MAP.get(type_char, str)\n-            try:\n-                fargs.append((int(argname), argtype))\n-            except ValueError:\n-                fkwargs.append((argname, argtype))\n-    for lit, fname, fspec, conv in formatter.parse(fstr):\n-        if fname is not None:\n-            type_char = fspec[-1:]\n-            fname_list = re.split('[.[]', fname)\n-            if len(fname_list) > 1:\n-                raise ValueError('encountered compound format arg: %r' % fname)\n-            try:\n-                base_fname = fname_list[0]\n-                assert base_fname\n-            except (IndexError, AssertionError):\n-                raise ValueError('encountered anonymous positional argument')\n-            _add_arg(fname, type_char)\n-            for sublit, subfname, _, _ in formatter.parse(fspec):\n-                if subfname is not None:\n-                    _add_arg(subfname)\n-    return (fargs, fkwargs)\n+    return _GetFormatArgsObject(fstr)()\n+\n+class _GetFormatArgsObject(object):\n+\n+    def __init__(self, fstr):\n+        self.fstr = fstr\n+\n+    def __call__(self):\n+        formatter = Formatter()\n+        fargs, fkwargs, _dedup = ([], [], set())\n+\n+        def _add_arg(argname, type_char='s'):\n+            if argname not in _dedup:\n+                _dedup.add(argname)\n+                argtype = _TYPE_MAP.get(type_char, str)\n+                try:\n+                    fargs.append((int(argname), argtype))\n+                except ValueError:\n+                    fkwargs.append((argname, argtype))\n+        for lit, fname, fspec, conv in formatter.parse(self.fstr):\n+            if fname is not None:\n+                type_char = fspec[-1:]\n+                fname_list = re.split('[.[]', fname)\n+                if len(fname_list) > 1:\n+                    raise ValueError('encountered compound format arg: %r' % fname)\n+                try:\n+                    base_fname = fname_list[0]\n+                    assert base_fname\n+                except (IndexError, AssertionError):\n+                    raise ValueError('encountered anonymous positional argument')\n+                _add_arg(fname, type_char)\n+                for sublit, subfname, _, _ in formatter.parse(fspec):\n+                    if subfname is not None:\n+                        _add_arg(subfname)\n+        return (fargs, fkwargs)\n \n",
+   "imports": true,
+   "body_lines": [
+    110,
+    113,
+    115,
+    116,
+    118,
+    119,
+    120,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143,
+    144
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [
+    110,
+    115,
+    118,
+    119,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    135,
+    136,
+    137,
+    140,
+    141,
+    142,
+    143,
+    144
+   ],
+   "char_reached": [
+    110,
+    115,
+    118,
+    119,
+    121,
+    122,
+    123,
+    124,
+    125,
+    126,
+    127,
+    128,
+    129,
+    130,
+    131,
+    132,
+    133,
+    134,
+    135,
+    136,
+    137,
+    138,
+    139,
+    140,
+    141,
+    142,
+    143,
+    144
+   ],
+   "char_on_original": "pass",
+   "char_on_control": "pass",
+   "char_failing_on_control": [],
+   "char_failing_on_original": [],
+   "changed_functions": {
+    "get_format_args": [
+     110
+    ],
+    "<module or class level>": [
+     113,
+     116
+    ],
+    "_GetFormatArgsObject.__init__": [
+     115
+    ],
+    "_GetFormatArgsObject.__call__": [
+     118,
+     119,
+     120,
+     129,
+     130,
+     131,
+     132,
+     133,
+     134,
+     135,
+     136,
+     137,
+     138,
+     139,
+     140,
+     141,
+     142,
+     143,
+     144
+    ],
+    "_GetFormatArgsObject.__call__._add_arg": [
+     121,
+     122,
+     123,
+     124,
+     125,
+     126,
+     127,
+     128
+    ]
+   },
+   "policy_O2": "accept",
+   "policy_O2_O0orig": "accept",
+   "policy_O2_O0orig_each_function": "accept"
+  },
+  {
+   "k": 5,
+   "repo": "boltons",
+   "rel": "boltons/formatutils.py",
+   "target": "get_format_args",
+   "kind": "param",
+   "how": "literal 1 (line 123) -> keyword-only _introduced_default=1",
+   "defective": null,
+   "changed_lines": 2,
+   "diff": "--- original\n+++ param\n@@ -95,3 +95,3 @@\n \n-def get_format_args(fstr):\n+def get_format_args(fstr, *, _introduced_default=1):\n     \"\"\"\n@@ -122,3 +122,3 @@\n         if fname is not None:\n-            type_char = fspec[-1:]\n+            type_char = fspec[-_introduced_default:]\n             fname_list = re.split('[.[]', fname)\n",
+   "imports": true,
+   "body_lines": [
+    123
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [
+    123
+   ],
+   "char_reached": [
+    123
+   ],
+   "char_on_original": "pass",
+   "char_on_control": "pass",
+   "char_failing_on_control": [],
+   "char_failing_on_original": [],
+   "changed_functions": {
+    "get_format_args": [
+     123
+    ]
+   },
+   "policy_O2": "accept",
+   "policy_O2_O0orig": "accept",
+   "policy_O2_O0orig_each_function": "accept"
+  },
+  {
+   "k": 9,
+   "repo": "boltons",
+   "target": "ConstantTZInfo.utcoffset",
+   "kind": "rename",
+   "control": "not applicable",
+   "how": "no local variable rope could rename"
+  },
+  {
+   "k": 9,
+   "repo": "boltons",
+   "target": "ConstantTZInfo.utcoffset",
+   "kind": "extract",
+   "control": "not applicable",
+   "how": "no block rope could extract"
+  },
+  {
+   "k": 9,
+   "repo": "boltons",
+   "target": "ConstantTZInfo.utcoffset",
+   "kind": "helper",
+   "control": "not applicable",
+   "how": "no block rope could extract to module level"
+  },
+  {
+   "k": 9,
+   "repo": "boltons",
+   "target": "ConstantTZInfo.utcoffset",
+   "kind": "decorator",
+   "control": "not applicable",
+   "how": "no decorator"
+  },
+  {
+   "k": 9,
+   "repo": "boltons",
+   "target": "ConstantTZInfo.utcoffset",
+   "kind": "param",
+   "control": "not applicable",
+   "how": "no literal in the body"
+  },
+  {
+   "k": 9,
+   "repo": "boltons",
+   "rel": "boltons/timeutils.py",
+   "target": "ConstantTZInfo.utcoffset",
+   "kind": "methobj",
+   "how": "ConstantTZInfo.utcoffset -> _UtcoffsetObject.__call__",
+   "defective": null,
+   "changed_lines": 10,
+   "diff": "--- original\n+++ methobj\n@@ -340,3 +340,3 @@\n     def utcoffset(self, dt):\n-        return self.offset\n+        return _UtcoffsetObject(self, dt)()\n \n@@ -351,2 +351,11 @@\n         return f'{cn}(name={self.name!r}, offset={self.offset!r})'\n+\n+class _UtcoffsetObject(object):\n+\n+    def __init__(self, host, dt):\n+        self.self = host\n+        self.dt = dt\n+\n+    def __call__(self):\n+        return self.self.offset\n UTC = ConstantTZInfo('UTC')\n",
+   "imports": true,
+   "body_lines": [
+    352,
+    354,
+    358
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [],
+   "char_reached": [],
+   "char_on_original": "pass",
+   "char_on_control": "pass",
+   "char_failing_on_control": [],
+   "char_failing_on_original": [],
+   "changed_functions": {
+    "<module or class level>": [
+     352,
+     354,
+     358
+    ]
+   },
+   "policy_O2": "refer",
+   "policy_O2_O0orig": "refer",
+   "policy_O2_O0orig_each_function": "refer"
+  },
+  {
+   "k": 13,
+   "repo": "funcy",
+   "target": "log_durations.__init__",
+   "kind": "rename",
+   "control": "not applicable",
+   "how": "no local variable rope could rename"
+  },
+  {
+   "k": 13,
+   "repo": "funcy",
+   "target": "log_durations.__init__",
+   "kind": "methobj",
+   "control": "not applicable",
+   "how": "rope refused: ModuleSyntaxError"
+  },
+  {
+   "k": 13,
+   "repo": "funcy",
+   "target": "log_durations.__init__",
+   "kind": "decorator",
+   "control": "not applicable",
+   "how": "no decorator"
+  },
+  {
+   "k": 13,
+   "repo": "funcy",
+   "rel": "funcy/debug.py",
+   "target": "log_durations.__init__",
+   "kind": "extract",
+   "how": "lines 134-137 (4 lines) -> _extracted_init",
+   "defective": null,
+   "changed_lines": 4,
+   "diff": "--- original\n+++ extract\n@@ -133,2 +133,6 @@\n     def __init__(self, print_func, label=None, unit='auto', threshold=-1, repr_len=REPR_LEN):\n+        self._extracted_init(print_func, label, repr_len, unit)\n+        self.threshold = threshold\n+\n+    def _extracted_init(self, print_func, label, repr_len, unit):\n         LabeledContextDecorator.__init__(self, print_func, label=label, repr_len=repr_len)\n@@ -137,3 +141,2 @@\n         self.format_time = time_formatters[unit]\n-        self.threshold = threshold\n \n",
+   "imports": true,
+   "body_lines": [
+    136
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [],
+   "char_reached": [],
+   "char_on_original": "pass",
+   "char_on_control": "pass",
+   "char_failing_on_control": [],
+   "char_failing_on_original": [],
+   "changed_functions": {
+    "<module or class level>": [
+     136
+    ]
+   },
+   "policy_O2": "refer",
+   "policy_O2_O0orig": "refer",
+   "policy_O2_O0orig_each_function": "refer"
+  },
+  {
+   "k": 13,
+   "repo": "funcy",
+   "rel": "funcy/debug.py",
+   "target": "log_durations.__init__",
+   "kind": "helper",
+   "how": "lines 134-137 (4 lines) -> module-level _helper_init",
+   "defective": null,
+   "changed_lines": 7,
+   "diff": "--- original\n+++ helper\n@@ -133,6 +133,3 @@\n     def __init__(self, print_func, label=None, unit='auto', threshold=-1, repr_len=REPR_LEN):\n-        LabeledContextDecorator.__init__(self, print_func, label=label, repr_len=repr_len)\n-        if unit not in time_formatters:\n-            raise ValueError('Unknown time unit: %s. It should be ns, mks, ms, s or auto.' % unit)\n-        self.format_time = time_formatters[unit]\n+        _helper_init(self, print_func, label, repr_len, unit)\n         self.threshold = threshold\n@@ -148,2 +145,8 @@\n             self.print_func('%s in %s' % (duration_str, self.label) if self.label else duration_str)\n+\n+def _helper_init(self, print_func, label, repr_len, unit):\n+    LabeledContextDecorator.__init__(self, print_func, label=label, repr_len=repr_len)\n+    if unit not in time_formatters:\n+        raise ValueError('Unknown time unit: %s. It should be ns, mks, ms, s or auto.' % unit)\n+    self.format_time = time_formatters[unit]\n print_durations = log_durations(print)\n",
+   "imports": true,
+   "body_lines": [
+    146,
+    150
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [],
+   "char_reached": [
+    150
+   ],
+   "char_on_original": "pass",
+   "char_on_control": "pass",
+   "char_failing_on_control": [],
+   "char_failing_on_original": [],
+   "changed_functions": {
+    "<module or class level>": [
+     146
+    ],
+    "_helper_init": [
+     150
+    ]
+   },
+   "policy_O2": "refer",
+   "policy_O2_O0orig": "accept",
+   "policy_O2_O0orig_each_function": "accept"
+  },
+  {
+   "k": 13,
+   "repo": "funcy",
+   "rel": "funcy/debug.py",
+   "target": "log_durations.__init__",
+   "kind": "param",
+   "how": "literal 'Unknown time unit: %s. It should be ns, mks, ms, s or auto.' (line 136) -> keyword-only _introduced_default='Unknown time unit: %s. It should be ns, mks, ms, s or auto.'",
+   "defective": null,
+   "changed_lines": 2,
+   "diff": "--- original\n+++ param\n@@ -132,6 +132,6 @@\n \n-    def __init__(self, print_func, label=None, unit='auto', threshold=-1, repr_len=REPR_LEN):\n+    def __init__(self, print_func, label=None, unit='auto', threshold=-1, repr_len=REPR_LEN, *, _introduced_default='Unknown time unit: %s. It should be ns, mks, ms, s or auto.'):\n         LabeledContextDecorator.__init__(self, print_func, label=label, repr_len=repr_len)\n         if unit not in time_formatters:\n-            raise ValueError('Unknown time unit: %s. It should be ns, mks, ms, s or auto.' % unit)\n+            raise ValueError(_introduced_default % unit)\n         self.format_time = time_formatters[unit]\n",
+   "imports": true,
+   "body_lines": [
+    136
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [],
+   "char_reached": [
+    136
+   ],
+   "char_on_original": "pass",
+   "char_on_control": "pass",
+   "char_failing_on_control": [],
+   "char_failing_on_original": [],
+   "changed_functions": {
+    "log_durations.__init__": [
+     136
+    ]
+   },
+   "policy_O2": "refer",
+   "policy_O2_O0orig": "accept",
+   "policy_O2_O0orig_each_function": "accept"
+  },
+  {
+   "k": 17,
+   "repo": "more-itertools",
+   "target": "running_median",
+   "kind": "decorator",
+   "control": "not applicable",
+   "how": "no decorator"
+  },
+  {
+   "k": 17,
+   "repo": "more-itertools",
+   "rel": "more_itertools/recipes.py",
+   "target": "running_median",
+   "kind": "rename",
+   "how": "iterator -> iterator_value",
+   "defective": null,
+   "changed_lines": 4,
+   "diff": "--- original\n+++ rename\n@@ -1187,3 +1187,3 @@\n     \"\"\"\n-    iterator = iter(iterable)\n+    iterator_value = iter(iterable)\n     if maxlen is not None:\n@@ -1192,6 +1192,6 @@\n             raise ValueError('Window size should be positive')\n-        return _running_median_windowed(iterator, maxlen)\n+        return _running_median_windowed(iterator_value, maxlen)\n     if not _max_heap_available:\n-        return _running_median_minheap_only(iterator)\n-    return _running_median_minheap_and_maxheap(iterator)\n+        return _running_median_minheap_only(iterator_value)\n+    return _running_median_minheap_and_maxheap(iterator_value)\n \n",
+   "imports": true,
+   "body_lines": [
+    1188,
+    1193,
+    1195,
+    1196
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [
+    1188,
+    1193,
+    1195
+   ],
+   "char_reached": [
+    1188,
+    1193,
+    1195
+   ],
+   "char_on_original": "pass",
+   "char_on_control": "pass",
+   "char_failing_on_control": [],
+   "char_failing_on_original": [],
+   "changed_functions": {
+    "running_median": [
+     1188,
+     1193,
+     1195,
+     1196
+    ]
+   },
+   "policy_O2": "accept",
+   "policy_O2_O0orig": "accept",
+   "policy_O2_O0orig_each_function": "accept"
+  },
+  {
+   "k": 17,
+   "repo": "more-itertools",
+   "rel": "more_itertools/recipes.py",
+   "target": "running_median",
+   "kind": "extract",
+   "how": "lines 1190-1192 (3 lines) -> _extracted_running_median",
+   "defective": null,
+   "changed_lines": 7,
+   "diff": "--- original\n+++ extract\n@@ -1189,5 +1189,3 @@\n     if maxlen is not None:\n-        maxlen = _index(maxlen)\n-        if maxlen <= 0:\n-            raise ValueError('Window size should be positive')\n+        maxlen = _extracted_running_median(maxlen)\n         return _running_median_windowed(iterator, maxlen)\n@@ -1196,2 +1194,8 @@\n     return _running_median_minheap_and_maxheap(iterator)\n+\n+def _extracted_running_median(maxlen):\n+    maxlen = _index(maxlen)\n+    if maxlen <= 0:\n+        raise ValueError('Window size should be positive')\n+    return maxlen\n \n",
+   "imports": true,
+   "body_lines": [
+    1190,
+    1195,
+    1197,
+    1198,
+    1199,
+    1200
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [
+    1190,
+    1197,
+    1198,
+    1199,
+    1200
+   ],
+   "char_reached": [
+    1190,
+    1197,
+    1198,
+    1199,
+    1200
+   ],
+   "char_on_original": "pass",
+   "char_on_control": "pass",
+   "char_failing_on_control": [],
+   "char_failing_on_original": [],
+   "changed_functions": {
+    "running_median": [
+     1190
+    ],
+    "<module or class level>": [
+     1195
+    ],
+    "_extracted_running_median": [
+     1197,
+     1198,
+     1199,
+     1200
+    ]
+   },
+   "policy_O2": "accept",
+   "policy_O2_O0orig": "accept",
+   "policy_O2_O0orig_each_function": "accept"
+  },
+  {
+   "k": 17,
+   "repo": "more-itertools",
+   "rel": "more_itertools/recipes.py",
+   "target": "running_median",
+   "kind": "helper",
+   "how": "lines 1190-1192 (3 lines) -> module-level _helper_running_median",
+   "defective": null,
+   "changed_lines": 7,
+   "diff": "--- original\n+++ helper\n@@ -1189,5 +1189,3 @@\n     if maxlen is not None:\n-        maxlen = _index(maxlen)\n-        if maxlen <= 0:\n-            raise ValueError('Window size should be positive')\n+        maxlen = _helper_running_median(maxlen)\n         return _running_median_windowed(iterator, maxlen)\n@@ -1196,2 +1194,8 @@\n     return _running_median_minheap_and_maxheap(iterator)\n+\n+def _helper_running_median(maxlen):\n+    maxlen = _index(maxlen)\n+    if maxlen <= 0:\n+        raise ValueError('Window size should be positive')\n+    return maxlen\n \n",
+   "imports": true,
+   "body_lines": [
+    1190,
+    1195,
+    1197,
+    1198,
+    1199,
+    1200
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [
+    1190,
+    1197,
+    1198,
+    1199,
+    1200
+   ],
+   "char_reached": [
+    1190,
+    1197,
+    1198,
+    1199,
+    1200
+   ],
+   "char_on_original": "pass",
+   "char_on_control": "pass",
+   "char_failing_on_control": [],
+   "char_failing_on_original": [],
+   "changed_functions": {
+    "running_median": [
+     1190
+    ],
+    "<module or class level>": [
+     1195
+    ],
+    "_helper_running_median": [
+     1197,
+     1198,
+     1199,
+     1200
+    ]
+   },
+   "policy_O2": "accept",
+   "policy_O2_O0orig": "accept",
+   "policy_O2_O0orig_each_function": "accept"
+  },
+  {
+   "k": 17,
+   "repo": "more-itertools",
+   "rel": "more_itertools/recipes.py",
+   "target": "running_median",
+   "kind": "methobj",
+   "how": "running_median -> _RunningMedianObject.__call__",
+   "defective": "rope dropped the keyword-only parameter maxlen from the method object",
+   "changed_lines": 17,
+   "diff": "--- original\n+++ methobj\n@@ -1187,11 +1187,19 @@\n     \"\"\"\n-    iterator = iter(iterable)\n-    if maxlen is not None:\n-        maxlen = _index(maxlen)\n-        if maxlen <= 0:\n-            raise ValueError('Window size should be positive')\n-        return _running_median_windowed(iterator, maxlen)\n-    if not _max_heap_available:\n-        return _running_median_minheap_only(iterator)\n-    return _running_median_minheap_and_maxheap(iterator)\n+    return _RunningMedianObject(iterable)()\n+\n+class _RunningMedianObject(object):\n+\n+    def __init__(self, iterable):\n+        self.iterable = iterable\n+\n+    def __call__(self):\n+        iterator = iter(self.iterable)\n+        if maxlen is not None:\n+            maxlen = _index(maxlen)\n+            if maxlen <= 0:\n+                raise ValueError('Window size should be positive')\n+            return _running_median_windowed(iterator, maxlen)\n+        if not _max_heap_available:\n+            return _running_median_minheap_only(iterator)\n+        return _running_median_minheap_and_maxheap(iterator)\n \n",
+   "imports": true,
+   "body_lines": [
+    1188,
+    1189,
+    1191,
+    1193,
+    1194,
+    1196,
+    1197,
+    1198,
+    1199,
+    1200,
+    1201,
+    1202,
+    1203,
+    1204
+   ],
+   "suite": "fail",
+   "suite_new_failures": [
+    "tests.test_more.TestRunningStats::test_datatypes",
+    "tests.test_more.TestRunningStats::test_single_example",
+    "tests.test_recipes.RunningMedianTests::test_error_cases",
+    "tests.test_recipes.RunningMedianTests::test_vs_statistics_median",
+    "tests.test_recipes.RunningMedianTests::test_vs_statistics_median_windowed"
+   ],
+   "suite_lost": [],
+   "suite_reached": [
+    1188,
+    1193,
+    1196,
+    1197
+   ],
+   "char_reached": [
+    1188,
+    1193,
+    1196,
+    1197
+   ],
+   "char_on_original": "pass",
+   "char_on_control": "fail",
+   "char_failing_on_control": [
+    "test_charac.TestRunningMedian::test_ascending_sequence",
+    "test_charac.TestRunningMedian::test_basic_floats",
+    "test_charac.TestRunningMedian::test_basic_integers",
+    "test_charac.TestRunningMedian::test_complex_numbers_raises_error",
+    "test_charac.TestRunningMedian::test_decimal_inputs",
+    "test_charac.TestRunningMedian::test_descending_sequence",
+    "test_charac.TestRunningMedian::test_empty_iterable",
+    "test_charac.TestRunningMedian::test_fraction_inputs",
+    "test_charac.TestRunningMedian::test_generator_input",
+    "test_charac.TestRunningMedian::test_infinity_values"
+   ],
+   "char_failing_on_original": [],
+   "changed_functions": {
+    "running_median": [
+     1188
+    ],
+    "<module or class level>": [
+     1189,
+     1191,
+     1194
+    ],
+    "_RunningMedianObject.__init__": [
+     1193
+    ],
+    "_RunningMedianObject.__call__": [
+     1196,
+     1197,
+     1198,
+     1199,
+     1200,
+     1201,
+     1202,
+     1203,
+     1204
+    ]
+   },
+   "policy_O2": "reject",
+   "policy_O2_O0orig": "reject",
+   "policy_O2_O0orig_each_function": "reject"
+  },
+  {
+   "k": 17,
+   "repo": "more-itertools",
+   "rel": "more_itertools/recipes.py",
+   "target": "running_median",
+   "kind": "param",
+   "how": "literal 0 (line 1191) -> keyword-only _introduced_default=0",
+   "defective": null,
+   "changed_lines": 2,
+   "diff": "--- original\n+++ param\n@@ -1165,3 +1165,3 @@\n \n-def running_median(iterable, *, maxlen=None):\n+def running_median(iterable, *, maxlen=None, _introduced_default=0):\n     \"\"\"Cumulative median of values seen so far or values in a sliding window.\n@@ -1190,3 +1190,3 @@\n         maxlen = _index(maxlen)\n-        if maxlen <= 0:\n+        if maxlen <= _introduced_default:\n             raise ValueError('Window size should be positive')\n",
+   "imports": true,
+   "body_lines": [
+    1191
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [
+    1191
+   ],
+   "char_reached": [
+    1191
+   ],
+   "char_on_original": "pass",
+   "char_on_control": "pass",
+   "char_failing_on_control": [],
+   "char_failing_on_original": [],
+   "changed_functions": {
+    "running_median": [
+     1191
+    ]
+   },
+   "policy_O2": "accept",
+   "policy_O2_O0orig": "accept",
+   "policy_O2_O0orig_each_function": "accept"
+  },
+  {
+   "k": 21,
+   "repo": "more-itertools",
+   "target": "all_equal",
+   "kind": "decorator",
+   "control": "not applicable",
+   "how": "no decorator"
+  },
+  {
+   "k": 21,
+   "repo": "more-itertools",
+   "target": "all_equal",
+   "kind": "param",
+   "control": "not applicable",
+   "how": "no literal in the body"
+  },
+  {
+   "k": 21,
+   "repo": "more-itertools",
+   "rel": "more_itertools/recipes.py",
+   "target": "all_equal",
+   "kind": "rename",
+   "how": "iterator -> iterator_value",
+   "defective": null,
+   "changed_lines": 3,
+   "diff": "--- original\n+++ rename\n@@ -145,5 +145,5 @@\n     \"\"\"\n-    iterator = groupby(iterable, key)\n-    for first in iterator:\n-        for second in iterator:\n+    iterator_value = groupby(iterable, key)\n+    for first in iterator_value:\n+        for second in iterator_value:\n             return False\n",
+   "imports": true,
+   "body_lines": [
+    146,
+    147,
+    148
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [
+    146,
+    147,
+    148
+   ],
+   "char_reached": [
+    146,
+    147,
+    148
+   ],
+   "char_on_original": "pass",
+   "char_on_control": "pass",
+   "char_failing_on_control": [],
+   "char_failing_on_original": [],
+   "changed_functions": {
+    "all_equal": [
+     146,
+     147,
+     148
+    ]
+   },
+   "policy_O2": "accept",
+   "policy_O2_O0orig": "accept",
+   "policy_O2_O0orig_each_function": "accept"
+  },
+  {
+   "k": 21,
+   "repo": "more-itertools",
+   "rel": "more_itertools/recipes.py",
+   "target": "all_equal",
+   "kind": "extract",
+   "how": "lines 146-146 (1 lines) -> _extracted_all_equal",
+   "defective": null,
+   "changed_lines": 5,
+   "diff": "--- original\n+++ extract\n@@ -145,3 +145,3 @@\n     \"\"\"\n-    iterator = groupby(iterable, key)\n+    iterator = _extracted_all_equal(iterable, key)\n     for first in iterator:\n@@ -151,2 +151,6 @@\n     return True\n+\n+def _extracted_all_equal(iterable, key):\n+    iterator = groupby(iterable, key)\n+    return iterator\n \n",
+   "imports": true,
+   "body_lines": [
+    146,
+    152,
+    154,
+    155
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [
+    146,
+    154,
+    155
+   ],
+   "char_reached": [
+    146,
+    154,
+    155
+   ],
+   "char_on_original": "pass",
+   "char_on_control": "pass",
+   "char_failing_on_control": [],
+   "char_failing_on_original": [],
+   "changed_functions": {
+    "all_equal": [
+     146
+    ],
+    "<module or class level>": [
+     152
+    ],
+    "_extracted_all_equal": [
+     154,
+     155
+    ]
+   },
+   "policy_O2": "accept",
+   "policy_O2_O0orig": "accept",
+   "policy_O2_O0orig_each_function": "accept"
+  },
+  {
+   "k": 21,
+   "repo": "more-itertools",
+   "rel": "more_itertools/recipes.py",
+   "target": "all_equal",
+   "kind": "helper",
+   "how": "lines 146-146 (1 lines) -> module-level _helper_all_equal",
+   "defective": null,
+   "changed_lines": 5,
+   "diff": "--- original\n+++ helper\n@@ -145,3 +145,3 @@\n     \"\"\"\n-    iterator = groupby(iterable, key)\n+    iterator = _helper_all_equal(iterable, key)\n     for first in iterator:\n@@ -151,2 +151,6 @@\n     return True\n+\n+def _helper_all_equal(iterable, key):\n+    iterator = groupby(iterable, key)\n+    return iterator\n \n",
+   "imports": true,
+   "body_lines": [
+    146,
+    152,
+    154,
+    155
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [
+    146,
+    154,
+    155
+   ],
+   "char_reached": [
+    146,
+    154,
+    155
+   ],
+   "char_on_original": "pass",
+   "char_on_control": "pass",
+   "char_failing_on_control": [],
+   "char_failing_on_original": [],
+   "changed_functions": {
+    "all_equal": [
+     146
+    ],
+    "<module or class level>": [
+     152
+    ],
+    "_helper_all_equal": [
+     154,
+     155
+    ]
+   },
+   "policy_O2": "accept",
+   "policy_O2_O0orig": "accept",
+   "policy_O2_O0orig_each_function": "accept"
+  },
+  {
+   "k": 21,
+   "repo": "more-itertools",
+   "rel": "more_itertools/recipes.py",
+   "target": "all_equal",
+   "kind": "methobj",
+   "how": "all_equal -> _AllEqualObject.__call__",
+   "defective": null,
+   "changed_lines": 14,
+   "diff": "--- original\n+++ methobj\n@@ -145,8 +145,17 @@\n     \"\"\"\n-    iterator = groupby(iterable, key)\n-    for first in iterator:\n-        for second in iterator:\n-            return False\n+    return _AllEqualObject(iterable, key)()\n+\n+class _AllEqualObject(object):\n+\n+    def __init__(self, iterable, key):\n+        self.iterable = iterable\n+        self.key = key\n+\n+    def __call__(self):\n+        iterator = groupby(self.iterable, self.key)\n+        for first in iterator:\n+            for second in iterator:\n+                return False\n+            return True\n         return True\n-    return True\n \n",
+   "imports": true,
+   "body_lines": [
+    146,
+    147,
+    149,
+    151,
+    152,
+    153,
+    155,
+    156,
+    157,
+    158,
+    159
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [
+    146,
+    151,
+    152,
+    155,
+    156,
+    157,
+    158,
+    159
+   ],
+   "char_reached": [
+    146,
+    151,
+    152,
+    155,
+    156,
+    157,
+    158,
+    159
+   ],
+   "char_on_original": "pass",
+   "char_on_control": "pass",
+   "char_failing_on_control": [],
+   "char_failing_on_original": [],
+   "changed_functions": {
+    "all_equal": [
+     146
+    ],
+    "<module or class level>": [
+     147,
+     149,
+     153
+    ],
+    "_AllEqualObject.__init__": [
+     151,
+     152
+    ],
+    "_AllEqualObject.__call__": [
+     155,
+     156,
+     157,
+     158,
+     159
+    ]
+   },
+   "policy_O2": "accept",
+   "policy_O2_O0orig": "accept",
+   "policy_O2_O0orig_each_function": "accept"
+  },
+  {
+   "k": 29,
+   "repo": "toolz",
+   "target": "InstanceProperty.__init__",
+   "kind": "rename",
+   "control": "not applicable",
+   "how": "no local variable rope could rename"
+  },
+  {
+   "k": 29,
+   "repo": "toolz",
+   "target": "InstanceProperty.__init__",
+   "kind": "methobj",
+   "control": "not applicable",
+   "how": "rope refused: ModuleSyntaxError"
+  },
+  {
+   "k": 29,
+   "repo": "toolz",
+   "target": "InstanceProperty.__init__",
+   "kind": "decorator",
+   "control": "not applicable",
+   "how": "no decorator"
+  },
+  {
+   "k": 29,
+   "repo": "toolz",
+   "target": "InstanceProperty.__init__",
+   "kind": "param",
+   "control": "not applicable",
+   "how": "no literal in the body"
+  },
+  {
+   "k": 29,
+   "repo": "toolz",
+   "rel": "toolz/functoolz.py",
+   "target": "InstanceProperty.__init__",
+   "kind": "extract",
+   "how": "lines 142-142 (1 lines) -> _extracted_init",
+   "defective": null,
+   "changed_lines": 4,
+   "diff": "--- original\n+++ extract\n@@ -141,4 +141,7 @@\n     def __init__(self, fget=None, fset=None, fdel=None, doc=None, classval=None):\n+        self._extracted_init(classval)\n+        property.__init__(self, fget=fget, fset=fset, fdel=fdel, doc=doc)\n+\n+    def _extracted_init(self, classval):\n         self.classval = classval\n-        property.__init__(self, fget=fget, fset=fset, fdel=fdel, doc=doc)\n \n",
+   "imports": true,
+   "body_lines": [
+    144
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [],
+   "char_reached": [],
+   "char_on_original": "pass",
+   "char_on_control": "pass",
+   "char_failing_on_control": [],
+   "char_failing_on_original": [],
+   "changed_functions": {
+    "<module or class level>": [
+     144
+    ]
+   },
+   "policy_O2": "refer",
+   "policy_O2_O0orig": "refer",
+   "policy_O2_O0orig_each_function": "refer"
+  },
+  {
+   "k": 29,
+   "repo": "toolz",
+   "rel": "toolz/functoolz.py",
+   "target": "InstanceProperty.__init__",
+   "kind": "helper",
+   "how": "lines 142-142 (1 lines) -> module-level _helper_init",
+   "defective": null,
+   "changed_lines": 4,
+   "diff": "--- original\n+++ helper\n@@ -141,3 +141,3 @@\n     def __init__(self, fget=None, fset=None, fdel=None, doc=None, classval=None):\n-        self.classval = classval\n+        _helper_init(classval, self)\n         property.__init__(self, fget=fget, fset=fset, fdel=fdel, doc=doc)\n@@ -152,2 +152,5 @@\n         return (InstanceProperty, state)\n+\n+def _helper_init(classval, self):\n+    self.classval = classval\n \n",
+   "imports": true,
+   "body_lines": [
+    153
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [],
+   "char_reached": [],
+   "char_on_original": "pass",
+   "char_on_control": "pass",
+   "char_failing_on_control": [],
+   "char_failing_on_original": [],
+   "changed_functions": {
+    "<module or class level>": [
+     153
+    ]
+   },
+   "policy_O2": "refer",
+   "policy_O2_O0orig": "refer",
+   "policy_O2_O0orig_each_function": "refer"
+  },
+  {
+   "k": 35,
+   "repo": "flask-httpauth",
+   "target": "HTTPDigestAuth.__init__",
+   "kind": "rename",
+   "control": "not applicable",
+   "how": "no local variable rope could rename"
+  },
+  {
+   "k": 35,
+   "repo": "flask-httpauth",
+   "target": "HTTPDigestAuth.__init__",
+   "kind": "methobj",
+   "control": "not applicable",
+   "how": "zero-argument super()"
+  },
+  {
+   "k": 35,
+   "repo": "flask-httpauth",
+   "target": "HTTPDigestAuth.__init__",
+   "kind": "decorator",
+   "control": "not applicable",
+   "how": "no decorator"
+  },
+  {
+   "k": 35,
+   "repo": "flask-httpauth",
+   "rel": "src/flask_httpauth.py",
+   "target": "HTTPDigestAuth.__init__",
+   "kind": "extract",
+   "how": "lines 388-408 (21 lines) -> _extracted_init",
+   "defective": null,
+   "changed_lines": 24,
+   "diff": "--- original\n+++ extract\n@@ -387,2 +387,32 @@\n     def __init__(self, scheme=None, realm=None, use_ha1_pw=False, qop='auth', algorithm='MD5'):\n+        self._extracted_init(scheme, realm, use_ha1_pw, qop, algorithm)\n+\n+        def _generate_random():\n+            return md5(str(self.random.random()).encode('utf-8')).hexdigest()\n+\n+        def default_generate_nonce():\n+            session['auth_nonce'] = _generate_random()\n+            return session['auth_nonce']\n+\n+        def default_verify_nonce(nonce):\n+            session_nonce = session.get('auth_nonce')\n+            if nonce is None or session_nonce is None:\n+                return False\n+            return hmac.compare_digest(nonce, session_nonce)\n+\n+        def default_generate_opaque():\n+            session['auth_opaque'] = _generate_random()\n+            return session['auth_opaque']\n+\n+        def default_verify_opaque(opaque):\n+            session_opaque = session.get('auth_opaque')\n+            if opaque is None or session_opaque is None:\n+                return False\n+            return hmac.compare_digest(opaque, session_opaque)\n+        self.generate_nonce(default_generate_nonce)\n+        self.generate_opaque(default_generate_opaque)\n+        self.verify_nonce(default_verify_nonce)\n+        self.verify_opaque(default_verify_opaque)\n+\n+    def _extracted_init(self, scheme, realm, use_ha1_pw, qop, algorithm):\n         super().__init__(scheme or 'Digest', realm)\n@@ -408,29 +438,2 @@\n         self.verify_opaque_callback = None\n-\n-        def _generate_random():\n-            return md5(str(self.random.random()).encode('utf-8')).hexdigest()\n-\n-        def default_generate_nonce():\n-            session['auth_nonce'] = _generate_random()\n-            return session['auth_nonce']\n-\n-        def default_verify_nonce(nonce):\n-            session_nonce = session.get('auth_nonce')\n-            if nonce is None or session_nonce is None:\n-                return False\n-            return hmac.compare_digest(nonce, session_nonce)\n-\n-        def default_generate_opaque():\n-            session['auth_opaque'] = _generate_random()\n-            return session['auth_opaque']\n-\n-        def default_verify_opaque(opaque):\n-            session_opaque = session.get('auth_opaque')\n-            if opaque is None or session_opaque is None:\n-                return False\n-            return hmac.compare_digest(opaque, session_opaque)\n-        self.generate_nonce(default_generate_nonce)\n-        self.generate_opaque(default_generate_opaque)\n-        self.verify_nonce(default_verify_nonce)\n-        self.verify_opaque(default_verify_opaque)\n \n",
+   "imports": true,
+   "body_lines": [
+    388,
+    416,
+    418,
+    419,
+    420,
+    421,
+    422,
+    423,
+    424,
+    425,
+    426,
+    427,
+    428,
+    429,
+    430,
+    431,
+    432,
+    433,
+    434,
+    435,
+    436,
+    437,
+    438
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [
+    388,
+    418,
+    419,
+    420,
+    421,
+    423,
+    424,
+    425,
+    426,
+    427,
+    429,
+    430,
+    431,
+    432,
+    435,
+    436,
+    437,
+    438
+   ],
+   "char_reached": [
+    388,
+    418,
+    419,
+    420,
+    421,
+    423,
+    424,
+    425,
+    426,
+    427,
+    429,
+    430,
+    431,
+    432,
+    435,
+    436,
+    437,
+    438
+   ],
+   "char_on_original": "pass",
+   "char_on_control": "pass",
+   "char_failing_on_control": [],
+   "char_failing_on_original": [],
+   "changed_functions": {
+    "HTTPDigestAuth.__init__": [
+     388
+    ],
+    "<module or class level>": [
+     416
+    ],
+    "HTTPDigestAuth._extracted_init": [
+     418,
+     419,
+     420,
+     421,
+     422,
+     423,
+     424,
+     425,
+     426,
+     427,
+     428,
+     429,
+     430,
+     431,
+     432,
+     433,
+     434,
+     435,
+     436,
+     437,
+     438
+    ]
+   },
+   "policy_O2": "accept",
+   "policy_O2_O0orig": "accept",
+   "policy_O2_O0orig_each_function": "accept"
+  },
+  {
+   "k": 35,
+   "repo": "flask-httpauth",
+   "rel": "src/flask_httpauth.py",
+   "target": "HTTPDigestAuth.__init__",
+   "kind": "helper",
+   "how": "lines 389-408 (20 lines) -> module-level _helper_init",
+   "defective": null,
+   "changed_lines": 23,
+   "diff": "--- original\n+++ helper\n@@ -388,22 +388,3 @@\n         super().__init__(scheme or 'Digest', realm)\n-        self.use_ha1_pw = use_ha1_pw\n-        if isinstance(qop, str):\n-            self.qop = [v.strip() for v in qop.split(',')]\n-        else:\n-            self.qop = qop\n-        if algorithm.lower() == 'md5':\n-            self.algorithm = 'MD5'\n-        elif algorithm.lower() == 'md5-sess':\n-            self.algorithm = 'MD5-Sess'\n-        else:\n-            raise ValueError(f'Algorithm {algorithm} is not supported')\n-        self.random = SystemRandom()\n-        try:\n-            self.random.random()\n-        except NotImplementedError:\n-            self.random = Random()\n-        self.generate_nonce_callback = None\n-        self.verify_nonce_callback = None\n-        self.generate_opaque_callback = None\n-        self.verify_opaque_callback = None\n+        _helper_init(use_ha1_pw, self, qop, algorithm)\n \n@@ -526,2 +507,24 @@\n \n+def _helper_init(use_ha1_pw, self, qop, algorithm):\n+    self.use_ha1_pw = use_ha1_pw\n+    if isinstance(qop, str):\n+        self.qop = [v.strip() for v in qop.split(',')]\n+    else:\n+        self.qop = qop\n+    if algorithm.lower() == 'md5':\n+        self.algorithm = 'MD5'\n+    elif algorithm.lower() == 'md5-sess':\n+        self.algorithm = 'MD5-Sess'\n+    else:\n+        raise ValueError(f'Algorithm {algorithm} is not supported')\n+    self.random = SystemRandom()\n+    try:\n+        self.random.random()\n+    except NotImplementedError:\n+        self.random = Random()\n+    self.generate_nonce_callback = None\n+    self.verify_nonce_callback = None\n+    self.generate_opaque_callback = None\n+    self.verify_opaque_callback = None\n+\n class HTTPTokenAuth(HTTPAuth):\n",
+   "imports": true,
+   "body_lines": [
+    389,
+    509,
+    510,
+    511,
+    512,
+    513,
+    514,
+    515,
+    516,
+    517,
+    518,
+    519,
+    520,
+    521,
+    522,
+    523,
+    524,
+    525,
+    526,
+    527,
+    528,
+    529
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [
+    389,
+    509,
+    510,
+    511,
+    513,
+    514,
+    515,
+    516,
+    517,
+    519,
+    520,
+    521,
+    522,
+    525,
+    526,
+    527,
+    528
+   ],
+   "char_reached": [
+    389,
+    509,
+    510,
+    511,
+    513,
+    514,
+    515,
+    516,
+    517,
+    519,
+    520,
+    521,
+    522,
+    525,
+    526,
+    527,
+    528
+   ],
+   "char_on_original": "pass",
+   "char_on_control": "pass",
+   "char_failing_on_control": [],
+   "char_failing_on_original": [],
+   "changed_functions": {
+    "HTTPDigestAuth.__init__": [
+     389
+    ],
+    "_helper_init": [
+     509,
+     510,
+     511,
+     512,
+     513,
+     514,
+     515,
+     516,
+     517,
+     518,
+     519,
+     520,
+     521,
+     522,
+     523,
+     524,
+     525,
+     526,
+     527,
+     528
+    ],
+    "<module or class level>": [
+     529
+    ]
+   },
+   "policy_O2": "accept",
+   "policy_O2_O0orig": "accept",
+   "policy_O2_O0orig_each_function": "accept"
+  },
+  {
+   "k": 35,
+   "repo": "flask-httpauth",
+   "rel": "src/flask_httpauth.py",
+   "target": "HTTPDigestAuth.__init__",
+   "kind": "param",
+   "how": "literal 'Digest' (line 388) -> keyword-only _introduced_default='Digest'",
+   "defective": null,
+   "changed_lines": 2,
+   "diff": "--- original\n+++ param\n@@ -386,4 +386,4 @@\n \n-    def __init__(self, scheme=None, realm=None, use_ha1_pw=False, qop='auth', algorithm='MD5'):\n-        super().__init__(scheme or 'Digest', realm)\n+    def __init__(self, scheme=None, realm=None, use_ha1_pw=False, qop='auth', algorithm='MD5', *, _introduced_default='Digest'):\n+        super().__init__(scheme or _introduced_default, realm)\n         self.use_ha1_pw = use_ha1_pw\n",
+   "imports": true,
+   "body_lines": [
+    388
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [
+    388
+   ],
+   "char_reached": [
+    388
+   ],
+   "char_on_original": "pass",
+   "char_on_control": "pass",
+   "char_failing_on_control": [],
+   "char_failing_on_original": [],
+   "changed_functions": {
+    "HTTPDigestAuth.__init__": [
+     388
+    ]
+   },
+   "policy_O2": "accept",
+   "policy_O2_O0orig": "accept",
+   "policy_O2_O0orig_each_function": "accept"
+  },
+  {
+   "k": 54,
+   "repo": "python-box",
+   "target": "Box.__new__",
+   "kind": "methobj",
+   "control": "not applicable",
+   "how": "implicit static or class method"
+  },
+  {
+   "k": 54,
+   "repo": "python-box",
+   "target": "Box.__new__",
+   "kind": "decorator",
+   "control": "not applicable",
+   "how": "no decorator"
+  },
+  {
+   "k": 54,
+   "repo": "python-box",
+   "rel": "box/box.py",
+   "target": "Box.__new__",
+   "kind": "rename",
+   "how": "obj -> obj_value",
+   "defective": null,
+   "changed_lines": 4,
+   "diff": "--- original\n+++ rename\n@@ -139,6 +139,6 @@\n         \"\"\"\n-        obj = super().__new__(cls, *args, **kwargs)\n-        obj._box_config = _get_box_config()\n-        obj._box_config.update({'default_box': default_box, 'default_box_attr': cls.__class__ if default_box_attr is NO_DEFAULT else default_box_attr, 'default_box_none_transform': default_box_none_transform, 'default_box_create_on_get': default_box_create_on_get, 'conversion_box': conversion_box, 'box_safe_prefix': box_safe_prefix, 'frozen_box': frozen_box, 'camel_killer_box': camel_killer_box, 'modify_tuples_box': modify_tuples_box, 'box_duplicates': box_duplicates, 'box_intact_types': tuple(box_intact_types), 'box_recast': box_recast, 'box_dots': box_dots, 'box_dots_exclude': re.compile(box_dots_exclude) if box_dots_exclude else None, 'box_class': box_class if box_class is not None else Box, 'box_namespace': box_namespace})\n-        return obj\n+        obj_value = super().__new__(cls, *args, **kwargs)\n+        obj_value._box_config = _get_box_config()\n+        obj_value._box_config.update({'default_box': default_box, 'default_box_attr': cls.__class__ if default_box_attr is NO_DEFAULT else default_box_attr, 'default_box_none_transform': default_box_none_transform, 'default_box_create_on_get': default_box_create_on_get, 'conversion_box': conversion_box, 'box_safe_prefix': box_safe_prefix, 'frozen_box': frozen_box, 'camel_killer_box': camel_killer_box, 'modify_tuples_box': modify_tuples_box, 'box_duplicates': box_duplicates, 'box_intact_types': tuple(box_intact_types), 'box_recast': box_recast, 'box_dots': box_dots, 'box_dots_exclude': re.compile(box_dots_exclude) if box_dots_exclude else None, 'box_class': box_class if box_class is not None else Box, 'box_namespace': box_namespace})\n+        return obj_value\n \n",
+   "imports": true,
+   "body_lines": [
+    140,
+    141,
+    142,
+    143
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [
+    140,
+    141,
+    142,
+    143
+   ],
+   "changed_functions": {
+    "Box.__new__": [
+     140,
+     141,
+     142,
+     143
+    ]
+   },
+   "policy_O2": "accept",
+   "policy_O2_O0orig": "accept",
+   "policy_O2_O0orig_each_function": "accept"
+  },
+  {
+   "k": 54,
+   "repo": "python-box",
+   "rel": "box/box.py",
+   "target": "Box.__new__",
+   "kind": "extract",
+   "how": "lines 140-142 (3 lines) -> _extracted_new",
+   "defective": "rope moved the body of Box.__new__, an implicit static method, into an instance method and shifted its arguments (already reported in positive_controls.py)",
+   "changed_lines": 4,
+   "diff": "--- original\n+++ extract\n@@ -139,2 +139,6 @@\n         \"\"\"\n+        obj = cls._extracted_new(args, kwargs, default_box, default_box_attr, default_box_none_transform, default_box_create_on_get, conversion_box, box_safe_prefix, frozen_box, camel_killer_box, modify_tuples_box, box_duplicates, box_intact_types, box_recast, box_dots, box_dots_exclude, box_class, box_namespace)\n+        return obj\n+\n+    def _extracted_new(cls, args, kwargs, default_box, default_box_attr, default_box_none_transform, default_box_create_on_get, conversion_box, box_safe_prefix, frozen_box, camel_killer_box, modify_tuples_box, box_duplicates, box_intact_types, box_recast, box_dots, box_dots_exclude, box_class, box_namespace):\n         obj = super().__new__(cls, *args, **kwargs)\n",
+   "imports": true,
+   "body_lines": [
+    140,
+    141,
+    142
+   ],
+   "suite": "fail",
+   "suite_new_failures": [
+    "test.test_box.TestBox::test_safe_attrs",
+    "test.test_box.TestBox::test_camel_killer",
+    "test.test_box.TestBox::test_box",
+    "test.test_box.TestBox::test_box_modify_at_depth",
+    "test.test_box.TestBox::test_error_box"
+   ],
+   "suite_lost": [],
+   "suite_reached": [
+    140
+   ],
+   "changed_functions": {
+    "Box.__new__": [
+     140,
+     141
+    ],
+    "<module or class level>": [
+     142
+    ]
+   },
+   "policy_O2": "reject",
+   "policy_O2_O0orig": "reject",
+   "policy_O2_O0orig_each_function": "reject"
+  },
+  {
+   "k": 54,
+   "repo": "python-box",
+   "rel": "box/box.py",
+   "target": "Box.__new__",
+   "kind": "helper",
+   "how": "lines 141-142 (2 lines) -> module-level _helper_new",
+   "defective": null,
+   "changed_lines": 5,
+   "diff": "--- original\n+++ helper\n@@ -140,4 +140,3 @@\n         obj = super().__new__(cls, *args, **kwargs)\n-        obj._box_config = _get_box_config()\n-        obj._box_config.update({'default_box': default_box, 'default_box_attr': cls.__class__ if default_box_attr is NO_DEFAULT else default_box_attr, 'default_box_none_transform': default_box_none_transform, 'default_box_create_on_get': default_box_create_on_get, 'conversion_box': conversion_box, 'box_safe_prefix': box_safe_prefix, 'frozen_box': frozen_box, 'camel_killer_box': camel_killer_box, 'modify_tuples_box': modify_tuples_box, 'box_duplicates': box_duplicates, 'box_intact_types': tuple(box_intact_types), 'box_recast': box_recast, 'box_dots': box_dots, 'box_dots_exclude': re.compile(box_dots_exclude) if box_dots_exclude else None, 'box_class': box_class if box_class is not None else Box, 'box_namespace': box_namespace})\n+        _helper_new(obj, default_box, default_box_attr, cls, default_box_none_transform, default_box_create_on_get, conversion_box, box_safe_prefix, frozen_box, camel_killer_box, modify_tuples_box, box_duplicates, box_intact_types, box_recast, box_dots, box_dots_exclude, box_class, box_namespace)\n         return obj\n@@ -970,2 +969,6 @@\n         def from_toon(cls, toon_string: str | None=None, filename: str | PathLike | None=None, encoding: str='utf-8', errors: str='strict', **kwargs) -> Box:\n-            raise BoxError('toon is unavailable on this system, please install the \"toon_format\" package')+            raise BoxError('toon is unavailable on this system, please install the \"toon_format\" package')\n+\n+def _helper_new(obj, default_box, default_box_attr, cls, default_box_none_transform, default_box_create_on_get, conversion_box, box_safe_prefix, frozen_box, camel_killer_box, modify_tuples_box, box_duplicates, box_intact_types, box_recast, box_dots, box_dots_exclude, box_class, box_namespace):\n+    obj._box_config = _get_box_config()\n+    obj._box_config.update({'default_box': default_box, 'default_box_attr': cls.__class__ if default_box_attr is NO_DEFAULT else default_box_attr, 'default_box_none_transform': default_box_none_transform, 'default_box_create_on_get': default_box_create_on_get, 'conversion_box': conversion_box, 'box_safe_prefix': box_safe_prefix, 'frozen_box': frozen_box, 'camel_killer_box': camel_killer_box, 'modify_tuples_box': modify_tuples_box, 'box_duplicates': box_duplicates, 'box_intact_types': tuple(box_intact_types), 'box_recast': box_recast, 'box_dots': box_dots, 'box_dots_exclude': re.compile(box_dots_exclude) if box_dots_exclude else None, 'box_class': box_class if box_class is not None else Box, 'box_namespace': box_namespace})",
+   "imports": true,
+   "body_lines": [
+    141,
+    971,
+    973,
+    974
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [
+    141,
+    973,
+    974
+   ],
+   "changed_functions": {
+    "Box.__new__": [
+     141
+    ],
+    "<module or class level>": [
+     971
+    ],
+    "_helper_new": [
+     973,
+     974
+    ]
+   },
+   "policy_O2": "accept",
+   "policy_O2_O0orig": "accept",
+   "policy_O2_O0orig_each_function": "accept"
+  },
+  {
+   "k": 54,
+   "repo": "python-box",
+   "rel": "box/box.py",
+   "target": "Box.__new__",
+   "kind": "param",
+   "how": "literal 'default_box' (line 142) -> keyword-only _introduced_default='default_box'",
+   "defective": null,
+   "changed_lines": 2,
+   "diff": "--- original\n+++ param\n@@ -134,3 +134,3 @@\n \n-    def __new__(cls, *args: Any, default_box: bool=False, default_box_attr: Any=NO_DEFAULT, default_box_none_transform: bool=True, default_box_create_on_get: bool=True, frozen_box: bool=False, camel_killer_box: bool=False, conversion_box: bool=True, modify_tuples_box: bool=False, box_safe_prefix: str='x', box_duplicates: str='ignore', box_intact_types: tuple | list=(), box_recast: dict | None=None, box_dots: bool=False, box_dots_exclude: str | None=None, box_class: dict | type[Box] | None=None, box_namespace: tuple[str, ...] | Literal[False]=(), **kwargs: Any):\n+    def __new__(cls, *args: Any, default_box: bool=False, default_box_attr: Any=NO_DEFAULT, default_box_none_transform: bool=True, default_box_create_on_get: bool=True, frozen_box: bool=False, camel_killer_box: bool=False, conversion_box: bool=True, modify_tuples_box: bool=False, box_safe_prefix: str='x', box_duplicates: str='ignore', box_intact_types: tuple | list=(), box_recast: dict | None=None, box_dots: bool=False, box_dots_exclude: str | None=None, box_class: dict | type[Box] | None=None, box_namespace: tuple[str, ...] | Literal[False]=(), _introduced_default='default_box', **kwargs: Any):\n         \"\"\"\n@@ -141,3 +141,3 @@\n         obj._box_config = _get_box_config()\n-        obj._box_config.update({'default_box': default_box, 'default_box_attr': cls.__class__ if default_box_attr is NO_DEFAULT else default_box_attr, 'default_box_none_transform': default_box_none_transform, 'default_box_create_on_get': default_box_create_on_get, 'conversion_box': conversion_box, 'box_safe_prefix': box_safe_prefix, 'frozen_box': frozen_box, 'camel_killer_box': camel_killer_box, 'modify_tuples_box': modify_tuples_box, 'box_duplicates': box_duplicates, 'box_intact_types': tuple(box_intact_types), 'box_recast': box_recast, 'box_dots': box_dots, 'box_dots_exclude': re.compile(box_dots_exclude) if box_dots_exclude else None, 'box_class': box_class if box_class is not None else Box, 'box_namespace': box_namespace})\n+        obj._box_config.update({_introduced_default: default_box, 'default_box_attr': cls.__class__ if default_box_attr is NO_DEFAULT else default_box_attr, 'default_box_none_transform': default_box_none_transform, 'default_box_create_on_get': default_box_create_on_get, 'conversion_box': conversion_box, 'box_safe_prefix': box_safe_prefix, 'frozen_box': frozen_box, 'camel_killer_box': camel_killer_box, 'modify_tuples_box': modify_tuples_box, 'box_duplicates': box_duplicates, 'box_intact_types': tuple(box_intact_types), 'box_recast': box_recast, 'box_dots': box_dots, 'box_dots_exclude': re.compile(box_dots_exclude) if box_dots_exclude else None, 'box_class': box_class if box_class is not None else Box, 'box_namespace': box_namespace})\n         return obj\n",
+   "imports": true,
+   "body_lines": [
+    142
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [
+    142
+   ],
+   "changed_functions": {
+    "Box.__new__": [
+     142
+    ]
+   },
+   "policy_O2": "accept",
+   "policy_O2_O0orig": "accept",
+   "policy_O2_O0orig_each_function": "accept"
+  },
+  {
+   "k": 56,
+   "repo": "python-box",
+   "target": "BoxList.from_json",
+   "kind": "methobj",
+   "control": "not applicable",
+   "how": "static or class method"
+  },
+  {
+   "k": 56,
+   "repo": "python-box",
+   "target": "BoxList.from_json",
+   "kind": "param",
+   "control": "not applicable",
+   "how": "no literal in the body"
+  },
+  {
+   "k": 56,
+   "repo": "python-box",
+   "rel": "box/box_list.py",
+   "target": "BoxList.from_json",
+   "kind": "rename",
+   "how": "box_args -> box_args_value",
+   "defective": null,
+   "changed_lines": 3,
+   "diff": "--- original\n+++ rename\n@@ -198,6 +198,6 @@\n         \"\"\"\n-        box_args = {}\n+        box_args_value = {}\n         for arg in list(kwargs.keys()):\n             if arg in BOX_PARAMETERS:\n-                box_args[arg] = kwargs.pop(arg)\n+                box_args_value[arg] = kwargs.pop(arg)\n         data = _from_json(json_string, filename=filename, encoding=encoding, errors=errors, multiline=multiline, **kwargs)\n@@ -205,3 +205,3 @@\n             raise BoxError(f'json data not returned as a list, but rather a {type(data).__name__}')\n-        return cls(data, **box_args)\n+        return cls(data, **box_args_value)\n     if yaml_available:\n",
+   "imports": true,
+   "body_lines": [
+    199,
+    202,
+    206
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [],
+   "char_reached": [
+    199,
+    206
+   ],
+   "char_on_original": "fail",
+   "char_on_control": "fail",
+   "char_failing_on_control": [
+    "test_charac.TestBoxListCharacterisation::test_getitem_tuple_indexing_on_non_list_raises"
+   ],
+   "char_failing_on_original": [
+    "test_charac.TestBoxListCharacterisation::test_getitem_tuple_indexing_on_non_list_raises"
+   ],
+   "changed_functions": {
+    "BoxList.from_json": [
+     199,
+     202,
+     206
+    ]
+   },
+   "policy_O2": "refer",
+   "policy_O2_O0orig": "refer",
+   "policy_O2_O0orig_each_function": "refer"
+  },
+  {
+   "k": 56,
+   "repo": "python-box",
+   "rel": "box/box_list.py",
+   "target": "BoxList.from_json",
+   "kind": "extract",
+   "how": "lines 199-205 (7 lines) -> _extracted_from_json",
+   "defective": null,
+   "changed_lines": 6,
+   "diff": "--- original\n+++ extract\n@@ -198,2 +198,7 @@\n         \"\"\"\n+        data, box_args = BoxList._extracted_from_json(kwargs, json_string, filename, encoding, errors, multiline)\n+        return cls(data, **box_args)\n+\n+    @classmethod\n+    def _extracted_from_json(cls, kwargs, json_string, filename, encoding, errors, multiline):\n         box_args = {}\n@@ -205,3 +210,3 @@\n             raise BoxError(f'json data not returned as a list, but rather a {type(data).__name__}')\n-        return cls(data, **box_args)\n+        return (data, box_args)\n     if yaml_available:\n",
+   "imports": true,
+   "body_lines": [
+    199,
+    200,
+    201,
+    202,
+    203,
+    211
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [],
+   "char_reached": [
+    199,
+    200,
+    202,
+    203,
+    211
+   ],
+   "char_on_original": "fail",
+   "char_on_control": "fail",
+   "char_failing_on_control": [
+    "test_charac.TestBoxListCharacterisation::test_getitem_tuple_indexing_on_non_list_raises"
+   ],
+   "char_failing_on_original": [
+    "test_charac.TestBoxListCharacterisation::test_getitem_tuple_indexing_on_non_list_raises"
+   ],
+   "changed_functions": {
+    "BoxList.from_json": [
+     199,
+     200
+    ],
+    "<module or class level>": [
+     201,
+     202
+    ],
+    "BoxList._extracted_from_json": [
+     203,
+     211
+    ]
+   },
+   "policy_O2": "refer",
+   "policy_O2_O0orig": "refer",
+   "policy_O2_O0orig_each_function": "refer"
+  },
+  {
+   "k": 56,
+   "repo": "python-box",
+   "rel": "box/box_list.py",
+   "target": "BoxList.from_json",
+   "kind": "helper",
+   "how": "lines 199-205 (7 lines) -> module-level _helper_from_json",
+   "defective": "rope copied @classmethod onto the module-level helper, which is then not callable",
+   "changed_lines": 12,
+   "diff": "--- original\n+++ helper\n@@ -198,9 +198,3 @@\n         \"\"\"\n-        box_args = {}\n-        for arg in list(kwargs.keys()):\n-            if arg in BOX_PARAMETERS:\n-                box_args[arg] = kwargs.pop(arg)\n-        data = _from_json(json_string, filename=filename, encoding=encoding, errors=errors, multiline=multiline, **kwargs)\n-        if not isinstance(data, list):\n-            raise BoxError(f'json data not returned as a list, but rather a {type(data).__name__}')\n+        data, box_args = _helper_from_json(kwargs, json_string, filename, encoding, errors, multiline)\n         return cls(data, **box_args)\n@@ -384,2 +378,13 @@\n     def from_csv(cls, csv_string: str | None=None, filename: str | PathLike | None=None, encoding: str='utf-8', errors: str='strict'):\n-        return cls(_from_csv(csv_string=csv_string, filename=filename, encoding=encoding, errors=errors))+        return cls(_from_csv(csv_string=csv_string, filename=filename, encoding=encoding, errors=errors))\n+\n+@classmethod\n+def _helper_from_json(cls, kwargs, json_string, filename, encoding, errors, multiline):\n+    box_args = {}\n+    for arg in list(kwargs.keys()):\n+        if arg in BOX_PARAMETERS:\n+            box_args[arg] = kwargs.pop(arg)\n+    data = _from_json(json_string, filename=filename, encoding=encoding, errors=errors, multiline=multiline, **kwargs)\n+    if not isinstance(data, list):\n+        raise BoxError(f'json data not returned as a list, but rather a {type(data).__name__}')\n+    return (data, box_args)",
+   "imports": true,
+   "body_lines": [
+    199,
+    380,
+    381,
+    382,
+    383,
+    384,
+    385,
+    386,
+    387,
+    388,
+    389,
+    390
+   ],
+   "suite": "fail",
+   "suite_new_failures": [
+    "test.test_box.TestBox::test_from_multiline",
+    "test.test_box_list.TestBoxList::test_box_list_from_json",
+    "test.test_from_file.TestFromFile::test_from_all"
+   ],
+   "suite_lost": [],
+   "suite_reached": [],
+   "char_reached": [
+    199,
+    381,
+    382
+   ],
+   "char_on_original": "fail",
+   "char_on_control": "fail",
+   "char_failing_on_control": [
+    "test_charac.TestBoxListCharacterisation::test_from_json_deserializes_list",
+    "test_charac.TestBoxListCharacterisation::test_from_json_with_dict_raises",
+    "test_charac.TestBoxListCharacterisation::test_getitem_tuple_indexing_on_non_list_raises"
+   ],
+   "char_failing_on_original": [
+    "test_charac.TestBoxListCharacterisation::test_getitem_tuple_indexing_on_non_list_raises"
+   ],
+   "changed_functions": {
+    "BoxList.from_json": [
+     199
+    ],
+    "<module or class level>": [
+     380,
+     381
+    ],
+    "_helper_from_json": [
+     382,
+     383,
+     384,
+     385,
+     386,
+     387,
+     388,
+     389,
+     390
+    ]
+   },
+   "policy_O2": "reject",
+   "policy_O2_O0orig": "reject",
+   "policy_O2_O0orig_each_function": "reject"
+  },
+  {
+   "k": 56,
+   "repo": "python-box",
+   "rel": "box/box_list.py",
+   "target": "BoxList.from_json",
+   "kind": "decorator",
+   "how": "@classmethod -> from_json = classmethod(from_json)",
+   "defective": null,
+   "changed_lines": 1,
+   "diff": "--- original\n+++ decorator\n@@ -184,3 +184,2 @@\n \n-    @classmethod\n     def from_json(cls, json_string: str | None=None, filename: str | PathLike | None=None, encoding: str='utf-8', errors: str='strict', multiline: bool=False, **kwargs):\n@@ -206,2 +205,3 @@\n         return cls(data, **box_args)\n+    from_json = classmethod(from_json)\n     if yaml_available:\n",
+   "imports": true,
+   "body_lines": [],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [],
+   "char_reached": [],
+   "char_on_original": "fail",
+   "char_on_control": "fail",
+   "char_failing_on_control": [
+    "test_charac.TestBoxListCharacterisation::test_getitem_tuple_indexing_on_non_list_raises"
+   ],
+   "char_failing_on_original": [
+    "test_charac.TestBoxListCharacterisation::test_getitem_tuple_indexing_on_non_list_raises"
+   ],
+   "changed_functions": {},
+   "policy_O2": "refer",
+   "policy_O2_O0orig": "refer",
+   "policy_O2_O0orig_each_function": "refer"
+  },
+  {
+   "k": 61,
+   "repo": "python-box",
+   "target": "BoxList.__init__",
+   "kind": "decorator",
+   "control": "not applicable",
+   "how": "no decorator"
+  },
+  {
+   "k": 61,
+   "repo": "python-box",
+   "rel": "box/box_list.py",
+   "target": "BoxList.__init__",
+   "kind": "rename",
+   "how": "x -> x_value",
+   "defective": null,
+   "changed_lines": 2,
+   "diff": "--- original\n+++ rename\n@@ -29,4 +29,4 @@\n         if iterable:\n-            for x in iterable:\n-                self.append(x)\n+            for x_value in iterable:\n+                self.append(x_value)\n         self.box_org_ref = None\n",
+   "imports": true,
+   "body_lines": [
+    30,
+    31
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [
+    30,
+    31
+   ],
+   "changed_functions": {
+    "BoxList.__init__": [
+     30,
+     31
+    ]
+   },
+   "policy_O2": "accept",
+   "policy_O2_O0orig": "accept",
+   "policy_O2_O0orig_each_function": "accept"
+  },
+  {
+   "k": 61,
+   "repo": "python-box",
+   "rel": "box/box_list.py",
+   "target": "BoxList.__init__",
+   "kind": "extract",
+   "how": "lines 26-32 (7 lines) -> _extracted_init",
+   "defective": null,
+   "changed_lines": 9,
+   "diff": "--- original\n+++ extract\n@@ -25,2 +25,11 @@\n     def __init__(self, iterable: Iterable | None=None, box_class: type[box.Box]=box.Box, **box_options):\n+        self._extracted_init(box_options, box_class, iterable)\n+        if box_options.get('frozen_box'):\n+\n+            def frozen(*args, **kwargs):\n+                raise BoxError('BoxList is frozen')\n+            for method in ['append', 'extend', 'insert', 'pop', 'remove', 'reverse', 'sort']:\n+                self.__setattr__(method, frozen)\n+\n+    def _extracted_init(self, box_options, box_class, iterable):\n         self.box_options = box_options\n@@ -32,8 +41,2 @@\n         self.box_org_ref = None\n-        if box_options.get('frozen_box'):\n-\n-            def frozen(*args, **kwargs):\n-                raise BoxError('BoxList is frozen')\n-            for method in ['append', 'extend', 'insert', 'pop', 'remove', 'reverse', 'sort']:\n-                self.__setattr__(method, frozen)\n \n",
+   "imports": true,
+   "body_lines": [
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [
+    26,
+    27,
+    29,
+    30,
+    31,
+    32
+   ],
+   "changed_functions": {
+    "BoxList.__init__": [
+     26,
+     27,
+     28,
+     29,
+     30,
+     31,
+     32
+    ],
+    "<module or class level>": [
+     33
+    ]
+   },
+   "policy_O2": "accept",
+   "policy_O2_O0orig": "accept",
+   "policy_O2_O0orig_each_function": "accept"
+  },
+  {
+   "k": 61,
+   "repo": "python-box",
+   "rel": "box/box_list.py",
+   "target": "BoxList.__init__",
+   "kind": "helper",
+   "how": "lines 26-32 (7 lines) -> module-level _helper_init",
+   "defective": null,
+   "changed_lines": 10,
+   "diff": "--- original\n+++ helper\n@@ -25,9 +25,3 @@\n     def __init__(self, iterable: Iterable | None=None, box_class: type[box.Box]=box.Box, **box_options):\n-        self.box_options = box_options\n-        self.box_options['box_class'] = box_class\n-        self.box_org_ref = iterable\n-        if iterable:\n-            for x in iterable:\n-                self.append(x)\n-        self.box_org_ref = None\n+        _helper_init(box_options, self, box_class, iterable)\n         if box_options.get('frozen_box'):\n@@ -384,2 +378,11 @@\n     def from_csv(cls, csv_string: str | None=None, filename: str | PathLike | None=None, encoding: str='utf-8', errors: str='strict'):\n-        return cls(_from_csv(csv_string=csv_string, filename=filename, encoding=encoding, errors=errors))+        return cls(_from_csv(csv_string=csv_string, filename=filename, encoding=encoding, errors=errors))\n+\n+def _helper_init(box_options, self, box_class, iterable):\n+    self.box_options = box_options\n+    self.box_options['box_class'] = box_class\n+    self.box_org_ref = iterable\n+    if iterable:\n+        for x in iterable:\n+            self.append(x)\n+    self.box_org_ref = None",
+   "imports": true,
+   "body_lines": [
+    26,
+    380,
+    382,
+    383,
+    384,
+    385,
+    386,
+    387,
+    388
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [
+    26,
+    382,
+    383,
+    384,
+    385,
+    386,
+    387,
+    388
+   ],
+   "changed_functions": {
+    "BoxList.__init__": [
+     26
+    ],
+    "<module or class level>": [
+     380
+    ],
+    "_helper_init": [
+     382,
+     383,
+     384,
+     385,
+     386,
+     387,
+     388
+    ]
+   },
+   "policy_O2": "accept",
+   "policy_O2_O0orig": "accept",
+   "policy_O2_O0orig_each_function": "accept"
+  },
+  {
+   "k": 61,
+   "repo": "python-box",
+   "rel": "box/box_list.py",
+   "target": "BoxList.__init__",
+   "kind": "methobj",
+   "how": "BoxList.__init__ -> _InitObject.__call__",
+   "defective": null,
+   "changed_lines": 24,
+   "diff": "--- original\n+++ methobj\n@@ -25,15 +25,3 @@\n     def __init__(self, iterable: Iterable | None=None, box_class: type[box.Box]=box.Box, **box_options):\n-        self.box_options = box_options\n-        self.box_options['box_class'] = box_class\n-        self.box_org_ref = iterable\n-        if iterable:\n-            for x in iterable:\n-                self.append(x)\n-        self.box_org_ref = None\n-        if box_options.get('frozen_box'):\n-\n-            def frozen(*args, **kwargs):\n-                raise BoxError('BoxList is frozen')\n-            for method in ['append', 'extend', 'insert', 'pop', 'remove', 'reverse', 'sort']:\n-                self.__setattr__(method, frozen)\n+        return _InitObject(self, iterable, box_class, box_options)()\n \n@@ -384,2 +372,25 @@\n     def from_csv(cls, csv_string: str | None=None, filename: str | PathLike | None=None, encoding: str='utf-8', errors: str='strict'):\n-        return cls(_from_csv(csv_string=csv_string, filename=filename, encoding=encoding, errors=errors))+        return cls(_from_csv(csv_string=csv_string, filename=filename, encoding=encoding, errors=errors))\n+\n+class _InitObject(object):\n+\n+    def __init__(self, host, iterable, box_class, box_options):\n+        self.self = host\n+        self.iterable = iterable\n+        self.box_class = box_class\n+        self.box_options = box_options\n+\n+    def __call__(self):\n+        self.self.box_options = self.box_options\n+        self.self.box_options['box_class'] = self.box_class\n+        self.self.box_org_ref = self.iterable\n+        if self.iterable:\n+            for x in self.iterable:\n+                self.self.append(x)\n+        self.self.box_org_ref = None\n+        if self.box_options.get('frozen_box'):\n+\n+            def frozen(*args, **kwargs):\n+                raise BoxError('BoxList is frozen')\n+            for method in ['append', 'extend', 'insert', 'pop', 'remove', 'reverse', 'sort']:\n+                self.self.__setattr__(method, frozen)",
+   "imports": true,
+   "body_lines": [
+    26,
+    374,
+    376,
+    378,
+    379,
+    380,
+    381,
+    382,
+    384,
+    385,
+    386,
+    387,
+    388,
+    389,
+    390,
+    391,
+    392,
+    393,
+    394,
+    395,
+    396
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [
+    26,
+    378,
+    379,
+    380,
+    381,
+    384,
+    385,
+    386,
+    387,
+    388,
+    389,
+    390,
+    391,
+    393,
+    394,
+    395,
+    396
+   ],
+   "changed_functions": {
+    "BoxList.__init__": [
+     26
+    ],
+    "<module or class level>": [
+     374,
+     376,
+     382
+    ],
+    "_InitObject.__init__": [
+     378,
+     379,
+     380,
+     381
+    ],
+    "_InitObject.__call__": [
+     384,
+     385,
+     386,
+     387,
+     388,
+     389,
+     390,
+     391,
+     392,
+     393,
+     394,
+     395,
+     396
+    ]
+   },
+   "policy_O2": "accept",
+   "policy_O2_O0orig": "accept",
+   "policy_O2_O0orig_each_function": "accept"
+  },
+  {
+   "k": 61,
+   "repo": "python-box",
+   "rel": "box/box_list.py",
+   "target": "BoxList.__init__",
+   "kind": "param",
+   "how": "literal 'box_class' (line 27) -> keyword-only _introduced_default='box_class'",
+   "defective": null,
+   "changed_lines": 2,
+   "diff": "--- original\n+++ param\n@@ -24,5 +24,5 @@\n \n-    def __init__(self, iterable: Iterable | None=None, box_class: type[box.Box]=box.Box, **box_options):\n+    def __init__(self, iterable: Iterable | None=None, box_class: type[box.Box]=box.Box, *, _introduced_default='box_class', **box_options):\n         self.box_options = box_options\n-        self.box_options['box_class'] = box_class\n+        self.box_options[_introduced_default] = box_class\n         self.box_org_ref = iterable\n",
+   "imports": true,
+   "body_lines": [
+    27
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [
+    27
+   ],
+   "changed_functions": {
+    "BoxList.__init__": [
+     27
+    ]
+   },
+   "policy_O2": "accept",
+   "policy_O2_O0orig": "accept",
+   "policy_O2_O0orig_each_function": "accept"
+  },
+  {
+   "k": 63,
+   "repo": "sqlparse",
+   "target": "ReindentFilter._process_values",
+   "kind": "decorator",
+   "control": "not applicable",
+   "how": "no decorator"
+  },
+  {
+   "k": 63,
+   "repo": "sqlparse",
+   "rel": "sqlparse/filters/reindent.py",
+   "target": "ReindentFilter._process_values",
+   "kind": "rename",
+   "how": "tidx -> tidx_value",
+   "defective": null,
+   "changed_lines": 3,
+   "diff": "--- original\n+++ rename\n@@ -174,6 +174,6 @@\n         tlist.insert_before(0, self.nl())\n-        tidx, token = tlist.token_next_by(i=sql.Parenthesis)\n+        tidx_value, token = tlist.token_next_by(i=sql.Parenthesis)\n         first_token = token\n         while token:\n-            ptidx, ptoken = tlist.token_next_by(m=(T.Punctuation, ','), idx=tidx)\n+            ptidx, ptoken = tlist.token_next_by(m=(T.Punctuation, ','), idx=tidx_value)\n             if ptoken:\n@@ -185,3 +185,3 @@\n                     tlist.insert_after(ptoken, self.nl(self._get_offset(token)))\n-            tidx, token = tlist.token_next_by(i=sql.Parenthesis, idx=tidx)\n+            tidx_value, token = tlist.token_next_by(i=sql.Parenthesis, idx=tidx_value)\n \n",
+   "imports": true,
+   "body_lines": [
+    175,
+    178,
+    186
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [],
+   "changed_functions": {
+    "ReindentFilter._process_values": [
+     175,
+     178,
+     186
+    ]
+   },
+   "policy_O2": "refer",
+   "policy_O2_O0orig": "refer",
+   "policy_O2_O0orig_each_function": "refer"
+  },
+  {
+   "k": 63,
+   "repo": "sqlparse",
+   "rel": "sqlparse/filters/reindent.py",
+   "target": "ReindentFilter._process_values",
+   "kind": "extract",
+   "how": "lines 175-186 (12 lines) -> _extracted_process_values",
+   "defective": null,
+   "changed_lines": 3,
+   "diff": "--- original\n+++ extract\n@@ -174,2 +174,5 @@\n         tlist.insert_before(0, self.nl())\n+        self._extracted_process_values(tlist)\n+\n+    def _extracted_process_values(self, tlist):\n         tidx, token = tlist.token_next_by(i=sql.Parenthesis)\n",
+   "imports": true,
+   "body_lines": [
+    175,
+    176
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [],
+   "changed_functions": {
+    "ReindentFilter._process_values": [
+     175
+    ],
+    "<module or class level>": [
+     176
+    ]
+   },
+   "policy_O2": "refer",
+   "policy_O2_O0orig": "refer",
+   "policy_O2_O0orig_each_function": "refer"
+  },
+  {
+   "k": 63,
+   "repo": "sqlparse",
+   "rel": "sqlparse/filters/reindent.py",
+   "target": "ReindentFilter._process_values",
+   "kind": "helper",
+   "how": "lines 175-186 (12 lines) -> module-level _helper_process_values",
+   "defective": null,
+   "changed_lines": 15,
+   "diff": "--- original\n+++ helper\n@@ -174,14 +174,3 @@\n         tlist.insert_before(0, self.nl())\n-        tidx, token = tlist.token_next_by(i=sql.Parenthesis)\n-        first_token = token\n-        while token:\n-            ptidx, ptoken = tlist.token_next_by(m=(T.Punctuation, ','), idx=tidx)\n-            if ptoken:\n-                if self.comma_first:\n-                    adjust = -2\n-                    offset = self._get_offset(first_token) + adjust\n-                    tlist.insert_before(ptoken, self.nl(offset))\n-                else:\n-                    tlist.insert_after(ptoken, self.nl(self._get_offset(token)))\n-            tidx, token = tlist.token_next_by(i=sql.Parenthesis, idx=tidx)\n+        _helper_process_values(tlist, self)\n \n@@ -200,2 +189,16 @@\n         self._last_stmt = stmt\n-        return stmt+        return stmt\n+\n+def _helper_process_values(tlist, self):\n+    tidx, token = tlist.token_next_by(i=sql.Parenthesis)\n+    first_token = token\n+    while token:\n+        ptidx, ptoken = tlist.token_next_by(m=(T.Punctuation, ','), idx=tidx)\n+        if ptoken:\n+            if self.comma_first:\n+                adjust = -2\n+                offset = self._get_offset(first_token) + adjust\n+                tlist.insert_before(ptoken, self.nl(offset))\n+            else:\n+                tlist.insert_after(ptoken, self.nl(self._get_offset(token)))\n+        tidx, token = tlist.token_next_by(i=sql.Parenthesis, idx=tidx)",
+   "imports": true,
+   "body_lines": [
+    175,
+    191,
+    193,
+    194,
+    195,
+    196,
+    197,
+    198,
+    199,
+    200,
+    201,
+    202,
+    203,
+    204
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [],
+   "changed_functions": {
+    "ReindentFilter._process_values": [
+     175
+    ],
+    "<module or class level>": [
+     191
+    ],
+    "_helper_process_values": [
+     193,
+     194,
+     195,
+     196,
+     197,
+     198,
+     199,
+     200,
+     201,
+     202,
+     203,
+     204
+    ]
+   },
+   "policy_O2": "refer",
+   "policy_O2_O0orig": "refer",
+   "policy_O2_O0orig_each_function": "refer"
+  },
+  {
+   "k": 63,
+   "repo": "sqlparse",
+   "rel": "sqlparse/filters/reindent.py",
+   "target": "ReindentFilter._process_values",
+   "kind": "methobj",
+   "how": "ReindentFilter._process_values -> _ProcessValuesObject.__call__",
+   "defective": null,
+   "changed_lines": 22,
+   "diff": "--- original\n+++ methobj\n@@ -173,15 +173,3 @@\n     def _process_values(self, tlist):\n-        tlist.insert_before(0, self.nl())\n-        tidx, token = tlist.token_next_by(i=sql.Parenthesis)\n-        first_token = token\n-        while token:\n-            ptidx, ptoken = tlist.token_next_by(m=(T.Punctuation, ','), idx=tidx)\n-            if ptoken:\n-                if self.comma_first:\n-                    adjust = -2\n-                    offset = self._get_offset(first_token) + adjust\n-                    tlist.insert_before(ptoken, self.nl(offset))\n-                else:\n-                    tlist.insert_after(ptoken, self.nl(self._get_offset(token)))\n-            tidx, token = tlist.token_next_by(i=sql.Parenthesis, idx=tidx)\n+        return _ProcessValuesObject(self, tlist)()\n \n@@ -200,2 +188,23 @@\n         self._last_stmt = stmt\n-        return stmt+        return stmt\n+\n+class _ProcessValuesObject(object):\n+\n+    def __init__(self, host, tlist):\n+        self.self = host\n+        self.tlist = tlist\n+\n+    def __call__(self):\n+        self.tlist.insert_before(0, self.self.nl())\n+        tidx, token = self.tlist.token_next_by(i=sql.Parenthesis)\n+        first_token = token\n+        while token:\n+            ptidx, ptoken = self.tlist.token_next_by(m=(T.Punctuation, ','), idx=tidx)\n+            if ptoken:\n+                if self.self.comma_first:\n+                    adjust = -2\n+                    offset = self.self._get_offset(first_token) + adjust\n+                    self.tlist.insert_before(ptoken, self.self.nl(offset))\n+                else:\n+                    self.tlist.insert_after(ptoken, self.self.nl(self.self._get_offset(token)))\n+            tidx, token = self.tlist.token_next_by(i=sql.Parenthesis, idx=tidx)",
+   "imports": true,
+   "body_lines": [
+    174,
+    190,
+    192,
+    194,
+    195,
+    196,
+    198,
+    199,
+    200,
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [],
+   "changed_functions": {
+    "ReindentFilter._process_values": [
+     174
+    ],
+    "<module or class level>": [
+     190,
+     192,
+     196
+    ],
+    "_ProcessValuesObject.__init__": [
+     194,
+     195
+    ],
+    "_ProcessValuesObject.__call__": [
+     198,
+     199,
+     200,
+     201,
+     202,
+     203,
+     204,
+     205,
+     206,
+     207,
+     208,
+     209,
+     210
+    ]
+   },
+   "policy_O2": "refer",
+   "policy_O2_O0orig": "refer",
+   "policy_O2_O0orig_each_function": "refer"
+  },
+  {
+   "k": 63,
+   "repo": "sqlparse",
+   "rel": "sqlparse/filters/reindent.py",
+   "target": "ReindentFilter._process_values",
+   "kind": "param",
+   "how": "literal 0 (line 174) -> keyword-only _introduced_default=0",
+   "defective": null,
+   "changed_lines": 2,
+   "diff": "--- original\n+++ param\n@@ -172,4 +172,4 @@\n \n-    def _process_values(self, tlist):\n-        tlist.insert_before(0, self.nl())\n+    def _process_values(self, tlist, *, _introduced_default=0):\n+        tlist.insert_before(_introduced_default, self.nl())\n         tidx, token = tlist.token_next_by(i=sql.Parenthesis)\n",
+   "imports": true,
+   "body_lines": [
+    174
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [],
+   "changed_functions": {
+    "ReindentFilter._process_values": [
+     174
+    ]
+   },
+   "policy_O2": "refer",
+   "policy_O2_O0orig": "refer",
+   "policy_O2_O0orig_each_function": "refer"
+  },
+  {
+   "k": 64,
+   "repo": "sqlparse",
+   "target": "StripCommentsFilter._process",
+   "kind": "methobj",
+   "control": "not applicable",
+   "how": "static or class method"
+  },
+  {
+   "k": 64,
+   "repo": "sqlparse",
+   "rel": "sqlparse/filters/others.py",
+   "target": "StripCommentsFilter._process",
+   "kind": "rename",
+   "how": "sql_hints -> sql_hints_value",
+   "defective": null,
+   "changed_lines": 3,
+   "diff": "--- original\n+++ rename\n@@ -20,3 +20,3 @@\n                 return sql.Token(T.Whitespace, ' ')\n-        sql_hints = (T.Comment.Multiline.Hint, T.Comment.Single.Hint)\n+        sql_hints_value = (T.Comment.Multiline.Hint, T.Comment.Single.Hint)\n         tidx, token = get_next_comment()\n@@ -24,3 +24,3 @@\n             is_sql_hint = False\n-            if token.ttype in sql_hints:\n+            if token.ttype in sql_hints_value:\n                 is_sql_hint = True\n@@ -29,3 +29,3 @@\n                 if len(comment_tokens) > 0:\n-                    if comment_tokens[0].ttype in sql_hints:\n+                    if comment_tokens[0].ttype in sql_hints_value:\n                         is_sql_hint = True\n",
+   "imports": true,
+   "body_lines": [
+    21,
+    25,
+    30
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [],
+   "char_reached": [
+    21,
+    25,
+    30
+   ],
+   "char_on_original": "pass",
+   "char_on_control": "pass",
+   "char_failing_on_control": [],
+   "char_failing_on_original": [],
+   "changed_functions": {
+    "StripCommentsFilter._process": [
+     21,
+     25,
+     30
+    ]
+   },
+   "policy_O2": "refer",
+   "policy_O2_O0orig": "accept",
+   "policy_O2_O0orig_each_function": "accept"
+  },
+  {
+   "k": 64,
+   "repo": "sqlparse",
+   "rel": "sqlparse/filters/others.py",
+   "target": "StripCommentsFilter._process",
+   "kind": "extract",
+   "how": "lines 35-44 (10 lines) -> _extracted_process",
+   "defective": null,
+   "changed_lines": 15,
+   "diff": "--- original\n+++ extract\n@@ -34,12 +34,17 @@\n                 continue\n-            pidx, prev_ = tlist.token_prev(tidx, skip_ws=False)\n-            nidx, next_ = tlist.token_next(tidx, skip_ws=False)\n-            if prev_ is None or next_ is None or prev_.is_whitespace or prev_.match(T.Punctuation, '(') or next_.is_whitespace or next_.match(T.Punctuation, ')'):\n-                if prev_ is not None and (not prev_.match(T.Punctuation, '(')):\n-                    tlist.tokens.insert(tidx, _get_insert_token(token))\n-                tlist.tokens.remove(token)\n-                tidx -= 1\n-            else:\n-                tlist.tokens[tidx] = _get_insert_token(token)\n-            tidx, token = get_next_comment(idx=tidx)\n+            tidx, token = StripCommentsFilter._extracted_process(tlist, tidx, _get_insert_token, token, get_next_comment)\n+\n+    @staticmethod\n+    def _extracted_process(tlist, tidx, _get_insert_token, token, get_next_comment):\n+        pidx, prev_ = tlist.token_prev(tidx, skip_ws=False)\n+        nidx, next_ = tlist.token_next(tidx, skip_ws=False)\n+        if prev_ is None or next_ is None or prev_.is_whitespace or prev_.match(T.Punctuation, '(') or next_.is_whitespace or next_.match(T.Punctuation, ')'):\n+            if prev_ is not None and (not prev_.match(T.Punctuation, '(')):\n+                tlist.tokens.insert(tidx, _get_insert_token(token))\n+            tlist.tokens.remove(token)\n+            tidx -= 1\n+        else:\n+            tlist.tokens[tidx] = _get_insert_token(token)\n+        tidx, token = get_next_comment(idx=tidx)\n+        return (tidx, token)\n \n",
+   "imports": true,
+   "body_lines": [
+    35,
+    36,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [],
+   "char_reached": [
+    35,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    48,
+    49
+   ],
+   "char_on_original": "pass",
+   "char_on_control": "pass",
+   "char_failing_on_control": [],
+   "char_failing_on_original": [],
+   "changed_functions": {
+    "StripCommentsFilter._process": [
+     35
+    ],
+    "<module or class level>": [
+     36
+    ],
+    "StripCommentsFilter._extracted_process": [
+     39,
+     40,
+     41,
+     42,
+     43,
+     44,
+     45,
+     46,
+     47,
+     48,
+     49
+    ]
+   },
+   "policy_O2": "refer",
+   "policy_O2_O0orig": "accept",
+   "policy_O2_O0orig_each_function": "accept"
+  },
+  {
+   "k": 64,
+   "repo": "sqlparse",
+   "rel": "sqlparse/filters/others.py",
+   "target": "StripCommentsFilter._process",
+   "kind": "helper",
+   "how": "lines 35-44 (10 lines) -> module-level _helper_process",
+   "defective": null,
+   "changed_lines": 15,
+   "diff": "--- original\n+++ helper\n@@ -34,12 +34,3 @@\n                 continue\n-            pidx, prev_ = tlist.token_prev(tidx, skip_ws=False)\n-            nidx, next_ = tlist.token_next(tidx, skip_ws=False)\n-            if prev_ is None or next_ is None or prev_.is_whitespace or prev_.match(T.Punctuation, '(') or next_.is_whitespace or next_.match(T.Punctuation, ')'):\n-                if prev_ is not None and (not prev_.match(T.Punctuation, '(')):\n-                    tlist.tokens.insert(tidx, _get_insert_token(token))\n-                tlist.tokens.remove(token)\n-                tidx -= 1\n-            else:\n-                tlist.tokens[tidx] = _get_insert_token(token)\n-            tidx, token = get_next_comment(idx=tidx)\n+            tidx, token = _helper_process(tlist, tidx, _get_insert_token, token, get_next_comment)\n \n@@ -49,2 +40,16 @@\n         return stmt\n+\n+@staticmethod\n+def _helper_process(tlist, tidx, _get_insert_token, token, get_next_comment):\n+    pidx, prev_ = tlist.token_prev(tidx, skip_ws=False)\n+    nidx, next_ = tlist.token_next(tidx, skip_ws=False)\n+    if prev_ is None or next_ is None or prev_.is_whitespace or prev_.match(T.Punctuation, '(') or next_.is_whitespace or next_.match(T.Punctuation, ')'):\n+        if prev_ is not None and (not prev_.match(T.Punctuation, '(')):\n+            tlist.tokens.insert(tidx, _get_insert_token(token))\n+        tlist.tokens.remove(token)\n+        tidx -= 1\n+    else:\n+        tlist.tokens[tidx] = _get_insert_token(token)\n+    tidx, token = get_next_comment(idx=tidx)\n+    return (tidx, token)\n \n",
+   "imports": true,
+   "body_lines": [
+    35,
+    41,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [],
+   "char_reached": [
+    35,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    53,
+    54
+   ],
+   "char_on_original": "pass",
+   "char_on_control": "pass",
+   "char_failing_on_control": [],
+   "char_failing_on_original": [],
+   "changed_functions": {
+    "StripCommentsFilter._process": [
+     35
+    ],
+    "<module or class level>": [
+     41
+    ],
+    "_helper_process": [
+     44,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50,
+     51,
+     52,
+     53,
+     54
+    ]
+   },
+   "policy_O2": "refer",
+   "policy_O2_O0orig": "accept",
+   "policy_O2_O0orig_each_function": "accept"
+  },
+  {
+   "k": 64,
+   "repo": "sqlparse",
+   "rel": "sqlparse/filters/others.py",
+   "target": "StripCommentsFilter._process",
+   "kind": "decorator",
+   "how": "@staticmethod -> _process = staticmethod(_process)",
+   "defective": null,
+   "changed_lines": 1,
+   "diff": "--- original\n+++ decorator\n@@ -7,3 +7,2 @@\n \n-    @staticmethod\n     def _process(tlist):\n@@ -44,2 +43,3 @@\n             tidx, token = get_next_comment(idx=tidx)\n+    _process = staticmethod(_process)\n \n",
+   "imports": true,
+   "body_lines": [],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [],
+   "char_reached": [],
+   "char_on_original": "pass",
+   "char_on_control": "pass",
+   "char_failing_on_control": [],
+   "char_failing_on_original": [],
+   "changed_functions": {},
+   "policy_O2": "refer",
+   "policy_O2_O0orig": "refer",
+   "policy_O2_O0orig_each_function": "refer"
+  },
+  {
+   "k": 64,
+   "repo": "sqlparse",
+   "rel": "sqlparse/filters/others.py",
+   "target": "StripCommentsFilter._process",
+   "kind": "param",
+   "how": "literal 0 (line 29) -> keyword-only _introduced_default=0",
+   "defective": null,
+   "changed_lines": 2,
+   "diff": "--- original\n+++ param\n@@ -8,3 +8,3 @@\n     @staticmethod\n-    def _process(tlist):\n+    def _process(tlist, *, _introduced_default=0):\n \n@@ -28,3 +28,3 @@\n                 comment_tokens = token.tokens\n-                if len(comment_tokens) > 0:\n+                if len(comment_tokens) > _introduced_default:\n                     if comment_tokens[0].ttype in sql_hints:\n",
+   "imports": true,
+   "body_lines": [
+    29
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [],
+   "char_reached": [
+    29
+   ],
+   "char_on_original": "pass",
+   "char_on_control": "pass",
+   "char_failing_on_control": [],
+   "char_failing_on_original": [],
+   "changed_functions": {
+    "StripCommentsFilter._process": [
+     29
+    ]
+   },
+   "policy_O2": "refer",
+   "policy_O2_O0orig": "accept",
+   "policy_O2_O0orig_each_function": "accept"
+  },
+  {
+   "k": 69,
+   "repo": "validators",
+   "target": "ind_pan",
+   "kind": "rename",
+   "control": "not applicable",
+   "how": "no local variable rope could rename"
+  },
+  {
+   "k": 69,
+   "repo": "validators",
+   "target": "ind_pan",
+   "kind": "extract",
+   "control": "not applicable",
+   "how": "no block rope could extract"
+  },
+  {
+   "k": 69,
+   "repo": "validators",
+   "target": "ind_pan",
+   "kind": "helper",
+   "control": "not applicable",
+   "how": "no block rope could extract to module level"
+  },
+  {
+   "k": 69,
+   "repo": "validators",
+   "rel": "src/validators/i18n/ind.py",
+   "target": "ind_pan",
+   "kind": "methobj",
+   "how": "ind_pan -> _IndPanObject.__call__",
+   "defective": null,
+   "changed_lines": 9,
+   "diff": "--- original\n+++ methobj\n@@ -40,2 +40,10 @@\n     \"\"\"\n-    return re.match('[A-Z]{5}\\\\d{4}[A-Z]{1}', value)+    return _IndPanObject(value)()\n+\n+class _IndPanObject(object):\n+\n+    def __init__(self, value):\n+        self.value = value\n+\n+    def __call__(self):\n+        return re.match('[A-Z]{5}\\\\d{4}[A-Z]{1}', self.value)",
+   "imports": true,
+   "body_lines": [
+    41,
+    42,
+    44,
+    46,
+    47,
+    49
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [
+    41,
+    46,
+    49
+   ],
+   "char_reached": [
+    41,
+    46,
+    49
+   ],
+   "char_on_original": "pass",
+   "char_on_control": "pass",
+   "char_failing_on_control": [],
+   "char_failing_on_original": [],
+   "changed_functions": {
+    "ind_pan": [
+     41
+    ],
+    "<module or class level>": [
+     42,
+     44,
+     47
+    ],
+    "_IndPanObject.__init__": [
+     46
+    ],
+    "_IndPanObject.__call__": [
+     49
+    ]
+   },
+   "policy_O2": "accept",
+   "policy_O2_O0orig": "accept",
+   "policy_O2_O0orig_each_function": "accept"
+  },
+  {
+   "k": 69,
+   "repo": "validators",
+   "rel": "src/validators/i18n/ind.py",
+   "target": "ind_pan",
+   "kind": "decorator",
+   "how": "@validator -> ind_pan = validator(ind_pan)",
+   "defective": null,
+   "changed_lines": 1,
+   "diff": "--- original\n+++ decorator\n@@ -23,3 +23,2 @@\n \n-@validator\n def ind_pan(value: str):\n@@ -40,2 +39,3 @@\n     \"\"\"\n-    return re.match('[A-Z]{5}\\\\d{4}[A-Z]{1}', value)+    return re.match('[A-Z]{5}\\\\d{4}[A-Z]{1}', value)\n+ind_pan = validator(ind_pan)",
+   "imports": true,
+   "body_lines": [],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [],
+   "char_reached": [],
+   "char_on_original": "pass",
+   "char_on_control": "pass",
+   "char_failing_on_control": [],
+   "char_failing_on_original": [],
+   "changed_functions": {},
+   "policy_O2": "refer",
+   "policy_O2_O0orig": "refer",
+   "policy_O2_O0orig_each_function": "refer"
+  },
+  {
+   "k": 69,
+   "repo": "validators",
+   "rel": "src/validators/i18n/ind.py",
+   "target": "ind_pan",
+   "kind": "param",
+   "how": "literal '[A-Z]{5}\\\\d{4}[A-Z]{1}' (line 41) -> keyword-only _introduced_default='[A-Z]{5}\\\\d{4}[A-Z]{1}'",
+   "defective": null,
+   "changed_lines": 2,
+   "diff": "--- original\n+++ param\n@@ -24,3 +24,3 @@\n @validator\n-def ind_pan(value: str):\n+def ind_pan(value: str, *, _introduced_default='[A-Z]{5}\\\\d{4}[A-Z]{1}'):\n     \"\"\"Validate a pan card number.\n@@ -40,2 +40,2 @@\n     \"\"\"\n-    return re.match('[A-Z]{5}\\\\d{4}[A-Z]{1}', value)+    return re.match(_introduced_default, value)",
+   "imports": true,
+   "body_lines": [
+    41
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [
+    41
+   ],
+   "char_reached": [
+    41
+   ],
+   "char_on_original": "pass",
+   "char_on_control": "pass",
+   "char_failing_on_control": [],
+   "char_failing_on_original": [],
+   "changed_functions": {
+    "ind_pan": [
+     41
+    ]
+   },
+   "policy_O2": "accept",
+   "policy_O2_O0orig": "accept",
+   "policy_O2_O0orig_each_function": "accept"
+  },
+  {
+   "k": 72,
+   "repo": "voluptuous",
+   "target": "Range.__init__",
+   "kind": "rename",
+   "control": "not applicable",
+   "how": "no local variable rope could rename"
+  },
+  {
+   "k": 72,
+   "repo": "voluptuous",
+   "target": "Range.__init__",
+   "kind": "decorator",
+   "control": "not applicable",
+   "how": "no decorator"
+  },
+  {
+   "k": 72,
+   "repo": "voluptuous",
+   "target": "Range.__init__",
+   "kind": "param",
+   "control": "not applicable",
+   "how": "no literal in the body"
+  },
+  {
+   "k": 72,
+   "repo": "voluptuous",
+   "rel": "voluptuous/validators.py",
+   "target": "Range.__init__",
+   "kind": "extract",
+   "how": "lines 522-525 (4 lines) -> _extracted_init",
+   "defective": null,
+   "changed_lines": 4,
+   "diff": "--- original\n+++ extract\n@@ -521,2 +521,6 @@\n     def __init__(self, min: SupportsAllComparisons | None=None, max: SupportsAllComparisons | None=None, min_included: bool=True, max_included: bool=True, msg: typing.Optional[str]=None) -> None:\n+        self._extracted_init(min, max, min_included, max_included)\n+        self.msg = msg\n+\n+    def _extracted_init(self, min, max, min_included, max_included):\n         self.min = min\n@@ -525,3 +529,2 @@\n         self.max_included = max_included\n-        self.msg = msg\n \n",
+   "imports": true,
+   "body_lines": [
+    522,
+    523,
+    524
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [
+    522,
+    523
+   ],
+   "char_reached": [
+    522,
+    523
+   ],
+   "char_on_original": "pass",
+   "char_on_control": "pass",
+   "char_failing_on_control": [],
+   "char_failing_on_original": [],
+   "changed_functions": {
+    "Range.__init__": [
+     522,
+     523
+    ],
+    "<module or class level>": [
+     524
+    ]
+   },
+   "policy_O2": "accept",
+   "policy_O2_O0orig": "accept",
+   "policy_O2_O0orig_each_function": "accept"
+  },
+  {
+   "k": 72,
+   "repo": "voluptuous",
+   "rel": "voluptuous/validators.py",
+   "target": "Range.__init__",
+   "kind": "helper",
+   "how": "lines 522-525 (4 lines) -> module-level _helper_init",
+   "defective": null,
+   "changed_lines": 7,
+   "diff": "--- original\n+++ helper\n@@ -521,6 +521,3 @@\n     def __init__(self, min: SupportsAllComparisons | None=None, max: SupportsAllComparisons | None=None, min_included: bool=True, max_included: bool=True, msg: typing.Optional[str]=None) -> None:\n-        self.min = min\n-        self.max = max\n-        self.min_included = min_included\n-        self.max_included = max_included\n+        _helper_init(min, self, max, min_included, max_included)\n         self.msg = msg\n@@ -545,2 +542,8 @@\n         return 'Range(min=%r, max=%r, min_included=%r, max_included=%r, msg=%r)' % (self.min, self.max, self.min_included, self.max_included, self.msg)\n+\n+def _helper_init(min, self, max, min_included, max_included):\n+    self.min = min\n+    self.max = max\n+    self.min_included = min_included\n+    self.max_included = max_included\n \n",
+   "imports": true,
+   "body_lines": [
+    522,
+    543,
+    545,
+    546,
+    547,
+    548
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [
+    522,
+    545,
+    546,
+    547,
+    548
+   ],
+   "char_reached": [
+    522,
+    545,
+    546,
+    547,
+    548
+   ],
+   "char_on_original": "pass",
+   "char_on_control": "pass",
+   "char_failing_on_control": [],
+   "char_failing_on_original": [],
+   "changed_functions": {
+    "Range.__init__": [
+     522
+    ],
+    "<module or class level>": [
+     543
+    ],
+    "_helper_init": [
+     545,
+     546,
+     547,
+     548
+    ]
+   },
+   "policy_O2": "accept",
+   "policy_O2_O0orig": "accept",
+   "policy_O2_O0orig_each_function": "accept"
+  },
+  {
+   "k": 72,
+   "repo": "voluptuous",
+   "rel": "voluptuous/validators.py",
+   "target": "Range.__init__",
+   "kind": "methobj",
+   "how": "Range.__init__ -> _InitObject.__call__",
+   "defective": null,
+   "changed_lines": 18,
+   "diff": "--- original\n+++ methobj\n@@ -521,7 +521,3 @@\n     def __init__(self, min: SupportsAllComparisons | None=None, max: SupportsAllComparisons | None=None, min_included: bool=True, max_included: bool=True, msg: typing.Optional[str]=None) -> None:\n-        self.min = min\n-        self.max = max\n-        self.min_included = min_included\n-        self.max_included = max_included\n-        self.msg = msg\n+        return _InitObject(self, min, max, min_included, max_included, msg)()\n \n@@ -545,2 +541,19 @@\n         return 'Range(min=%r, max=%r, min_included=%r, max_included=%r, msg=%r)' % (self.min, self.max, self.min_included, self.max_included, self.msg)\n+\n+class _InitObject(object):\n+\n+    def __init__(self, host, min, max, min_included, max_included, msg):\n+        self.self = host\n+        self.min = min\n+        self.max = max\n+        self.min_included = min_included\n+        self.max_included = max_included\n+        self.msg = msg\n+\n+    def __call__(self):\n+        self.self.min = self.min\n+        self.self.max = self.max\n+        self.self.min_included = self.min_included\n+        self.self.max_included = self.max_included\n+        self.self.msg = self.msg\n \n",
+   "imports": true,
+   "body_lines": [
+    522,
+    542,
+    544,
+    546,
+    547,
+    548,
+    549,
+    550,
+    551,
+    552,
+    554,
+    555,
+    556,
+    557,
+    558
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [
+    522,
+    546,
+    547,
+    548,
+    549,
+    550,
+    551,
+    554,
+    555,
+    556,
+    557,
+    558
+   ],
+   "char_reached": [
+    522,
+    546,
+    547,
+    548,
+    549,
+    550,
+    551,
+    554,
+    555,
+    556,
+    557,
+    558
+   ],
+   "char_on_original": "pass",
+   "char_on_control": "pass",
+   "char_failing_on_control": [],
+   "char_failing_on_original": [],
+   "changed_functions": {
+    "Range.__init__": [
+     522
+    ],
+    "<module or class level>": [
+     542,
+     544,
+     552
+    ],
+    "_InitObject.__init__": [
+     546,
+     547,
+     548,
+     549,
+     550,
+     551
+    ],
+    "_InitObject.__call__": [
+     554,
+     555,
+     556,
+     557,
+     558
+    ]
+   },
+   "policy_O2": "accept",
+   "policy_O2_O0orig": "accept",
+   "policy_O2_O0orig_each_function": "accept"
+  },
+  {
+   "k": 74,
+   "repo": "voluptuous",
+   "target": "Inclusive.__init__",
+   "kind": "rename",
+   "control": "not applicable",
+   "how": "no local variable rope could rename"
+  },
+  {
+   "k": 74,
+   "repo": "voluptuous",
+   "target": "Inclusive.__init__",
+   "kind": "methobj",
+   "control": "not applicable",
+   "how": "rope refused: ModuleSyntaxError"
+  },
+  {
+   "k": 74,
+   "repo": "voluptuous",
+   "target": "Inclusive.__init__",
+   "kind": "decorator",
+   "control": "not applicable",
+   "how": "no decorator"
+  },
+  {
+   "k": 74,
+   "repo": "voluptuous",
+   "target": "Inclusive.__init__",
+   "kind": "param",
+   "control": "not applicable",
+   "how": "no literal in the body"
+  },
+  {
+   "k": 74,
+   "repo": "voluptuous",
+   "rel": "voluptuous/schema_builder.py",
+   "target": "Inclusive.__init__",
+   "kind": "extract",
+   "how": "lines 924-924 (1 lines) -> _extracted_init",
+   "defective": null,
+   "changed_lines": 4,
+   "diff": "--- original\n+++ extract\n@@ -923,4 +923,7 @@\n     def __init__(self, schema: Schemable, group_of_inclusion: str, msg: typing.Optional[str]=None, description: typing.Any | None=None, default: typing.Any=UNDEFINED) -> None:\n+        self._extracted_init(schema, msg, default, description)\n+        self.group_of_inclusion = group_of_inclusion\n+\n+    def _extracted_init(self, schema, msg, default, description):\n         super(Inclusive, self).__init__(schema, msg=msg, default=default, description=description)\n-        self.group_of_inclusion = group_of_inclusion\n \n",
+   "imports": true,
+   "body_lines": [
+    924,
+    925,
+    926
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [
+    924,
+    925
+   ],
+   "char_reached": [
+    924,
+    925
+   ],
+   "char_on_original": "pass",
+   "char_on_control": "pass",
+   "char_failing_on_control": [],
+   "char_failing_on_original": [],
+   "changed_functions": {
+    "Inclusive.__init__": [
+     924,
+     925
+    ],
+    "<module or class level>": [
+     926
+    ]
+   },
+   "policy_O2": "accept",
+   "policy_O2_O0orig": "accept",
+   "policy_O2_O0orig_each_function": "accept"
+  },
+  {
+   "k": 74,
+   "repo": "voluptuous",
+   "rel": "voluptuous/schema_builder.py",
+   "target": "Inclusive.__init__",
+   "kind": "helper",
+   "how": "lines 924-924 (1 lines) -> module-level _helper_init",
+   "defective": null,
+   "changed_lines": 4,
+   "diff": "--- original\n+++ helper\n@@ -923,4 +923,7 @@\n     def __init__(self, schema: Schemable, group_of_inclusion: str, msg: typing.Optional[str]=None, description: typing.Any | None=None, default: typing.Any=UNDEFINED) -> None:\n-        super(Inclusive, self).__init__(schema, msg=msg, default=default, description=description)\n+        _helper_init(self, schema, msg, default, description)\n         self.group_of_inclusion = group_of_inclusion\n+\n+def _helper_init(self, schema, msg, default, description):\n+    super(Inclusive, self).__init__(schema, msg=msg, default=default, description=description)\n \n",
+   "imports": true,
+   "body_lines": [
+    924,
+    926,
+    928
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [
+    924,
+    928
+   ],
+   "char_reached": [
+    924,
+    928
+   ],
+   "char_on_original": "pass",
+   "char_on_control": "pass",
+   "char_failing_on_control": [],
+   "char_failing_on_original": [],
+   "changed_functions": {
+    "Inclusive.__init__": [
+     924
+    ],
+    "<module or class level>": [
+     926
+    ],
+    "_helper_init": [
+     928
+    ]
+   },
+   "policy_O2": "accept",
+   "policy_O2_O0orig": "accept",
+   "policy_O2_O0orig_each_function": "accept"
+  },
+  {
+   "k": 75,
+   "repo": "voluptuous",
+   "target": "_WithSubValidators.__init__",
+   "kind": "rename",
+   "control": "not applicable",
+   "how": "no local variable rope could rename"
+  },
+  {
+   "k": 75,
+   "repo": "voluptuous",
+   "target": "_WithSubValidators.__init__",
+   "kind": "decorator",
+   "control": "not applicable",
+   "how": "no decorator"
+  },
+  {
+   "k": 75,
+   "repo": "voluptuous",
+   "target": "_WithSubValidators.__init__",
+   "kind": "param",
+   "control": "not applicable",
+   "how": "no literal in the body"
+  },
+  {
+   "k": 75,
+   "repo": "voluptuous",
+   "rel": "voluptuous/validators.py",
+   "target": "_WithSubValidators.__init__",
+   "kind": "extract",
+   "how": "lines 167-169 (3 lines) -> _extracted_init",
+   "defective": null,
+   "changed_lines": 4,
+   "diff": "--- original\n+++ extract\n@@ -166,2 +166,6 @@\n     def __init__(self, *validators, msg=None, required=False, discriminant=None, **kwargs) -> None:\n+        self._extracted_init(validators, msg, required)\n+        self.discriminant = discriminant\n+\n+    def _extracted_init(self, validators, msg, required):\n         self.validators = validators\n@@ -169,3 +173,2 @@\n         self.required = required\n-        self.discriminant = discriminant\n \n",
+   "imports": true,
+   "body_lines": [
+    167,
+    168,
+    169
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [
+    167,
+    168
+   ],
+   "char_reached": [
+    167,
+    168
+   ],
+   "char_on_original": "pass",
+   "char_on_control": "pass",
+   "char_failing_on_control": [],
+   "char_failing_on_original": [],
+   "changed_functions": {
+    "_WithSubValidators.__init__": [
+     167,
+     168
+    ],
+    "<module or class level>": [
+     169
+    ]
+   },
+   "policy_O2": "accept",
+   "policy_O2_O0orig": "accept",
+   "policy_O2_O0orig_each_function": "accept"
+  },
+  {
+   "k": 75,
+   "repo": "voluptuous",
+   "rel": "voluptuous/validators.py",
+   "target": "_WithSubValidators.__init__",
+   "kind": "helper",
+   "how": "lines 167-169 (3 lines) -> module-level _helper_init",
+   "defective": null,
+   "changed_lines": 6,
+   "diff": "--- original\n+++ helper\n@@ -166,5 +166,3 @@\n     def __init__(self, *validators, msg=None, required=False, discriminant=None, **kwargs) -> None:\n-        self.validators = validators\n-        self.msg = msg\n-        self.required = required\n+        _helper_init(validators, self, msg, required)\n         self.discriminant = discriminant\n@@ -194,2 +192,7 @@\n         raise NotImplementedError()\n+\n+def _helper_init(validators, self, msg, required):\n+    self.validators = validators\n+    self.msg = msg\n+    self.required = required\n \n",
+   "imports": true,
+   "body_lines": [
+    167,
+    193,
+    195,
+    196,
+    197
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [
+    167,
+    195,
+    196,
+    197
+   ],
+   "char_reached": [
+    167,
+    195,
+    196,
+    197
+   ],
+   "char_on_original": "pass",
+   "char_on_control": "pass",
+   "char_failing_on_control": [],
+   "char_failing_on_original": [],
+   "changed_functions": {
+    "_WithSubValidators.__init__": [
+     167
+    ],
+    "<module or class level>": [
+     193
+    ],
+    "_helper_init": [
+     195,
+     196,
+     197
+    ]
+   },
+   "policy_O2": "accept",
+   "policy_O2_O0orig": "accept",
+   "policy_O2_O0orig_each_function": "accept"
+  },
+  {
+   "k": 75,
+   "repo": "voluptuous",
+   "rel": "voluptuous/validators.py",
+   "target": "_WithSubValidators.__init__",
+   "kind": "methobj",
+   "how": "_WithSubValidators.__init__ -> _InitObject.__call__",
+   "defective": "rope dropped the keyword-only parameters msg, required, and discriminant",
+   "changed_lines": 14,
+   "diff": "--- original\n+++ methobj\n@@ -166,6 +166,3 @@\n     def __init__(self, *validators, msg=None, required=False, discriminant=None, **kwargs) -> None:\n-        self.validators = validators\n-        self.msg = msg\n-        self.required = required\n-        self.discriminant = discriminant\n+        return _InitObject(self, validators, kwargs)()\n \n@@ -194,2 +191,15 @@\n         raise NotImplementedError()\n+\n+class _InitObject(object):\n+\n+    def __init__(self, host, validators, kwargs):\n+        self.self = host\n+        self.validators = validators\n+        self.kwargs = kwargs\n+\n+    def __call__(self):\n+        self.self.validators = self.validators\n+        self.self.msg = msg\n+        self.self.required = required\n+        self.self.discriminant = discriminant\n \n",
+   "imports": true,
+   "body_lines": [
+    167,
+    192,
+    194,
+    196,
+    197,
+    198,
+    199,
+    201,
+    202,
+    203,
+    204
+   ],
+   "suite": "fail",
+   "suite_new_failures": [
+    "voluptuous.tests.tests::test_new_required_test",
+    "voluptuous.tests.tests::test_remove_with_error",
+    "voluptuous.tests.tests::test_repr",
+    "voluptuous.tests.tests::test_list_validation_messages",
+    "voluptuous.tests.tests::test_nested_multiple_validation_errors"
+   ],
+   "suite_lost": [],
+   "suite_reached": [
+    167,
+    196,
+    197,
+    198,
+    201,
+    202
+   ],
+   "char_reached": [
+    167,
+    196,
+    197,
+    198,
+    201,
+    202
+   ],
+   "char_on_original": "pass",
+   "char_on_control": "fail",
+   "char_failing_on_control": [
+    "test_charac.TestWithSubValidators::test_call_executes_validators_via_schema",
+    "test_charac.TestWithSubValidators::test_call_with_invalid_validator_raises_invalid",
+    "test_charac.TestWithSubValidators::test_call_with_multiple_validators_first_fails",
+    "test_charac.TestWithSubValidators::test_call_with_validators_that_modify_value",
+    "test_charac.TestWithSubValidators::test_compiled_validators_are_callable",
+    "test_charac.TestWithSubValidators::test_discriminant_receives_correct_arguments",
+    "test_charac.TestWithSubValidators::test_exec_raises_not_implemented_error",
+    "test_charac.TestWithSubValidators::test_init_stores_validators_and_options",
+    "test_charac.TestWithSubValidators::test_repr_shows_class_name_and_validators",
+    "test_charac.TestWithSubValidators::test_run_calls_exec_with_compiled_validators"
+   ],
+   "char_failing_on_original": [],
+   "changed_functions": {
+    "_WithSubValidators.__init__": [
+     167
+    ],
+    "<module or class level>": [
+     192,
+     194,
+     199
+    ],
+    "_InitObject.__init__": [
+     196,
+     197,
+     198
+    ],
+    "_InitObject.__call__": [
+     201,
+     202,
+     203,
+     204
+    ]
+   },
+   "policy_O2": "reject",
+   "policy_O2_O0orig": "reject",
+   "policy_O2_O0orig_each_function": "reject"
+  },
+  {
+   "k": 77,
+   "repo": "voluptuous",
+   "target": "Lower",
+   "kind": "rename",
+   "control": "not applicable",
+   "how": "no local variable rope could rename"
+  },
+  {
+   "k": 77,
+   "repo": "voluptuous",
+   "target": "Lower",
+   "kind": "extract",
+   "control": "not applicable",
+   "how": "no block rope could extract"
+  },
+  {
+   "k": 77,
+   "repo": "voluptuous",
+   "target": "Lower",
+   "kind": "helper",
+   "control": "not applicable",
+   "how": "no block rope could extract to module level"
+  },
+  {
+   "k": 77,
+   "repo": "voluptuous",
+   "target": "Lower",
+   "kind": "decorator",
+   "control": "not applicable",
+   "how": "no decorator"
+  },
+  {
+   "k": 77,
+   "repo": "voluptuous",
+   "target": "Lower",
+   "kind": "param",
+   "control": "not applicable",
+   "how": "no literal in the body"
+  },
+  {
+   "k": 77,
+   "repo": "voluptuous",
+   "rel": "voluptuous/util.py",
+   "target": "Lower",
+   "kind": "methobj",
+   "how": "Lower -> _LowerObject.__call__",
+   "defective": null,
+   "changed_lines": 9,
+   "diff": "--- original\n+++ methobj\n@@ -14,3 +14,11 @@\n     \"\"\"\n-    return str(v).lower()\n+    return _LowerObject(v)()\n+\n+class _LowerObject(object):\n+\n+    def __init__(self, v):\n+        self.v = v\n+\n+    def __call__(self):\n+        return str(self.v).lower()\n \n",
+   "imports": true,
+   "body_lines": [
+    15,
+    16,
+    18,
+    20,
+    21,
+    23
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [
+    15,
+    20,
+    23
+   ],
+   "char_reached": [
+    15,
+    20,
+    23
+   ],
+   "char_on_original": "pass",
+   "char_on_control": "pass",
+   "char_failing_on_control": [],
+   "char_failing_on_original": [],
+   "changed_functions": {
+    "Lower": [
+     15
+    ],
+    "<module or class level>": [
+     16,
+     18,
+     21
+    ],
+    "_LowerObject.__init__": [
+     20
+    ],
+    "_LowerObject.__call__": [
+     23
+    ]
+   },
+   "policy_O2": "accept",
+   "policy_O2_O0orig": "accept",
+   "policy_O2_O0orig_each_function": "accept"
+  },
+  {
+   "k": 78,
+   "repo": "voluptuous",
+   "target": "All._exec",
+   "kind": "methobj",
+   "control": "not applicable",
+   "how": "rope refused: SyntaxError"
+  },
+  {
+   "k": 78,
+   "repo": "voluptuous",
+   "target": "All._exec",
+   "kind": "decorator",
+   "control": "not applicable",
+   "how": "no decorator"
+  },
+  {
+   "k": 78,
+   "repo": "voluptuous",
+   "target": "All._exec",
+   "kind": "param",
+   "control": "not applicable",
+   "how": "no literal in the body"
+  },
+  {
+   "k": 78,
+   "repo": "voluptuous",
+   "rel": "voluptuous/validators.py",
+   "target": "All._exec",
+   "kind": "rename",
+   "how": "func -> func_value",
+   "defective": null,
+   "changed_lines": 3,
+   "diff": "--- original\n+++ rename\n@@ -290,7 +290,7 @@\n         try:\n-            for func in funcs:\n+            for func_value in funcs:\n                 if path is None:\n-                    v = func(v)\n+                    v = func_value(v)\n                 else:\n-                    v = func(path, v)\n+                    v = func_value(path, v)\n         except Invalid as e:\n",
+   "imports": true,
+   "body_lines": [
+    291,
+    293,
+    295
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [
+    291,
+    293,
+    295
+   ],
+   "char_reached": [
+    291,
+    295
+   ],
+   "char_on_original": "pass",
+   "char_on_control": "pass",
+   "char_failing_on_control": [],
+   "char_failing_on_original": [],
+   "changed_functions": {
+    "All._exec": [
+     291,
+     293,
+     295
+    ]
+   },
+   "policy_O2": "accept",
+   "policy_O2_O0orig": "accept",
+   "policy_O2_O0orig_each_function": "accept"
+  },
+  {
+   "k": 78,
+   "repo": "voluptuous",
+   "rel": "voluptuous/validators.py",
+   "target": "All._exec",
+   "kind": "extract",
+   "how": "lines 290-297 (8 lines) -> _extracted_exec",
+   "defective": null,
+   "changed_lines": 4,
+   "diff": "--- original\n+++ extract\n@@ -289,2 +289,6 @@\n     def _exec(self, funcs, v, path=None):\n+        v = self._extracted_exec(funcs, path, v)\n+        return v\n+\n+    def _extracted_exec(self, funcs, path, v):\n         try:\n",
+   "imports": true,
+   "body_lines": [
+    290,
+    291,
+    292
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [
+    290,
+    291
+   ],
+   "char_reached": [
+    290,
+    291
+   ],
+   "char_on_original": "pass",
+   "char_on_control": "pass",
+   "char_failing_on_control": [],
+   "char_failing_on_original": [],
+   "changed_functions": {
+    "All._exec": [
+     290,
+     291
+    ],
+    "<module or class level>": [
+     292
+    ]
+   },
+   "policy_O2": "accept",
+   "policy_O2_O0orig": "accept",
+   "policy_O2_O0orig_each_function": "accept"
+  },
+  {
+   "k": 78,
+   "repo": "voluptuous",
+   "rel": "voluptuous/validators.py",
+   "target": "All._exec",
+   "kind": "helper",
+   "how": "lines 290-297 (8 lines) -> module-level _helper_exec",
+   "defective": null,
+   "changed_lines": 12,
+   "diff": "--- original\n+++ helper\n@@ -289,11 +289,15 @@\n     def _exec(self, funcs, v, path=None):\n-        try:\n-            for func in funcs:\n-                if path is None:\n-                    v = func(v)\n-                else:\n-                    v = func(path, v)\n-        except Invalid as e:\n-            raise e if self.msg is None else AllInvalid(self.msg, path=path)\n-        return v\n+        v = _helper_exec(funcs, path, v, self)\n+        return v\n+\n+def _helper_exec(funcs, path, v, self):\n+    try:\n+        for func in funcs:\n+            if path is None:\n+                v = func(v)\n+            else:\n+                v = func(path, v)\n+    except Invalid as e:\n+        raise e if self.msg is None else AllInvalid(self.msg, path=path)\n+    return v\n And = All\n",
+   "imports": true,
+   "body_lines": [
+    290,
+    292,
+    294,
+    295,
+    296,
+    297,
+    298,
+    299,
+    300,
+    301,
+    302
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [
+    290,
+    294,
+    295,
+    296,
+    297,
+    299,
+    300,
+    301,
+    302
+   ],
+   "char_reached": [
+    290,
+    294,
+    295,
+    296,
+    299,
+    300,
+    301,
+    302
+   ],
+   "char_on_original": "pass",
+   "char_on_control": "pass",
+   "char_failing_on_control": [],
+   "char_failing_on_original": [],
+   "changed_functions": {
+    "All._exec": [
+     290
+    ],
+    "<module or class level>": [
+     292
+    ],
+    "_helper_exec": [
+     294,
+     295,
+     296,
+     297,
+     298,
+     299,
+     300,
+     301,
+     302
+    ]
+   },
+   "policy_O2": "accept",
+   "policy_O2_O0orig": "accept",
+   "policy_O2_O0orig_each_function": "accept"
+  },
+  {
+   "k": 79,
+   "repo": "voluptuous",
+   "target": "Range.__call__",
+   "kind": "rename",
+   "control": "not applicable",
+   "how": "no local variable rope could rename"
+  },
+  {
+   "k": 79,
+   "repo": "voluptuous",
+   "target": "Range.__call__",
+   "kind": "decorator",
+   "control": "not applicable",
+   "how": "no decorator"
+  },
+  {
+   "k": 79,
+   "repo": "voluptuous",
+   "rel": "voluptuous/validators.py",
+   "target": "Range.__call__",
+   "kind": "extract",
+   "how": "lines 530-539 (10 lines) -> _extracted_call",
+   "defective": null,
+   "changed_lines": 13,
+   "diff": "--- original\n+++ extract\n@@ -529,12 +529,3 @@\n         try:\n-            if self.min_included:\n-                if self.min is not None and (not v >= self.min):\n-                    raise RangeInvalid(self.msg or 'value must be at least %s' % self.min)\n-            elif self.min is not None and (not v > self.min):\n-                raise RangeInvalid(self.msg or 'value must be higher than %s' % self.min)\n-            if self.max_included:\n-                if self.max is not None and (not v <= self.max):\n-                    raise RangeInvalid(self.msg or 'value must be at most %s' % self.max)\n-            elif self.max is not None and (not v < self.max):\n-                raise RangeInvalid(self.msg or 'value must be lower than %s' % self.max)\n+            self._extracted_call(v)\n             return v\n@@ -542,2 +533,14 @@\n             raise RangeInvalid(self.msg or 'invalid value or type (must have a partial ordering)')\n+\n+    def _extracted_call(self, v):\n+        if self.min_included:\n+            if self.min is not None and (not v >= self.min):\n+                raise RangeInvalid(self.msg or 'value must be at least %s' % self.min)\n+        elif self.min is not None and (not v > self.min):\n+            raise RangeInvalid(self.msg or 'value must be higher than %s' % self.min)\n+        if self.max_included:\n+            if self.max is not None and (not v <= self.max):\n+                raise RangeInvalid(self.msg or 'value must be at most %s' % self.max)\n+        elif self.max is not None and (not v < self.max):\n+            raise RangeInvalid(self.msg or 'value must be lower than %s' % self.max)\n \n",
+   "imports": true,
+   "body_lines": [
+    530,
+    534,
+    536,
+    537,
+    538,
+    539,
+    540,
+    541,
+    542,
+    543,
+    544,
+    545
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [
+    530,
+    536,
+    537,
+    538,
+    541,
+    542,
+    543
+   ],
+   "char_reached": [
+    530,
+    536,
+    537,
+    538,
+    539,
+    540,
+    541,
+    542,
+    543,
+    544,
+    545
+   ],
+   "char_on_original": "pass",
+   "char_on_control": "pass",
+   "char_failing_on_control": [],
+   "char_failing_on_original": [],
+   "changed_functions": {
+    "Range.__call__": [
+     530
+    ],
+    "<module or class level>": [
+     534
+    ],
+    "Range._extracted_call": [
+     536,
+     537,
+     538,
+     539,
+     540,
+     541,
+     542,
+     543,
+     544,
+     545
+    ]
+   },
+   "policy_O2": "accept",
+   "policy_O2_O0orig": "accept",
+   "policy_O2_O0orig_each_function": "accept"
+  },
+  {
+   "k": 79,
+   "repo": "voluptuous",
+   "rel": "voluptuous/validators.py",
+   "target": "Range.__call__",
+   "kind": "helper",
+   "how": "lines 530-539 (10 lines) -> module-level _helper_call",
+   "defective": null,
+   "changed_lines": 13,
+   "diff": "--- original\n+++ helper\n@@ -529,12 +529,3 @@\n         try:\n-            if self.min_included:\n-                if self.min is not None and (not v >= self.min):\n-                    raise RangeInvalid(self.msg or 'value must be at least %s' % self.min)\n-            elif self.min is not None and (not v > self.min):\n-                raise RangeInvalid(self.msg or 'value must be higher than %s' % self.min)\n-            if self.max_included:\n-                if self.max is not None and (not v <= self.max):\n-                    raise RangeInvalid(self.msg or 'value must be at most %s' % self.max)\n-            elif self.max is not None and (not v < self.max):\n-                raise RangeInvalid(self.msg or 'value must be lower than %s' % self.max)\n+            _helper_call(self, v)\n             return v\n@@ -545,2 +536,14 @@\n         return 'Range(min=%r, max=%r, min_included=%r, max_included=%r, msg=%r)' % (self.min, self.max, self.min_included, self.max_included, self.msg)\n+\n+def _helper_call(self, v):\n+    if self.min_included:\n+        if self.min is not None and (not v >= self.min):\n+            raise RangeInvalid(self.msg or 'value must be at least %s' % self.min)\n+    elif self.min is not None and (not v > self.min):\n+        raise RangeInvalid(self.msg or 'value must be higher than %s' % self.min)\n+    if self.max_included:\n+        if self.max is not None and (not v <= self.max):\n+            raise RangeInvalid(self.msg or 'value must be at most %s' % self.max)\n+    elif self.max is not None and (not v < self.max):\n+        raise RangeInvalid(self.msg or 'value must be lower than %s' % self.max)\n \n",
+   "imports": true,
+   "body_lines": [
+    530,
+    537,
+    539,
+    540,
+    541,
+    542,
+    543,
+    544,
+    545,
+    546,
+    547,
+    548
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [
+    530,
+    539,
+    540,
+    541,
+    544,
+    545,
+    546
+   ],
+   "char_reached": [
+    530,
+    539,
+    540,
+    541,
+    542,
+    543,
+    544,
+    545,
+    546,
+    547,
+    548
+   ],
+   "char_on_original": "pass",
+   "char_on_control": "pass",
+   "char_failing_on_control": [],
+   "char_failing_on_original": [],
+   "changed_functions": {
+    "Range.__call__": [
+     530
+    ],
+    "<module or class level>": [
+     537
+    ],
+    "_helper_call": [
+     539,
+     540,
+     541,
+     542,
+     543,
+     544,
+     545,
+     546,
+     547,
+     548
+    ]
+   },
+   "policy_O2": "accept",
+   "policy_O2_O0orig": "accept",
+   "policy_O2_O0orig_each_function": "accept"
+  },
+  {
+   "k": 79,
+   "repo": "voluptuous",
+   "rel": "voluptuous/validators.py",
+   "target": "Range.__call__",
+   "kind": "methobj",
+   "how": "Range.__call__ -> _CallObject.__call__",
+   "defective": null,
+   "changed_lines": 23,
+   "diff": "--- original\n+++ methobj\n@@ -528,19 +528,28 @@\n     def __call__(self, v):\n-        try:\n-            if self.min_included:\n-                if self.min is not None and (not v >= self.min):\n-                    raise RangeInvalid(self.msg or 'value must be at least %s' % self.min)\n-            elif self.min is not None and (not v > self.min):\n-                raise RangeInvalid(self.msg or 'value must be higher than %s' % self.min)\n-            if self.max_included:\n-                if self.max is not None and (not v <= self.max):\n-                    raise RangeInvalid(self.msg or 'value must be at most %s' % self.max)\n-            elif self.max is not None and (not v < self.max):\n-                raise RangeInvalid(self.msg or 'value must be lower than %s' % self.max)\n-            return v\n+        return _CallObject(self, v)()\n+\n+    def __repr__(self):\n+        return 'Range(min=%r, max=%r, min_included=%r, max_included=%r, msg=%r)' % (self.min, self.max, self.min_included, self.max_included, self.msg)\n+\n+class _CallObject(object):\n+\n+    def __init__(self, host, v):\n+        self.self = host\n+        self.v = v\n+\n+    def __call__(self):\n+        try:\n+            if self.self.min_included:\n+                if self.self.min is not None and (not self.v >= self.self.min):\n+                    raise RangeInvalid(self.self.msg or 'value must be at least %s' % self.self.min)\n+            elif self.self.min is not None and (not self.v > self.self.min):\n+                raise RangeInvalid(self.self.msg or 'value must be higher than %s' % self.self.min)\n+            if self.self.max_included:\n+                if self.self.max is not None and (not self.v <= self.self.max):\n+                    raise RangeInvalid(self.self.msg or 'value must be at most %s' % self.self.max)\n+            elif self.self.max is not None and (not self.v < self.self.max):\n+                raise RangeInvalid(self.self.msg or 'value must be lower than %s' % self.self.max)\n+            return self.v\n         except TypeError:\n-            raise RangeInvalid(self.msg or 'invalid value or type (must have a partial ordering)')\n-\n-    def __repr__(self):\n-        return 'Range(min=%r, max=%r, min_included=%r, max_included=%r, msg=%r)' % (self.min, self.max, self.min_included, self.max_included, self.msg)\n+            raise RangeInvalid(self.self.msg or 'invalid value or type (must have a partial ordering)')\n \n",
+   "imports": true,
+   "body_lines": [
+    529,
+    533,
+    535,
+    537,
+    538,
+    539,
+    541,
+    542,
+    543,
+    544,
+    545,
+    546,
+    547,
+    548,
+    549,
+    550,
+    551,
+    552,
+    553,
+    554
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [
+    529,
+    537,
+    538,
+    541,
+    542,
+    543,
+    544,
+    547,
+    548,
+    549,
+    552,
+    553,
+    554
+   ],
+   "char_reached": [
+    529,
+    537,
+    538,
+    541,
+    542,
+    543,
+    544,
+    545,
+    546,
+    547,
+    548,
+    549,
+    550,
+    551,
+    552,
+    553,
+    554
+   ],
+   "char_on_original": "pass",
+   "char_on_control": "pass",
+   "char_failing_on_control": [],
+   "char_failing_on_original": [],
+   "changed_functions": {
+    "Range.__call__": [
+     529
+    ],
+    "<module or class level>": [
+     533,
+     535,
+     539
+    ],
+    "_CallObject.__init__": [
+     537,
+     538
+    ],
+    "_CallObject.__call__": [
+     541,
+     542,
+     543,
+     544,
+     545,
+     546,
+     547,
+     548,
+     549,
+     550,
+     551,
+     552,
+     553,
+     554
+    ]
+   },
+   "policy_O2": "accept",
+   "policy_O2_O0orig": "accept",
+   "policy_O2_O0orig_each_function": "accept"
+  },
+  {
+   "k": 79,
+   "repo": "voluptuous",
+   "rel": "voluptuous/validators.py",
+   "target": "Range.__call__",
+   "kind": "param",
+   "how": "literal 'value must be at least %s' (line 532) -> keyword-only _introduced_default='value must be at least %s'",
+   "defective": null,
+   "changed_lines": 2,
+   "diff": "--- original\n+++ param\n@@ -527,3 +527,3 @@\n \n-    def __call__(self, v):\n+    def __call__(self, v, *, _introduced_default='value must be at least %s'):\n         try:\n@@ -531,3 +531,3 @@\n                 if self.min is not None and (not v >= self.min):\n-                    raise RangeInvalid(self.msg or 'value must be at least %s' % self.min)\n+                    raise RangeInvalid(self.msg or _introduced_default % self.min)\n             elif self.min is not None and (not v > self.min):\n",
+   "imports": true,
+   "body_lines": [
+    532
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [
+    532
+   ],
+   "char_reached": [
+    532
+   ],
+   "char_on_original": "pass",
+   "char_on_control": "pass",
+   "char_failing_on_control": [],
+   "char_failing_on_original": [],
+   "changed_functions": {
+    "Range.__call__": [
+     532
+    ]
+   },
+   "policy_O2": "accept",
+   "policy_O2_O0orig": "accept",
+   "policy_O2_O0orig_each_function": "accept"
+  },
+  {
+   "k": 80,
+   "repo": "voluptuous",
+   "rel": "voluptuous/validators.py",
+   "target": "FqdnUrl",
+   "kind": "rename",
+   "how": "parsed_url -> parsed_url_value",
+   "defective": null,
+   "changed_lines": 2,
+   "diff": "--- original\n+++ rename\n@@ -400,4 +400,4 @@\n     try:\n-        parsed_url = _url_validation(v)\n-        if '.' not in parsed_url.netloc:\n+        parsed_url_value = _url_validation(v)\n+        if '.' not in parsed_url_value.netloc:\n             raise UrlInvalid('must have a domain name in URL')\n",
+   "imports": true,
+   "body_lines": [
+    401,
+    402
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [
+    401,
+    402
+   ],
+   "char_reached": [
+    401,
+    402
+   ],
+   "char_on_original": "pass",
+   "char_on_control": "pass",
+   "char_failing_on_control": [],
+   "char_failing_on_original": [],
+   "changed_functions": {
+    "FqdnUrl": [
+     401,
+     402
+    ]
+   },
+   "policy_O2": "accept",
+   "policy_O2_O0orig": "accept",
+   "policy_O2_O0orig_each_function": "accept"
+  },
+  {
+   "k": 80,
+   "repo": "voluptuous",
+   "rel": "voluptuous/validators.py",
+   "target": "FqdnUrl",
+   "kind": "extract",
+   "how": "lines 401-403 (3 lines) -> _extracted_FqdnUrl",
+   "defective": null,
+   "changed_lines": 6,
+   "diff": "--- original\n+++ extract\n@@ -400,5 +400,3 @@\n     try:\n-        parsed_url = _url_validation(v)\n-        if '.' not in parsed_url.netloc:\n-            raise UrlInvalid('must have a domain name in URL')\n+        _extracted_FqdnUrl(v)\n         return v\n@@ -406,2 +404,7 @@\n         raise ValueError\n+\n+def _extracted_FqdnUrl(v):\n+    parsed_url = _url_validation(v)\n+    if '.' not in parsed_url.netloc:\n+        raise UrlInvalid('must have a domain name in URL')\n \n",
+   "imports": true,
+   "body_lines": [
+    401,
+    405,
+    407,
+    408,
+    409
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [
+    401,
+    407,
+    408,
+    409
+   ],
+   "char_reached": [
+    401,
+    407,
+    408,
+    409
+   ],
+   "char_on_original": "pass",
+   "char_on_control": "pass",
+   "char_failing_on_control": [],
+   "char_failing_on_original": [],
+   "changed_functions": {
+    "FqdnUrl": [
+     401
+    ],
+    "<module or class level>": [
+     405
+    ],
+    "_extracted_FqdnUrl": [
+     407,
+     408,
+     409
+    ]
+   },
+   "policy_O2": "accept",
+   "policy_O2_O0orig": "accept",
+   "policy_O2_O0orig_each_function": "accept"
+  },
+  {
+   "k": 80,
+   "repo": "voluptuous",
+   "rel": "voluptuous/validators.py",
+   "target": "FqdnUrl",
+   "kind": "helper",
+   "how": "lines 401-403 (3 lines) -> module-level _helper_FqdnUrl",
+   "defective": null,
+   "changed_lines": 6,
+   "diff": "--- original\n+++ helper\n@@ -400,5 +400,3 @@\n     try:\n-        parsed_url = _url_validation(v)\n-        if '.' not in parsed_url.netloc:\n-            raise UrlInvalid('must have a domain name in URL')\n+        _helper_FqdnUrl(v)\n         return v\n@@ -406,2 +404,7 @@\n         raise ValueError\n+\n+def _helper_FqdnUrl(v):\n+    parsed_url = _url_validation(v)\n+    if '.' not in parsed_url.netloc:\n+        raise UrlInvalid('must have a domain name in URL')\n \n",
+   "imports": true,
+   "body_lines": [
+    401,
+    405,
+    407,
+    408,
+    409
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [
+    401,
+    407,
+    408,
+    409
+   ],
+   "char_reached": [
+    401,
+    407,
+    408,
+    409
+   ],
+   "char_on_original": "pass",
+   "char_on_control": "pass",
+   "char_failing_on_control": [],
+   "char_failing_on_original": [],
+   "changed_functions": {
+    "FqdnUrl": [
+     401
+    ],
+    "<module or class level>": [
+     405
+    ],
+    "_helper_FqdnUrl": [
+     407,
+     408,
+     409
+    ]
+   },
+   "policy_O2": "accept",
+   "policy_O2_O0orig": "accept",
+   "policy_O2_O0orig_each_function": "accept"
+  },
+  {
+   "k": 80,
+   "repo": "voluptuous",
+   "rel": "voluptuous/validators.py",
+   "target": "FqdnUrl",
+   "kind": "methobj",
+   "how": "FqdnUrl -> _FqdnUrlObject.__call__",
+   "defective": null,
+   "changed_lines": 15,
+   "diff": "--- original\n+++ methobj\n@@ -399,9 +399,17 @@\n     \"\"\"\n-    try:\n-        parsed_url = _url_validation(v)\n-        if '.' not in parsed_url.netloc:\n-            raise UrlInvalid('must have a domain name in URL')\n-        return v\n-    except:\n-        raise ValueError\n+    return _FqdnUrlObject(v)()\n+\n+class _FqdnUrlObject(object):\n+\n+    def __init__(self, v):\n+        self.v = v\n+\n+    def __call__(self):\n+        try:\n+            parsed_url = _url_validation(self.v)\n+            if '.' not in parsed_url.netloc:\n+                raise UrlInvalid('must have a domain name in URL')\n+            return self.v\n+        except:\n+            raise ValueError\n \n",
+   "imports": true,
+   "body_lines": [
+    400,
+    401,
+    403,
+    405,
+    406,
+    408,
+    409,
+    410,
+    411,
+    412,
+    413,
+    414
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [
+    400,
+    405,
+    408,
+    409,
+    410,
+    411,
+    412,
+    413,
+    414
+   ],
+   "char_reached": [
+    400,
+    405,
+    408,
+    409,
+    410,
+    411,
+    412,
+    413,
+    414
+   ],
+   "char_on_original": "pass",
+   "char_on_control": "pass",
+   "char_failing_on_control": [],
+   "char_failing_on_original": [],
+   "changed_functions": {
+    "FqdnUrl": [
+     400
+    ],
+    "<module or class level>": [
+     401,
+     403,
+     406
+    ],
+    "_FqdnUrlObject.__init__": [
+     405
+    ],
+    "_FqdnUrlObject.__call__": [
+     408,
+     409,
+     410,
+     411,
+     412,
+     413,
+     414
+    ]
+   },
+   "policy_O2": "accept",
+   "policy_O2_O0orig": "accept",
+   "policy_O2_O0orig_each_function": "accept"
+  },
+  {
+   "k": 80,
+   "repo": "voluptuous",
+   "rel": "voluptuous/validators.py",
+   "target": "FqdnUrl",
+   "kind": "decorator",
+   "how": "@message('expected a fully qualified domain name URL', cls=UrlInvalid) -> FqdnUrl = message('expected a fully qualified domain name URL', cls=UrlInvalid)(FqdnUrl)",
+   "defective": null,
+   "changed_lines": 1,
+   "diff": "--- original\n+++ decorator\n@@ -389,3 +389,2 @@\n \n-@message('expected a fully qualified domain name URL', cls=UrlInvalid)\n def FqdnUrl(v):\n@@ -406,2 +405,3 @@\n         raise ValueError\n+FqdnUrl = message('expected a fully qualified domain name URL', cls=UrlInvalid)(FqdnUrl)\n \n",
+   "imports": true,
+   "body_lines": [],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [],
+   "char_reached": [],
+   "char_on_original": "pass",
+   "char_on_control": "pass",
+   "char_failing_on_control": [],
+   "char_failing_on_original": [],
+   "changed_functions": {},
+   "policy_O2": "refer",
+   "policy_O2_O0orig": "refer",
+   "policy_O2_O0orig_each_function": "refer"
+  },
+  {
+   "k": 80,
+   "repo": "voluptuous",
+   "rel": "voluptuous/validators.py",
+   "target": "FqdnUrl",
+   "kind": "param",
+   "how": "literal '.' (line 402) -> keyword-only _introduced_default='.'",
+   "defective": null,
+   "changed_lines": 2,
+   "diff": "--- original\n+++ param\n@@ -390,3 +390,3 @@\n @message('expected a fully qualified domain name URL', cls=UrlInvalid)\n-def FqdnUrl(v):\n+def FqdnUrl(v, *, _introduced_default='.'):\n     \"\"\"Verify that the value is a fully qualified domain name URL.\n@@ -401,3 +401,3 @@\n         parsed_url = _url_validation(v)\n-        if '.' not in parsed_url.netloc:\n+        if _introduced_default not in parsed_url.netloc:\n             raise UrlInvalid('must have a domain name in URL')\n",
+   "imports": true,
+   "body_lines": [
+    402
+   ],
+   "suite": "pass",
+   "suite_new_failures": [],
+   "suite_lost": [],
+   "suite_reached": [
+    402
+   ],
+   "char_reached": [
+    402
+   ],
+   "char_on_original": "pass",
+   "char_on_control": "pass",
+   "char_failing_on_control": [],
+   "char_failing_on_original": [],
+   "changed_functions": {
+    "FqdnUrl": [
+     402
+    ]
+   },
+   "policy_O2": "accept",
+   "policy_O2_O0orig": "accept",
+   "policy_O2_O0orig_each_function": "accept"
+  }
+ ]
+}

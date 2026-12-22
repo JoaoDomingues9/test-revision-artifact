@@ -1,0 +1,111 @@
+{
+ "candidates": 189,
+ "repositories": [
+  "boltons",
+  "flask-httpauth",
+  "funcy",
+  "jmespath",
+  "mistune",
+  "more-itertools",
+  "python-box",
+  "sqlparse",
+  "toolz",
+  "validators",
+  "voluptuous"
+ ],
+ "artifact": {
+  "built": 153,
+  "unavailable: no definition to replace": 35,
+  "no-op": 1
+ },
+ "built_judged": {
+  "n": 153,
+  "suite_rejects": 123,
+  "module_imports": 101,
+  "importable_suite_rejects": 77,
+  "suite_timeouts": 4
+ },
+ "generated_test_on_importable": {
+  "with_test": 97,
+  "suite_rejects_with_test": 74,
+  "suite_rejects_test_passes": 11,
+  "of_which_reaches": 4,
+  "of_which_fails_on_original": 3,
+  "suite_accepts_with_test": 23,
+  "suite_accepts_test_passes": 6
+ },
+ "selection": {
+  "eligible": 101,
+  "pool_after_exclusions": 87,
+  "selected": 29,
+  "max_per_repo": {
+   "fail": 2,
+   "pass": 1
+  }
+ },
+ "compared": 29,
+ "llm_errors": 0,
+ "suite_rejects": {
+  "n": 20,
+  "repositories": 11,
+  "original_last_file_on_patched": {
+   "fail": 14,
+   "pass": 0,
+   "unknown": 6
+  },
+  "original_kept_on_patched": {
+   "fail": 15,
+   "pass": 0,
+   "unknown": 5
+  },
+  "patched_last_file_on_patched": {
+   "fail": 12,
+   "pass": 5,
+   "unknown": 3
+  },
+  "patched_kept_on_original": {
+   "fail": 13,
+   "pass": 2,
+   "unknown": 5
+  },
+  "pairs_original_vs_patched_last_file": {
+   "fail/unknown": 2,
+   "fail/fail": 9,
+   "fail/pass": 3,
+   "unknown/fail": 3,
+   "unknown/unknown": 1,
+   "unknown/pass": 2
+  }
+ },
+ "suite_accepts": {
+  "n": 9,
+  "repositories": 9,
+  "original_last_file_on_patched": {
+   "fail": 5,
+   "pass": 3,
+   "unknown": 1
+  },
+  "original_kept_on_patched": {
+   "fail": 4,
+   "pass": 4,
+   "unknown": 1
+  },
+  "patched_last_file_on_patched": {
+   "fail": 3,
+   "pass": 5,
+   "unknown": 1
+  },
+  "patched_kept_on_original": {
+   "fail": 4,
+   "pass": 4,
+   "unknown": 1
+  },
+  "pairs_original_vs_patched_last_file": {
+   "fail/fail": 2,
+   "fail/pass": 2,
+   "unknown/fail": 1,
+   "pass/pass": 3,
+   "fail/unknown": 1
+  }
+ }
+}

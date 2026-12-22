@@ -1,0 +1,1032 @@
+{
+ "model": "qwen3-coder-next:q8_0",
+ "options": {
+  "temperature": 0.2,
+  "num_predict": 8192,
+  "seed": 7
+ },
+ "seeds": {
+  "1": 7,
+  "2": 8,
+  "3": 9
+ },
+ "attempts": 3,
+ "reference": "patched",
+ "condition": "no-feedback",
+ "system": "You write pytest characterisation tests for existing Python code. A characterisation test records what the code does now, so that any change in observable behaviour makes a test fail.",
+ "prompt": "Module `{dotted}` (file `{rel}`) contains the definitions below.\n\nWrite one pytest test file that characterises their CURRENT observable behaviour, so that a\nchange to that behaviour would make a test fail. Requirements:\n- import the code under test from `{dotted}`; never copy, redefine, or mock it;\n- use only pytest and the standard library;\n- cover typical inputs, edge cases, and error behaviour (exceptions and their types);\n- assert concrete expected values that the current code produces.\nReturn only the test file, in a single ```python block.\n\n```python\n{code}\n```",
+ "rows": [
+  {
+   "k": 3,
+   "repo": "boltons",
+   "ref": "patched",
+   "condition": "no-feedback",
+   "targets": [
+    "default_visit"
+   ],
+   "module_imports": true,
+   "suite": "pass",
+   "code_sha": "9db67662f7fb",
+   "attempts": 1,
+   "a1": {
+    "collected": 9,
+    "passed": 9,
+    "failed": 0
+   },
+   "final_file_parses": true,
+   "unfiltered": {
+    "original": {
+     "collected": 9,
+     "passed": 9,
+     "failed": 0
+    },
+    "patched": {
+     "collected": 9,
+     "passed": 9,
+     "failed": 0
+    }
+   },
+   "verdict_unfiltered_patched": "pass",
+   "separating": [],
+   "kept": 9,
+   "dropped": 0,
+   "kept_ids": [
+    "test_charac.TestDefaultVisit::test_basic_tuple_input",
+    "test_charac.TestDefaultVisit::test_complex_value",
+    "test_charac.TestDefaultVisit::test_empty_path",
+    "test_charac.TestDefaultVisit::test_function_is_idempotent_for_return_value",
+    "test_charac.TestDefaultVisit::test_key_as_various_types",
+    "test_charac.TestDefaultVisit::test_none_value",
+    "test_charac.TestDefaultVisit::test_path_mutation_does_not_affect_result",
+    "test_charac.TestDefaultVisit::test_path_with_multiple_elements",
+    "test_charac.TestDefaultVisit::test_single_element_path"
+   ],
+   "dropped_ids": [],
+   "kept_failing_on_other": 0,
+   "verdict_kept_other": "pass"
+  },
+  {
+   "k": 5,
+   "repo": "boltons",
+   "ref": "patched",
+   "condition": "no-feedback",
+   "targets": [
+    "get_format_args"
+   ],
+   "module_imports": true,
+   "suite": "pass",
+   "code_sha": "5b4a7c8ea209",
+   "attempts": 3,
+   "a1": {
+    "collected": 24,
+    "passed": 13,
+    "failed": 11
+   },
+   "a2": {
+    "collected": 26,
+    "passed": 14,
+    "failed": 12
+   },
+   "a3": {
+    "collected": 44,
+    "passed": 41,
+    "failed": 3
+   },
+   "final_file_parses": true,
+   "unfiltered": {
+    "original": {
+     "collected": 44,
+     "passed": 41,
+     "failed": 3
+    },
+    "patched": {
+     "collected": 44,
+     "passed": 41,
+     "failed": 3
+    }
+   },
+   "verdict_unfiltered_patched": "fail",
+   "separating": [],
+   "kept": 41,
+   "dropped": 3,
+   "kept_ids": [
+    "test_charac.TestGetFormatArgs::test_anonymous_positional_argument_raises",
+    "test_charac.TestGetFormatArgs::test_compound_format_arg_raises",
+    "test_charac.TestGetFormatArgs::test_compound_format_arg_with_index_raises",
+    "test_charac.TestGetFormatArgs::test_conversion_specifier_ignored",
+    "test_charac.TestGetFormatArgs::test_conversion_with_format_spec",
+    "test_charac.TestGetFormatArgs::test_empty_string",
+    "test_charac.TestGetFormatArgs::test_format_string_with_alignment_and_width",
+    "test_charac.TestGetFormatArgs::test_format_string_with_alternate_form",
+    "test_charac.TestGetFormatArgs::test_format_string_with_complex_format_spec",
+    "test_charac.TestGetFormatArgs::test_format_string_with_escaped_braces",
+    "test_charac.TestGetFormatArgs::test_format_string_with_keyword_args_same_name",
+    "test_charac.TestGetFormatArgs::test_format_string_with_mixed_escaped_and_fields",
+    "test_charac.TestGetFormatArgs::test_format_string_with_multiple_fields_same_arg",
+    "test_charac.TestGetFormatArgs::test_format_string_with_named_arg_and_format_spec",
+    "test_charac.TestGetFormatArgs::test_format_string_with_named_arg_and_numeric_type",
+    "test_charac.TestGetFormatArgs::test_format_string_with_percent_format",
+    "test_charac.TestGetFormatArgs::test_format_string_with_sign_specifier",
+    "test_charac.TestGetFormatArgs::test_format_string_with_thousands_separator",
+    "test_charac.TestGetFormatArgs::test_format_string_with_type_char_b",
+    "test_charac.TestGetFormatArgs::test_format_string_with_type_char_c",
+    "test_charac.TestGetFormatArgs::test_format_string_with_type_char_e",
+    "test_charac.TestGetFormatArgs::test_format_string_with_type_char_g",
+    "test_charac.TestGetFormatArgs::test_format_string_with_type_char_none_defaults_to_str",
+    "test_charac.TestGetFormatArgs::test_format_string_with_type_char_o",
+    "test_charac.TestGetFormatArgs::test_format_string_with_type_char_percent",
+    "test_charac.TestGetFormatArgs::test_format_string_with_type_char_x",
+    "test_charac.TestGetFormatArgs::test_format_string_with_width_and_precision",
+    "test_charac.TestGetFormatArgs::test_keyword_arg_with_format_type_d",
+    "test_charac.TestGetFormatArgs::test_keyword_arg_with_format_type_f",
+    "test_charac.TestGetFormatArgs::test_keyword_arg_with_format_type_s",
+    "test_charac.TestGetFormatArgs::test_keyword_args_with_format_spec",
+    "test_charac.TestGetFormatArgs::test_mixed_positional_and_keyword_args",
+    "test_charac.TestGetFormatArgs::test_multiple_keyword_args",
+    "test_charac.TestGetFormatArgs::test_no_format_fields",
+    "test_charac.TestGetFormatArgs::test_positional_arg_with_format_type_d",
+    "test_charac.TestGetFormatArgs::test_positional_arg_with_format_type_f",
+    "test_charac.TestGetFormatArgs::test_positional_arg_with_format_type_s",
+    "test_charac.TestGetFormatArgs::test_positional_args_with_format_spec",
+    "test_charac.TestGetFormatArgs::test_positional_args_with_index",
+    "test_charac.TestGetFormatArgs::test_repeated_args_deduplicated",
+    "test_charac.TestGetFormatArgs::test_single_keyword_arg"
+   ],
+   "dropped_ids": [
+    "test_charac.TestGetFormatArgs::test_format_string_with_type_char_n",
+    "test_charac.TestGetFormatArgs::test_multiple_positional_args",
+    "test_charac.TestGetFormatArgs::test_single_positional_arg"
+   ],
+   "kept_failing_on_other": 0,
+   "verdict_kept_other": "pass"
+  },
+  {
+   "k": 17,
+   "repo": "more-itertools",
+   "ref": "patched",
+   "condition": "no-feedback",
+   "targets": [
+    "_running_median_minheap_and_maxheap",
+    "_running_median_minheap_only",
+    "_running_median_windowed",
+    "running_median",
+    "_windowed_running_mean"
+   ],
+   "module_imports": true,
+   "suite": "fail",
+   "code_sha": "eb04c6497103",
+   "attempts": 3,
+   "a1": {
+    "collected": 43,
+    "passed": 2,
+    "failed": 41
+   },
+   "a2": {
+    "collected": 27,
+    "passed": 2,
+    "failed": 25
+   },
+   "a3": {
+    "collected": 34,
+    "passed": 3,
+    "failed": 31
+   },
+   "final_file_parses": true,
+   "unfiltered": {
+    "original": {
+     "collected": 34,
+     "passed": 30,
+     "failed": 4
+    },
+    "patched": {
+     "collected": 34,
+     "passed": 3,
+     "failed": 31
+    }
+   },
+   "verdict_unfiltered_patched": "fail",
+   "separating": [],
+   "kept": 3,
+   "dropped": 31,
+   "kept_ids": [
+    "test_charac.TestRunningMedian::test_with_maxlen_float_raises_error",
+    "test_charac.TestRunningMedian::test_with_maxlen_negative_raises_error",
+    "test_charac.TestRunningMedian::test_with_maxlen_zero_raises_error"
+   ],
+   "dropped_ids": [
+    "test_charac.TestRunningMedian::test_all_same_values",
+    "test_charac.TestRunningMedian::test_ascending_order",
+    "test_charac.TestRunningMedian::test_basic_example_from_docstring",
+    "test_charac.TestRunningMedian::test_descending_order",
+    "test_charac.TestRunningMedian::test_empty_iterable",
+    "test_charac.TestRunningMedian::test_generator_input",
+    "test_charac.TestRunningMedian::test_iterator_input",
+    "test_charac.TestRunningMedian::test_list_input",
+    "test_charac.TestRunningMedian::test_returns_iterator",
+    "test_charac.TestRunningMedian::test_single_element",
+    "test_charac.TestRunningMedian::test_three_elements_odd_count",
+    "test_charac.TestRunningMedian::test_tuple_input",
+    "test_charac.TestRunningMedian::test_two_elements",
+    "test_charac.TestRunningMedian::test_with_both_inf",
+    "test_charac.TestRunningMedian::test_with_duplicate_values",
+    "test_charac.TestRunningMedian::test_with_even_number_of_elements",
+    "test_charac.TestRunningMedian::test_with_floats",
+    "test_charac.TestRunningMedian::test_with_inf_values",
+    "test_charac.TestRunningMedian::test_with_large_numbers",
+    "test_charac.TestRunningMedian::test_with_maxlen_1",
+    "test_charac.TestRunningMedian::test_with_maxlen_2",
+    "test_charac.TestRunningMedian::test_with_maxlen_3",
+    "test_charac.TestRunningMedian::test_with_maxlen_larger_than_data",
+    "test_charac.TestRunningMedian::test_with_maxlen_none_uses_heap_implementation",
+    "test_charac.TestRunningMedian::test_with_mixed_ints_and_floats",
+    "test_charac.TestRunningMedian::test_with_nan_values",
+    "test_charac.TestRunningMedian::test_with_negative_inf",
+    "test_charac.TestRunningMedian::test_with_negative_numbers",
+    "test_charac.TestRunningMedian::test_with_odd_number_of_elements",
+    "test_charac.TestRunningMedian::test_with_very_large_maxlen",
+    "test_charac.TestRunningMedian::test_with_zero"
+   ],
+   "kept_failing_on_other": 0,
+   "verdict_kept_other": "pass"
+  },
+  {
+   "k": 19,
+   "repo": "more-itertools",
+   "ref": "patched",
+   "condition": "no-feedback",
+   "targets": [
+    "AbortThread"
+   ],
+   "module_imports": true,
+   "suite": "pass",
+   "code_sha": "225a9f12d77d",
+   "attempts": 1,
+   "a1": {
+    "collected": 9,
+    "passed": 9,
+    "failed": 0
+   },
+   "final_file_parses": true,
+   "unfiltered": {
+    "original": {
+     "collected": 9,
+     "passed": 7,
+     "failed": 2
+    },
+    "patched": {
+     "collected": 9,
+     "passed": 9,
+     "failed": 0
+    }
+   },
+   "verdict_unfiltered_patched": "pass",
+   "separating": [
+    "test_charac.TestAbortThread::test_abort_thread_is_exception",
+    "test_charac.TestAbortThread::test_abort_thread_is_instance_of_exception"
+   ],
+   "kept": 9,
+   "dropped": 0,
+   "kept_ids": [
+    "test_charac.TestAbortThread::test_abort_thread_can_be_raised_and_caught",
+    "test_charac.TestAbortThread::test_abort_thread_default_message",
+    "test_charac.TestAbortThread::test_abort_thread_is_exception",
+    "test_charac.TestAbortThread::test_abort_thread_is_instance_of_exception",
+    "test_charac.TestAbortThread::test_abort_thread_preserves_args_attribute",
+    "test_charac.TestAbortThread::test_abort_thread_specific_catch",
+    "test_charac.TestAbortThread::test_abort_thread_with_message",
+    "test_charac.TestAbortThread::test_abort_thread_with_multiple_arguments",
+    "test_charac.TestAbortThread::test_abort_thread_with_non_string_message"
+   ],
+   "dropped_ids": [],
+   "kept_failing_on_other": 2,
+   "verdict_kept_other": "fail"
+  },
+  {
+   "k": 21,
+   "repo": "more-itertools",
+   "ref": "patched",
+   "condition": "no-feedback",
+   "targets": [
+    "all_equal"
+   ],
+   "module_imports": true,
+   "suite": "pass",
+   "code_sha": "9915503c7d9e",
+   "attempts": 1,
+   "a1": {
+    "collected": 53,
+    "passed": 53,
+    "failed": 0
+   },
+   "final_file_parses": true,
+   "unfiltered": {
+    "original": {
+     "collected": 53,
+     "passed": 53,
+     "failed": 0
+    },
+    "patched": {
+     "collected": 53,
+     "passed": 53,
+     "failed": 0
+    }
+   },
+   "verdict_unfiltered_patched": "pass",
+   "separating": [],
+   "kept": 53,
+   "dropped": 0,
+   "kept_ids": [
+    "test_charac.TestAllEqual::test_all_equal_integers_true",
+    "test_charac.TestAllEqual::test_all_equal_strings_false",
+    "test_charac.TestAllEqual::test_all_equal_strings_true",
+    "test_charac.TestAllEqual::test_bytearray_false",
+    "test_charac.TestAllEqual::test_bytearray_true",
+    "test_charac.TestAllEqual::test_bytes_false",
+    "test_charac.TestAllEqual::test_bytes_true",
+    "test_charac.TestAllEqual::test_custom_key_function_constant",
+    "test_charac.TestAllEqual::test_custom_key_function_identity",
+    "test_charac.TestAllEqual::test_custom_object_different_value_false",
+    "test_charac.TestAllEqual::test_custom_object_same_value_true",
+    "test_charac.TestAllEqual::test_custom_object_with_key_false",
+    "test_charac.TestAllEqual::test_custom_object_with_key_true",
+    "test_charac.TestAllEqual::test_dict_values_false",
+    "test_charac.TestAllEqual::test_dict_values_true",
+    "test_charac.TestAllEqual::test_empty_bytes_true",
+    "test_charac.TestAllEqual::test_empty_iterable_default_true",
+    "test_charac.TestAllEqual::test_empty_string_true",
+    "test_charac.TestAllEqual::test_frozenset_input_false",
+    "test_charac.TestAllEqual::test_frozenset_input_true",
+    "test_charac.TestAllEqual::test_generator_input_false",
+    "test_charac.TestAllEqual::test_generator_input_true",
+    "test_charac.TestAllEqual::test_iterable_raises_exception",
+    "test_charac.TestAllEqual::test_iterator_consumption",
+    "test_charac.TestAllEqual::test_key_function_raises_exception",
+    "test_charac.TestAllEqual::test_key_function_with_mixed_none_and_values_false",
+    "test_charac.TestAllEqual::test_key_function_with_none_return",
+    "test_charac.TestAllEqual::test_large_iterable_false",
+    "test_charac.TestAllEqual::test_large_iterable_true",
+    "test_charac.TestAllEqual::test_mixed_types_different_value_false",
+    "test_charac.TestAllEqual::test_mixed_types_same_value_true",
+    "test_charac.TestAllEqual::test_nested_lists_false",
+    "test_charac.TestAllEqual::test_none_and_other_false",
+    "test_charac.TestAllEqual::test_none_key_function",
+    "test_charac.TestAllEqual::test_none_values_true",
+    "test_charac.TestAllEqual::test_range_false",
+    "test_charac.TestAllEqual::test_range_true",
+    "test_charac.TestAllEqual::test_set_input_false",
+    "test_charac.TestAllEqual::test_set_input_true",
+    "test_charac.TestAllEqual::test_single_element_true",
+    "test_charac.TestAllEqual::test_string_with_unicode_false",
+    "test_charac.TestAllEqual::test_string_with_unicode_true",
+    "test_charac.TestAllEqual::test_tuple_input_false",
+    "test_charac.TestAllEqual::test_tuple_input_true",
+    "test_charac.TestAllEqual::test_two_different_elements_false",
+    "test_charac.TestAllEqual::test_two_identical_elements_true",
+    "test_charac.TestAllEqual::test_with_key_function_casefold_false",
+    "test_charac.TestAllEqual::test_with_key_function_casefold_true",
+    "test_charac.TestAllEqual::test_with_key_function_condition_false",
+    "test_charac.TestAllEqual::test_with_key_function_condition_true",
+    "test_charac.TestAllEqual::test_with_key_function_different_none_and_zero",
+    "test_charac.TestAllEqual::test_with_key_function_different_none_and_zero_false",
+    "test_charac.TestAllEqual::test_with_key_function_none_values"
+   ],
+   "dropped_ids": [],
+   "kept_failing_on_other": 0,
+   "verdict_kept_other": "pass"
+  },
+  {
+   "k": 29,
+   "repo": "toolz",
+   "ref": "patched",
+   "condition": "no-feedback",
+   "targets": [
+    "InstanceProperty"
+   ],
+   "module_imports": true,
+   "suite": "pass",
+   "code_sha": "cd21cc9e7b1f",
+   "attempts": 3,
+   "a1": {
+    "collected": 15,
+    "passed": 2,
+    "failed": 13
+   },
+   "a2": {
+    "collected": 15,
+    "passed": 7,
+    "failed": 8
+   },
+   "a3": {
+    "collected": 20,
+    "passed": 10,
+    "failed": 10
+   },
+   "final_file_parses": true,
+   "unfiltered": {
+    "original": {
+     "collected": 20,
+     "passed": 10,
+     "failed": 10
+    },
+    "patched": {
+     "collected": 20,
+     "passed": 10,
+     "failed": 10
+    }
+   },
+   "verdict_unfiltered_patched": "fail",
+   "separating": [],
+   "kept": 10,
+   "dropped": 10,
+   "kept_ids": [
+    "test_charac.TestInstanceProperty::test_basic_usage_as_instance_property",
+    "test_charac.TestInstanceProperty::test_default_classval_is_none",
+    "test_charac.TestInstanceProperty::test_deleter_works_for_instances",
+    "test_charac.TestInstanceProperty::test_instanceproperty_getter_called_for_instance_access",
+    "test_charac.TestInstanceProperty::test_instanceproperty_reduce_method",
+    "test_charac.TestInstanceProperty::test_instanceproperty_reduce_with_all_none_except_classval",
+    "test_charac.TestInstanceProperty::test_instanceproperty_with_classval_none_and_no_getter",
+    "test_charac.TestInstanceProperty::test_instanceproperty_with_fget_fset_fdel_as_positional",
+    "test_charac.TestInstanceProperty::test_instanceproperty_with_keyword_args",
+    "test_charac.TestInstanceProperty::test_setter_works_for_instances"
+   ],
+   "dropped_ids": [
+    "test_charac.TestInstanceProperty::test_basic_usage_as_class_attribute_returns_classval",
+    "test_charac.TestInstanceProperty::test_classval_with_complex_object",
+    "test_charac.TestInstanceProperty::test_classval_with_custom_value",
+    "test_charac.TestInstanceProperty::test_classval_with_deleter",
+    "test_charac.TestInstanceProperty::test_classval_with_setter",
+    "test_charac.TestInstanceProperty::test_docstring_preserved",
+    "test_charac.TestInstanceProperty::test_instanceproperty_getter_exception_when_class_access",
+    "test_charac.TestInstanceProperty::test_instanceproperty_inheritance",
+    "test_charac.TestInstanceProperty::test_instanceproperty_with_no_getter_raises_attribute_error",
+    "test_charac.TestInstanceProperty::test_instanceproperty_with_property_inheritance"
+   ],
+   "kept_failing_on_other": 0,
+   "verdict_kept_other": "pass"
+  },
+  {
+   "k": 35,
+   "repo": "flask-httpauth",
+   "ref": "patched",
+   "condition": "no-feedback",
+   "targets": [
+    "HTTPDigestAuth"
+   ],
+   "module_imports": true,
+   "suite": "fail",
+   "code_sha": "41f8a553b104",
+   "attempts": 3,
+   "a1": {
+    "collected": 13,
+    "passed": 0,
+    "failed": 13
+   },
+   "a2": {
+    "collected": 16,
+    "passed": 0,
+    "failed": 16
+   },
+   "a3": {
+    "collected": 15,
+    "passed": 0,
+    "failed": 15
+   },
+   "final_file_parses": true,
+   "unfiltered": {
+    "original": {
+     "collected": 15,
+     "passed": 10,
+     "failed": 5
+    },
+    "patched": {
+     "collected": 15,
+     "passed": 0,
+     "failed": 15
+    }
+   },
+   "verdict_unfiltered_patched": "fail",
+   "separating": [],
+   "kept": 0,
+   "dropped": 15,
+   "kept_ids": [],
+   "dropped_ids": [
+    "test_charac.TestHTTPDigestAuth::test_algorithm_invalid_raises_value_error",
+    "test_charac.TestHTTPDigestAuth::test_algorithm_md5_case_insensitive",
+    "test_charac.TestHTTPDigestAuth::test_algorithm_md5_sess_case_insensitive",
+    "test_charac.TestHTTPDigestAuth::test_algorithm_none_uses_default",
+    "test_charac.TestHTTPDigestAuth::test_custom_scheme_and_realm",
+    "test_charac.TestHTTPDigestAuth::test_default_initialization",
+    "test_charac.TestHTTPDigestAuth::test_instantiation_with_all_parameters",
+    "test_charac.TestHTTPDigestAuth::test_multiple_qop_values_with_whitespace",
+    "test_charac.TestHTTPDigestAuth::test_nonce_lifetime_default_value",
+    "test_charac.TestHTTPDigestAuth::test_nonces_and_opaque_keys_initialized_as_empty_dicts",
+    "test_charac.TestHTTPDigestAuth::test_qop_as_list",
+    "test_charac.TestHTTPDigestAuth::test_qop_as_string",
+    "test_charac.TestHTTPDigestAuth::test_realm_none_uses_default",
+    "test_charac.TestHTTPDigestAuth::test_single_qop_value",
+    "test_charac.TestHTTPDigestAuth::test_use_ha1_pw_parameter"
+   ],
+   "verdict_kept_other": "unavailable"
+  },
+  {
+   "k": 63,
+   "repo": "sqlparse",
+   "ref": "patched",
+   "condition": "no-feedback",
+   "targets": [
+    "ReindentFilter"
+   ],
+   "module_imports": true,
+   "suite": "fail",
+   "code_sha": "70929eebbac1",
+   "attempts": 3,
+   "a1": {
+    "collected": 15,
+    "passed": 6,
+    "failed": 9
+   },
+   "a2": {
+    "collected": 13,
+    "passed": 4,
+    "failed": 3
+   },
+   "a3": {
+    "collected": 14,
+    "passed": 10,
+    "failed": 4
+   },
+   "final_file_parses": true,
+   "unfiltered": {
+    "original": {
+     "collected": 14,
+     "passed": 8,
+     "failed": 6
+    },
+    "patched": {
+     "collected": 14,
+     "passed": 10,
+     "failed": 4
+    }
+   },
+   "verdict_unfiltered_patched": "fail",
+   "separating": [
+    "test_charac.TestReindentFilter::test_custom_initialization",
+    "test_charac.TestReindentFilter::test_get_offset_returns_zero"
+   ],
+   "kept": 10,
+   "dropped": 4,
+   "kept_ids": [
+    "test_charac.TestReindentFilter::test_custom_initialization",
+    "test_charac.TestReindentFilter::test_default_initialization",
+    "test_charac.TestReindentFilter::test_get_offset_returns_zero",
+    "test_charac.TestReindentFilter::test_process_default_does_nothing",
+    "test_charac.TestReindentFilter::test_process_values_with_comma_first_false",
+    "test_charac.TestReindentFilter::test_process_values_with_comma_first_true",
+    "test_charac.TestReindentFilter::test_process_values_with_compact_true",
+    "test_charac.TestReindentFilter::test_process_values_with_empty_parenthesis",
+    "test_charac.TestReindentFilter::test_process_values_with_identifier_list",
+    "test_charac.TestReindentFilter::test_process_values_with_multiple_parentheses"
+   ],
+   "dropped_ids": [
+    "test_charac.TestReindentFilter::test_full_insert_statement_reindent",
+    "test_charac.TestReindentFilter::test_full_select_statement_reindent",
+    "test_charac.TestReindentFilter::test_process_values_with_newline_function",
+    "test_charac.TestReindentFilter::test_process_with_none_statement"
+   ],
+   "kept_failing_on_other": 2,
+   "verdict_kept_other": "fail"
+  },
+  {
+   "k": 64,
+   "repo": "sqlparse",
+   "ref": "patched",
+   "condition": "no-feedback",
+   "targets": [
+    "StripCommentsFilter",
+    "StripWhitespaceFilter"
+   ],
+   "module_imports": true,
+   "suite": "fail",
+   "code_sha": "cf718155f101",
+   "attempts": 3,
+   "a1": {
+    "collected": 19,
+    "passed": 4,
+    "failed": 15
+   },
+   "a2": {
+    "collected": 37,
+    "passed": 10,
+    "failed": 27
+   },
+   "final_file_parses": false,
+   "kept": 0,
+   "verdict_unfiltered_patched": "unavailable",
+   "verdict_kept_other": "unavailable"
+  },
+  {
+   "k": 66,
+   "repo": "sqlparse",
+   "ref": "patched",
+   "condition": "no-feedback",
+   "targets": [
+    "StripCommentsFilter"
+   ],
+   "module_imports": true,
+   "suite": "fail",
+   "code_sha": "62a5da8b281f",
+   "attempts": 3,
+   "a1": {
+    "collected": 17,
+    "passed": 4,
+    "failed": 13
+   },
+   "a2": {
+    "collected": 17,
+    "passed": 10,
+    "failed": 7
+   },
+   "a3": {
+    "collected": 17,
+    "passed": 4,
+    "failed": 13
+   },
+   "final_file_parses": true,
+   "unfiltered": {
+    "original": {
+     "collected": 17,
+     "passed": 6,
+     "failed": 11
+    },
+    "patched": {
+     "collected": 17,
+     "passed": 4,
+     "failed": 13
+    }
+   },
+   "verdict_unfiltered_patched": "fail",
+   "separating": [
+    "test_charac.TestStripCommentsFilter::test_empty_token_list"
+   ],
+   "kept": 4,
+   "dropped": 13,
+   "kept_ids": [
+    "test_charac.TestStripCommentsFilter::test_comment_only_whitespace_replaced_with_whitespace",
+    "test_charac.TestStripCommentsFilter::test_empty_token_list",
+    "test_charac.TestStripCommentsFilter::test_non_comment_tokens_unchanged",
+    "test_charac.TestStripCommentsFilter::test_token_list_without_comments"
+   ],
+   "dropped_ids": [
+    "test_charac.TestStripCommentsFilter::test_comment_at_end_of_line_with_text_after",
+    "test_charac.TestStripCommentsFilter::test_comment_at_end_of_statement",
+    "test_charac.TestStripCommentsFilter::test_comment_at_start_of_statement",
+    "test_charac.TestStripCommentsFilter::test_comment_with_multiple_newlines",
+    "test_charac.TestStripCommentsFilter::test_comment_with_only_whitespace_value",
+    "test_charac.TestStripCommentsFilter::test_comment_with_special_characters",
+    "test_charac.TestStripCommentsFilter::test_empty_comment_block",
+    "test_charac.TestStripCommentsFilter::test_multi_line_comment_replaced_with_space",
+    "test_charac.TestStripCommentsFilter::test_multi_line_comment_with_newlines_replaced_with_newlines",
+    "test_charac.TestStripCommentsFilter::test_multiple_comments",
+    "test_charac.TestStripCommentsFilter::test_nested_comments_not_supported",
+    "test_charac.TestStripCommentsFilter::test_single_line_comment_replaced_with_space",
+    "test_charac.TestStripCommentsFilter::test_single_line_comment_with_trailing_newline_replaced_with_newline"
+   ],
+   "kept_failing_on_other": 1,
+   "verdict_kept_other": "fail"
+  },
+  {
+   "k": 69,
+   "repo": "validators",
+   "ref": "patched",
+   "condition": "no-feedback",
+   "targets": [
+    "ind_pan"
+   ],
+   "module_imports": true,
+   "suite": "fail",
+   "code_sha": "416c08256f57",
+   "attempts": 3,
+   "a1": {
+    "collected": 14,
+    "passed": 12,
+    "failed": 2
+   },
+   "a2": {
+    "collected": 19,
+    "passed": 11,
+    "failed": 8
+   },
+   "a3": {
+    "collected": 1,
+    "passed": 0,
+    "failed": 1
+   },
+   "final_file_parses": true,
+   "unfiltered": {
+    "original": {
+     "collected": 1,
+     "passed": 0,
+     "failed": 1
+    },
+    "patched": {
+     "collected": 1,
+     "passed": 0,
+     "failed": 1
+    }
+   },
+   "verdict_unfiltered_patched": "fail",
+   "separating": [],
+   "kept": 0,
+   "dropped": 1,
+   "kept_ids": [],
+   "dropped_ids": [
+    "::test_charac"
+   ],
+   "verdict_kept_other": "unavailable"
+  },
+  {
+   "k": 75,
+   "repo": "voluptuous",
+   "ref": "patched",
+   "condition": "no-feedback",
+   "targets": [
+    "_WithSubValidators"
+   ],
+   "module_imports": true,
+   "suite": "fail",
+   "code_sha": "f5142062dfaf",
+   "attempts": 3,
+   "a1": {
+    "collected": 15,
+    "passed": 14,
+    "failed": 1
+   },
+   "a2": {
+    "collected": 17,
+    "passed": 16,
+    "failed": 1
+   },
+   "a3": {
+    "collected": 18,
+    "passed": 17,
+    "failed": 1
+   },
+   "final_file_parses": true,
+   "unfiltered": {
+    "original": {
+     "collected": 18,
+     "passed": 18,
+     "failed": 0
+    },
+    "patched": {
+     "collected": 18,
+     "passed": 17,
+     "failed": 1
+    }
+   },
+   "verdict_unfiltered_patched": "fail",
+   "separating": [],
+   "kept": 17,
+   "dropped": 1,
+   "kept_ids": [
+    "test_charac.TestWithSubValidators::test_inheritance_from_object",
+    "test_charac.TestWithSubValidators::test_init_default_values",
+    "test_charac.TestWithSubValidators::test_init_stores_discriminant_parameter",
+    "test_charac.TestWithSubValidators::test_init_stores_msg_parameter",
+    "test_charac.TestWithSubValidators::test_init_stores_required_parameter",
+    "test_charac.TestWithSubValidators::test_init_stores_validators_tuple",
+    "test_charac.TestWithSubValidators::test_init_with_no_validators",
+    "test_charac.TestWithSubValidators::test_instance_attributes_after_init",
+    "test_charac.TestWithSubValidators::test_instance_attributes_after_voluptuous_compile",
+    "test_charac.TestWithSubValidators::test_voluptuous_compile_initializes_compiled_list",
+    "test_charac.TestWithSubValidators::test_voluptuous_compile_preserves_schema_required_state",
+    "test_charac.TestWithSubValidators::test_voluptuous_compile_stores_schema_reference",
+    "test_charac.TestWithSubValidators::test_voluptuous_compile_with_custom_msg",
+    "test_charac.TestWithSubValidators::test_voluptuous_compile_with_discriminant",
+    "test_charac.TestWithSubValidators::test_voluptuous_compile_with_multiple_validators",
+    "test_charac.TestWithSubValidators::test_voluptuous_compile_with_required_true",
+    "test_charac.TestWithSubValidators::test_voluptuous_compile_with_schema_instance"
+   ],
+   "dropped_ids": [
+    "test_charac.TestWithSubValidators::test_voluptuous_compile_returns_callable"
+   ],
+   "kept_failing_on_other": 0,
+   "verdict_kept_other": "pass"
+  },
+  {
+   "k": 77,
+   "repo": "voluptuous",
+   "ref": "patched",
+   "condition": "no-feedback",
+   "targets": [
+    "Lower",
+    "Upper"
+   ],
+   "module_imports": true,
+   "suite": "fail",
+   "code_sha": "bbe1f62ee5c8",
+   "attempts": 3,
+   "a1": {
+    "collected": 14,
+    "passed": 10,
+    "failed": 4
+   },
+   "a2": {
+    "collected": 16,
+    "passed": 14,
+    "failed": 2
+   },
+   "a3": {
+    "collected": 26,
+    "passed": 20,
+    "failed": 6
+   },
+   "final_file_parses": true,
+   "unfiltered": {
+    "original": {
+     "collected": 26,
+     "passed": 20,
+     "failed": 6
+    },
+    "patched": {
+     "collected": 26,
+     "passed": 20,
+     "failed": 6
+    }
+   },
+   "verdict_unfiltered_patched": "fail",
+   "separating": [],
+   "kept": 20,
+   "dropped": 6,
+   "kept_ids": [
+    "test_charac.TestLower::test_already_lowercase",
+    "test_charac.TestLower::test_basic_lowercase",
+    "test_charac.TestLower::test_empty_string",
+    "test_charac.TestLower::test_mixed_case",
+    "test_charac.TestLower::test_numbers_and_symbols",
+    "test_charac.TestLower::test_single_lowercase_letter",
+    "test_charac.TestLower::test_single_uppercase_letter",
+    "test_charac.TestLower::test_unicode_uppercase",
+    "test_charac.TestLower::test_uppercase_only",
+    "test_charac.TestLower::test_whitespace_preservation",
+    "test_charac.TestUpper::test_already_uppercase",
+    "test_charac.TestUpper::test_basic_uppercase",
+    "test_charac.TestUpper::test_empty_string",
+    "test_charac.TestUpper::test_lowercase_only",
+    "test_charac.TestUpper::test_mixed_case",
+    "test_charac.TestUpper::test_numbers_and_symbols",
+    "test_charac.TestUpper::test_single_lowercase_letter",
+    "test_charac.TestUpper::test_single_uppercase_letter",
+    "test_charac.TestUpper::test_unicode_lowercase",
+    "test_charac.TestUpper::test_whitespace_preservation"
+   ],
+   "dropped_ids": [
+    "test_charac.TestLower::test_list_raises_type_error",
+    "test_charac.TestLower::test_non_string_raises_type_error",
+    "test_charac.TestLower::test_none_raises_type_error",
+    "test_charac.TestUpper::test_list_raises_type_error",
+    "test_charac.TestUpper::test_non_string_raises_type_error",
+    "test_charac.TestUpper::test_none_raises_type_error"
+   ],
+   "kept_failing_on_other": 0,
+   "verdict_kept_other": "pass"
+  },
+  {
+   "k": 78,
+   "repo": "voluptuous",
+   "ref": "patched",
+   "condition": "no-feedback",
+   "targets": [
+    "All"
+   ],
+   "module_imports": true,
+   "suite": "fail",
+   "code_sha": "4ae06d23511c",
+   "attempts": 3,
+   "a1": {
+    "collected": 16,
+    "passed": 14,
+    "failed": 2
+   },
+   "a2": {
+    "collected": 16,
+    "passed": 15,
+    "failed": 1
+   },
+   "a3": {
+    "collected": 14,
+    "passed": 14,
+    "failed": 0
+   },
+   "final_file_parses": true,
+   "unfiltered": {
+    "original": {
+     "collected": 14,
+     "passed": 6,
+     "failed": 8
+    },
+    "patched": {
+     "collected": 14,
+     "passed": 14,
+     "failed": 0
+    }
+   },
+   "verdict_unfiltered_patched": "pass",
+   "separating": [
+    "test_charac.TestAllValidator::test_preserves_order",
+    "test_charac.TestAllValidator::test_propagates_validation_errors",
+    "test_charac.TestAllValidator::test_raises_invalid_for_empty_list_when_validators_expected",
+    "test_charac.TestAllValidator::test_raises_invalid_for_non_sequence",
+    "test_charac.TestAllValidator::test_raises_invalid_for_wrong_list_length",
+    "test_charac.TestAllValidator::test_raises_invalid_for_wrong_tuple_length",
+    "test_charac.TestAllValidator::test_validates_tuple_of_correct_length",
+    "test_charac.TestAllValidator::test_with_dict_schema"
+   ],
+   "kept": 14,
+   "dropped": 0,
+   "kept_ids": [
+    "test_charac.TestAllValidator::test_preserves_order",
+    "test_charac.TestAllValidator::test_propagates_validation_errors",
+    "test_charac.TestAllValidator::test_raises_invalid_for_empty_list_when_validators_expected",
+    "test_charac.TestAllValidator::test_raises_invalid_for_non_sequence",
+    "test_charac.TestAllValidator::test_raises_invalid_for_wrong_list_length",
+    "test_charac.TestAllValidator::test_raises_invalid_for_wrong_tuple_length",
+    "test_charac.TestAllValidator::test_validates_list_of_correct_length",
+    "test_charac.TestAllValidator::test_validates_tuple_of_correct_length",
+    "test_charac.TestAllValidator::test_with_custom_message",
+    "test_charac.TestAllValidator::test_with_dict_schema",
+    "test_charac.TestAllValidator::test_with_empty_list",
+    "test_charac.TestAllValidator::test_with_multiple_validators_per_element",
+    "test_charac.TestAllValidator::test_with_nested_schemas",
+    "test_charac.TestAllValidator::test_with_schema_objects"
+   ],
+   "dropped_ids": [],
+   "kept_failing_on_other": 8,
+   "verdict_kept_other": "fail"
+  },
+  {
+   "k": 79,
+   "repo": "voluptuous",
+   "ref": "patched",
+   "condition": "no-feedback",
+   "targets": [
+    "Range"
+   ],
+   "module_imports": true,
+   "suite": "fail",
+   "code_sha": "13b7bc058d89",
+   "attempts": 2,
+   "a1": {
+    "collected": 13,
+    "passed": 12,
+    "failed": 1
+   },
+   "a2": {
+    "collected": 15,
+    "passed": 15,
+    "failed": 0
+   },
+   "final_file_parses": true,
+   "unfiltered": {
+    "original": {
+     "collected": 15,
+     "passed": 13,
+     "failed": 2
+    },
+    "patched": {
+     "collected": 15,
+     "passed": 15,
+     "failed": 0
+    }
+   },
+   "verdict_unfiltered_patched": "pass",
+   "separating": [
+    "test_charac.TestRangeValidator::test_range_with_mixed_types_raises_type_error",
+    "test_charac.TestRangeValidator::test_range_with_none_values_raises_type_error"
+   ],
+   "kept": 15,
+   "dropped": 0,
+   "kept_ids": [
+    "test_charac.TestRangeValidator::test_range_returns_original_value_unchanged",
+    "test_charac.TestRangeValidator::test_range_with_both_min_and_max_exclusive",
+    "test_charac.TestRangeValidator::test_range_with_both_min_and_max_inclusive",
+    "test_charac.TestRangeValidator::test_range_with_custom_error_message",
+    "test_charac.TestRangeValidator::test_range_with_exactly_equal_min_and_max",
+    "test_charac.TestRangeValidator::test_range_with_exactly_equal_min_and_max_exclusive",
+    "test_charac.TestRangeValidator::test_range_with_float_boundaries",
+    "test_charac.TestRangeValidator::test_range_with_max_only_accepts_values_at_or_below_max",
+    "test_charac.TestRangeValidator::test_range_with_max_only_excludes_above_max_when_max_included_false",
+    "test_charac.TestRangeValidator::test_range_with_min_only_accepts_values_at_or_above_min",
+    "test_charac.TestRangeValidator::test_range_with_min_only_excludes_below_min_when_min_included_false",
+    "test_charac.TestRangeValidator::test_range_with_mixed_types_raises_type_error",
+    "test_charac.TestRangeValidator::test_range_with_no_limits_accepts_any_number",
+    "test_charac.TestRangeValidator::test_range_with_none_values_raises_type_error",
+    "test_charac.TestRangeValidator::test_range_with_string_values"
+   ],
+   "dropped_ids": [],
+   "kept_failing_on_other": 2,
+   "verdict_kept_other": "fail"
+  }
+ ]
+}
