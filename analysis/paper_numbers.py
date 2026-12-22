@@ -84,6 +84,27 @@ if __name__ == '__main__':
 
     V = [r for r in J(SA / 'policy_evaluation/positive_controls_v2_results.json')['rows'] if r.get('control') != 'not applicable' and not r['defective']]
     print('rule-based refactorings', len(V), 'of', len({(r['repo'], r['target']) for r in V}), 'functions | original-based tests failing on them', sum(r.get('char_on_original') == 'pass' and r.get('char_on_control') == 'fail' for r in V))
+    # round by round (trace_rounds.py): the file that a case holds after 0, 1, and 2 revisions
+    T = J(H / 'trace_rounds.json')['rows']; sec = {(r['set'], r['k'], r['ref']): r for r in T if r['part'] == 'rounds'}
+    for ref in ('original', 'patched'):
+        st = []
+        for q in P:
+            x = sec[(*q, ref)]; b, l = P[q][ref]['first'], P[q][ref]['last']
+            st.append((b, b if x['attempts'] == 1 else measure(x['second']) if x['attempts'] == 3 else l, l))
+        print(ref, 'attempts', dict(sorted(Counter(sec[(*q, ref)]['attempts'] for q in P).items())), '| after 0, 1, 2 revisions: accepts', [sum(x[i]['accepts'] for x in st) for i in range(3)],
+              'files with a catching test', [sum(x[i]['catching'] > 0 for x in st) for i in range(3)], 'with a misguided test', [sum(x[i]['misguided'] > 0 for x in st) for i in range(3)])
+        if ref == 'patched':
+            print('  lost all catching tests: at the first revision', sum(x[0]['catching'] > 0 and not x[1]['catching'] for x in st), 'at the second', sum(x[1]['catching'] > 0 and not x[2]['catching'] for x in st), '| regained at the second', sum(x[0]['catching'] > 0 and not x[1]['catching'] and x[2]['catching'] > 0 for x in st))
+    # two checks for agents: which files hold a test that passes on the original and fails on the patch
+    fl = lambda ref, a: {q for q in P if P[q][ref][a]['catching']}
+    ff, ll, oo = fl('patched', 'first'), fl('patched', 'last'), fl('original', 'last')
+    print('flags of 40: last patch-based', len(ll), 'first patch-based', len(ff), 'last original-based', len(oo), '| of the', len(acc), 'accepted:', len(ff & set(acc)), len(oo & set(acc)), '| first but not original-based', len(ff - oo))
+    AJ = {({'study': 'B', 'gemma': 'C'}[a['set']], a['k']): a['adjudication'][:9] for a in J(SA / 'policy_evaluation/adjudication_results.json')}
+    U = {(r['set'], r['k'], r['ref']): r for r in T if r['part'] == 'accepted'}
+    for kind in ('behaviour', 'preservin'):
+        qs = [q for q in AJ if AJ[q] == kind]
+        print('suite accepts,', kind, len(qs), {f'{a} {ref}': sum(measure(U[(*q, ref)][a])['catching'] > 0 for q in qs) for ref, a in (('patched', 'last'), ('patched', 'first'), ('original', 'last'))}, 'accepts', {f'{a} {ref}': sum(measure(U[(*q, ref)][a])['accepts'] for q in qs) for ref, a in (('patched', 'last'), ('patched', 'first'), ('original', 'last'))})
+        if kind == 'preservin': print('  ', [(q, [ (a, ref, measure(U[(*q, ref)][a])['catching']) for ref, a in (('patched', 'first'), ('patched', 'last'), ('original', 'last'))]) for q in qs])
     # intended-behaviour prompt (intended_prompt.py), all 40 patches
     I = [dict(set=r['set'], run=7, ref=r['ref'], k=r['k'], repo=r['repo'], stop=r['stop'], attempts=r['attempts'], first=measure(r['first']), last=measure(r['last']))
          for ref in ('original', 'patched') if (H / f'intended_{ref}.json').exists() for r in J(H / f'intended_{ref}.json')['rows']]

@@ -22,6 +22,7 @@ This prints the counts reported in the paper from the stored results. It needs P
 | Which patches the project's suite rejects | `SA/same_artifact_results.json`, `SA/independent/independent_results.json`, `SA/independent/gemma/independent_results.json` | `SA/same_artifact.py`, `SA/independent/independent_replay.py` |
 | RQ1 and RQ2, group A, three runs | `SA/control_*`, `SA/control_repeats/` (replies); `SA/revision_changes/revision_transitions.json` (first and last file on both versions) | `SA/provenance_control.py`, `SA/revision_changes/revision_transitions.py` |
 | RQ1 and RQ2, groups B and C | `SA/independent/control_*`, `SA/independent/gemma/control_*` (replies); `analysis/trace_unselected.json` (first and last file on both versions) | `SA/independent/independent_control.py`, `analysis/trace_unselected.py` |
+| State after each round of revision; the check with the first test file | `analysis/trace_rounds.json` | `analysis/trace_rounds.py` |
 | Read one version, revise against the other | `SA/crossed/`, `SA/crossed_repeats/crossed/`, `SA/independent/crossed_replication/` | `SA/crossed_control.py` and the scripts in those folders |
 | No failure messages | `SA/nofeedback_*` | `SA/nofeedback_control.py` |
 | Feedback without the sentence about correct code | `SA/neutral_feedback/` | `SA/neutral_feedback/neutral_fix_control.py` |
@@ -55,6 +56,8 @@ pip install -r reanalysis/same_artifact/requirements.txt      # Python 3.12 or l
 SA_WORK=/tmp/work python analysis/trace_unselected.py         # groups B and C, about ten minutes
 SA_WORK=/tmp/work python reanalysis/same_artifact/revision_changes/revision_transitions.py   # group A
 ```
+
+`analysis/trace_rounds.py` works the same way and takes a few minutes. To split it, run `trace_rounds.py 0 3`, `1 3`, and `2 3` with a different `SA_WORK` each, then `trace_rounds.py merge`.
 
 `trace_unselected.py` skips the cases already in `analysis/trace_unselected.json`, so move that file away first to repeat them all.
 
