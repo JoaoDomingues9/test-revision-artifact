@@ -5,7 +5,7 @@ A CATCHING test passes on the original and fails on the patched version (Zhao et
 A MISGUIDED test fails on the original and passes on the patched version (Zhao et al.).
 Neither count depends on test names, so renamed tests cannot be miscounted.
 """
-import json, re
+import csv, json, re
 from collections import Counter, defaultdict
 from math import comb
 from pathlib import Path
@@ -99,12 +99,13 @@ if __name__ == '__main__':
     fl = lambda ref, a: {q for q in P if P[q][ref][a]['catching']}
     ff, ll, oo = fl('patched', 'first'), fl('patched', 'last'), fl('original', 'last')
     print('flags of 40: last patch-based', len(ll), 'first patch-based', len(ff), 'last original-based', len(oo), '| of the', len(acc), 'accepted:', len(ff & set(acc)), len(oo & set(acc)), '| first but not original-based', len(ff - oo))
-    AJ = {({'study': 'B', 'gemma': 'C'}[a['set']], a['k']): a['adjudication'][:9] for a in J(SA / 'policy_evaluation/adjudication_results.json')}
+    AJ = {(r['group'], int(r['k'])): r['joao_domingues'] if r['joao_domingues'] == r['nuno_pombo'] else 'disputed' for r in csv.DictReader(open(H / 'judgements.csv', encoding='utf-8'))}
+    print('judgements of the 14 patches that the suite accepts:', dict(Counter(AJ.values())))
     U = {(r['set'], r['k'], r['ref']): r for r in T if r['part'] == 'accepted'}
-    for kind in ('behaviour', 'preservin'):
+    for kind in ('changes', 'keeps', 'disputed'):
         qs = [q for q in AJ if AJ[q] == kind]
         print('suite accepts,', kind, len(qs), {f'{a} {ref}': sum(measure(U[(*q, ref)][a])['catching'] > 0 for q in qs) for ref, a in (('patched', 'last'), ('patched', 'first'), ('original', 'last'))}, 'accepts', {f'{a} {ref}': sum(measure(U[(*q, ref)][a])['accepts'] for q in qs) for ref, a in (('patched', 'last'), ('patched', 'first'), ('original', 'last'))})
-        if kind == 'preservin': print('  ', [(q, [ (a, ref, measure(U[(*q, ref)][a])['catching']) for ref, a in (('patched', 'first'), ('patched', 'last'), ('original', 'last'))]) for q in qs])
+        if kind != 'keeps': print('  ', [(q, [ (a, ref, measure(U[(*q, ref)][a])['catching']) for ref, a in (('patched', 'first'), ('patched', 'last'), ('original', 'last'))]) for q in qs])
     # intended-behaviour prompt (intended_prompt.py), all 40 patches
     I = [dict(set=r['set'], run=7, ref=r['ref'], k=r['k'], repo=r['repo'], stop=r['stop'], attempts=r['attempts'], first=measure(r['first']), last=measure(r['last']))
          for ref in ('original', 'patched') if (H / f'intended_{ref}.json').exists() for r in J(H / f'intended_{ref}.json')['rows']]

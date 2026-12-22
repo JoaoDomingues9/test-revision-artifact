@@ -27,7 +27,8 @@ This prints the counts reported in the paper from the stored results. It needs P
 | No failure messages | `SA/nofeedback_*` | `SA/nofeedback_control.py` |
 | Feedback without the sentence about correct code | `SA/neutral_feedback/` | `SA/neutral_feedback/neutral_fix_control.py` |
 | Second test writer (`gemma4:31b`) | `SA/second_tester/`, `SA/crossed_repeats/second_tester/` | `SA/crossed_control.py` |
-| RQ3, the 14 patches that the suite accepts | `SA/policy_evaluation/adjudication_results.json` (the call and both results, or the argument) | `SA/policy_evaluation/adjudicate_replications.py` |
+| RQ3, what each author decided on those 14 patches | `analysis/judgements.csv` (the one disagreement is not counted) | |
+| RQ3, the 14 patches that the suite accepts | `SA/policy_evaluation/adjudication_results.json` (earlier notes: the call and both results, or the argument; where they differ from `judgements.csv`, the paper follows the latter) | `SA/policy_evaluation/adjudicate_replications.py` |
 | RQ3, what the original-based tests say | `SA/policy_evaluation/policy_replications_results.json` | `SA/policy_evaluation/policy_replications.py` |
 | RQ3, the 68 rule-based refactorings | `SA/policy_evaluation/positive_controls_v2_results.json` | `SA/policy_evaluation/positive_controls_v2.py` |
 

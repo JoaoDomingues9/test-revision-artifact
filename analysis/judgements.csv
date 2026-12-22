@@ -1,0 +1,15 @@
+case,group,k,project,code,joao_domingues,nuno_pombo,note
+1,C,7,boltons,iter_find_files,changes,changes,
+2,B,20,boltons,iter_find_files,changes,changes,
+3,B,41,flask-httpauth,verify_password,keeps,keeps,
+4,C,18,funcy,get_spec,changes,changes,
+5,B,51,funcy,get_spec,changes,changes,
+6,C,36,jmespath,_parse_time,keeps,keeps,second author left this blank at first
+7,B,67,jmespath,_add_cases,changes,keeps,"authors disagree: only a parameter name changes, and every call in the project passes it by position"
+8,C,54,more-itertools,loops,changes,changes,
+9,B,149,more-itertools,random_combination_with_replacement,keeps,keeps,
+10,B,184,sqlparse,RightMarginFilter,changes,changes,
+11,C,68,toolz,check_varargs _has_varargs,keeps,keeps,
+12,B,199,toolz,check_valid,keeps,keeps,
+13,B,220,validators,_mod_check,changes,changes,
+14,B,227,voluptuous,main,changes,changes,second author first answered keeps
