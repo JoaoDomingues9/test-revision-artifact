@@ -96,16 +96,24 @@ if __name__ == '__main__':
               'files with a catching test', [sum(x[i]['catching'] > 0 for x in st) for i in range(3)], 'with a misguided test', [sum(x[i]['misguided'] > 0 for x in st) for i in range(3)])
         if ref == 'patched':
             print('  lost all catching tests: at the first revision', sum(x[0]['catching'] > 0 and not x[1]['catching'] for x in st), 'at the second', sum(x[1]['catching'] > 0 and not x[2]['catching'] for x in st), '| regained at the second', sum(x[0]['catching'] > 0 and not x[1]['catching'] and x[2]['catching'] > 0 for x in st))
+    raw = {('A', r['k'], r['ref']): r for r in J(SA / 'revision_changes/revision_transitions.json')['rows'] if r['seed'] == 7}
+    raw |= {({'study': 'B', 'gemma': 'C'}[r['set']], r['k'], r['ref']): r for r in J(H / 'trace_unselected.json')['rows']}
+    print('original-based tests that fail on the original, first and last file:', [sum(v == 'failed' for q in P for v in by_test(raw[(*q, 'original')][x], 'original').values()) for x in ('first', 'last')])
+    nei = [q for q in P if not P[q]['patched']['last']['accepts'] and not P[q]['patched']['last']['catching']]
+    print('patch-based files that neither accept nor catch:', len(nei), '| cannot run:', sum(not P[q]['patched']['last']['usable'] for q in nei), '| with a failing test:', sum('failed' in by_test(raw[(*q, 'patched')]['last'], 'patched').values() for q in nei))
+    for ref in ('original', 'patched'):
+        g = [{x: m(r[x]) for x in ('first', 'last')} for d in ('second_tester', 'crossed_repeats/second_tester') for f in (SA / d).glob(f'read-{ref}_fb-{ref}_*_results.json') for r in J(f)['rows'] if r['k'] in rej]
+        print('second test writer,', ref, len(g), {c: [sum(bool(z[x][c]) for z in g) for x in ('first', 'last')] for c in ('accepts', 'catching')})
     # two checks for agents: which files hold a test that passes on the original and fails on the patch
     fl = lambda ref, a: {q for q in P if P[q][ref][a]['catching']}
     ff, ll, oo = fl('patched', 'first'), fl('patched', 'last'), fl('original', 'last')
-    print('flags of 40: last patch-based', len(ll), 'first patch-based', len(ff), 'last original-based', len(oo), '| of the', len(acc), 'accepted:', len(ff & set(acc)), len(oo & set(acc)), '| first but not original-based', len(ff - oo))
+    print('flags of 40: first original-based', len(fl('original', 'first')), 'last patch-based', len(ll), 'first patch-based', len(ff), 'last original-based', len(oo), '| of the', len(acc), 'accepted:', len(ff & set(acc)), len(oo & set(acc)), '| first but not original-based', len(ff - oo))
     AJ = {(r['group'], int(r['k'])): r['joao_domingues'] if r['joao_domingues'] == r['nuno_pombo'] else 'disputed' for r in csv.DictReader(open(H / 'judgements.csv', encoding='utf-8'))}
     print('judgements of the 14 patches that the suite accepts:', dict(Counter(AJ.values())))
     U = {(r['set'], r['k'], r['ref']): r for r in T if r['part'] == 'accepted'}
     for kind in ('changes', 'keeps', 'disputed'):
         qs = [q for q in AJ if AJ[q] == kind]
-        print('suite accepts,', kind, len(qs), {f'{a} {ref}': sum(measure(U[(*q, ref)][a])['catching'] > 0 for q in qs) for ref, a in (('patched', 'last'), ('patched', 'first'), ('original', 'last'))}, 'accepts', {f'{a} {ref}': sum(measure(U[(*q, ref)][a])['accepts'] for q in qs) for ref, a in (('patched', 'last'), ('patched', 'first'), ('original', 'last'))})
+        print('suite accepts,', kind, len(qs), {f'{a} {ref}': sum(measure(U[(*q, ref)][a])['catching'] > 0 for q in qs) for ref, a in (('patched', 'last'), ('patched', 'first'), ('original', 'first'), ('original', 'last'))}, 'accepts', {f'{a} {ref}': sum(measure(U[(*q, ref)][a])['accepts'] for q in qs) for ref, a in (('patched', 'last'), ('patched', 'first'), ('original', 'first'), ('original', 'last'))})
         if kind != 'keeps': print('  ', [(q, [ (a, ref, measure(U[(*q, ref)][a])['catching']) for ref, a in (('patched', 'first'), ('patched', 'last'), ('original', 'last'))]) for q in qs])
     # intended-behaviour prompt (intended_prompt.py), all 40 patches
     I = [dict(set=r['set'], run=7, ref=r['ref'], k=r['k'], repo=r['repo'], stop=r['stop'], attempts=r['attempts'], first=measure(r['first']), last=measure(r['last']))
