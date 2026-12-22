@@ -26,13 +26,14 @@ This prints the counts reported in the paper from the stored results. It needs P
 | Read one version, revise against the other | `SA/crossed/`, `SA/crossed_repeats/crossed/`, `SA/independent/crossed_replication/` | `SA/crossed_control.py` and the scripts in those folders |
 | No failure messages | `SA/nofeedback_*` | `SA/nofeedback_control.py` |
 | Feedback without the sentence about correct code | `SA/neutral_feedback/` | `SA/neutral_feedback/neutral_fix_control.py` |
+| Prompt for the intended behaviour, all 40 patches | `analysis/intended_original.json`, `analysis/intended_patched.json`, and their `_llm_log.jsonl` files (replies); `analysis/intended_prompt_protocol.md` (fixed before the run, with a note on the one missing case) | `analysis/intended_prompt.py` |
 | Second test writer (`gemma4:31b`) | `SA/second_tester/`, `SA/crossed_repeats/second_tester/` | `SA/crossed_control.py` |
 | RQ3, what each author decided on those 14 patches | `analysis/judgements.csv` (the one disagreement is not counted) | |
 | RQ3, the 14 patches that the suite accepts | `SA/policy_evaluation/adjudication_results.json` (earlier notes: the call and both results, or the argument; where they differ from `judgements.csv`, the paper follows the latter) | `SA/policy_evaluation/adjudicate_replications.py` |
 | RQ3, what the original-based tests say | `SA/policy_evaluation/policy_replications_results.json` | `SA/policy_evaluation/policy_replications.py` |
 | RQ3, the 68 rule-based refactorings | `SA/policy_evaluation/positive_controls_v2_results.json` | `SA/policy_evaluation/positive_controls_v2.py` |
 
-The prompts are the constants `SYSTEM`, `PROMPT`, and `FIX` in `SA/charac.py`. Files ending in `_llm_log.jsonl` hold the model replies word for word.
+The prompts are the constants `SYSTEM`, `PROMPT`, and `FIX` in `SA/charac.py`, and in `analysis/intended_prompt.py` for the prompt that asks for the intended behaviour. Files ending in `_llm_log.jsonl` hold the model replies word for word.
 
 ## Names used in the files
 

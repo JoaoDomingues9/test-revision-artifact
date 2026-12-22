@@ -119,10 +119,19 @@ if __name__ == '__main__':
     I = [dict(set=r['set'], run=7, ref=r['ref'], k=r['k'], repo=r['repo'], stop=r['stop'], attempts=r['attempts'], first=measure(r['first']), last=measure(r['last']))
          for ref in ('original', 'patched') if (H / f'intended_{ref}.json').exists() for r in J(H / f'intended_{ref}.json')['rows']]
     if not I: raise SystemExit
-    show('INTENDED-BEHAVIOUR PROMPT, 40 patches', I)
+    show('INTENDED-BEHAVIOUR PROMPT, 40 patches (one patch-based case missing)', I)
     for s in 'ABC': show(f'  set {s}', [r for r in I if r['set'] == s])
     q = {(r['set'], r['k']): r for r in I if r['ref'] == 'patched'}
     both = Counter((P[x]['patched']['last']['accepts'], q[x]['last']['accepts']) for x in q); print('accepts (main prompt, intended prompt):', dict(both))
     print('main prompt on the same patches:', sum(P[x]['patched']['last']['accepts'] for x in q), 'of', len(q), '| stop reasons', Counter((r['ref'], r['stop']) for r in I))
     had = [x for x in q if q[x]['first']['catching']]; lost = [x for x in had if not q[x]['last']['catching']]
     print('patch-based that had a catching test', len(had), 'lost all', len(lost), 'of those accept', sum(q[x]['last']['accepts'] for x in lost), '| accepting repos', Counter(q[x]['repo'] for x in q if q[x]['last']['accepts']))
+    it = {(r['set'], r['k'], r['ref']): r for r in I}; both = [x for x in P if x in q]
+    print('no patch-based result (the model server failed on every try):', [x for x in P if x not in q])
+    for name, get in (('main prompt', lambda x: P[x]['patched']), ('intended prompt', lambda x: q[x])):
+        g = [get(x) for x in both]; h = [r for r in g if r['first']['catching']]
+        print(f'  {name}, same {len(g)} patch-based files: accepts', sum(r['last']['accepts'] for r in g), '| held a catching test', len(h), 'lost all', sum(not r['last']['catching'] for r in h), '| hold one at the end', sum(r['last']['catching'] > 0 for r in g))
+    ia = [x for x in q if q[x]['last']['accepts']]; io = [x for x in P if it[(*x, 'original')]['last']['accepts']]
+    print('  accepted patch-based:', len(ia), 'never held a catching test:', sum(not q[x]['first']['catching'] for x in ia), '| accepted original-based:', io)
+    shown = {(r['set'], r['k']) for r in D + I if r['first']['catching'] or r['last']['catching']}
+    print('patches with a behaviour difference shown by a catching test, both prompts:', len(shown), 'of', len(P), '| not shown:', [x for x in P if x not in shown])
