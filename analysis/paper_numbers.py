@@ -59,6 +59,7 @@ if __name__ == '__main__':
     lost = [q for q in P if P[q]['patched']['first']['catching'] and not P[q]['patched']['last']['catching']]
     had = [q for q in P if P[q]['patched']['first']['catching']]
     print('patch-based files that had a catching test:', len(had), '| lost all of them:', len(lost), '| gained:', sum(not P[q]['patched']['first']['catching'] and P[q]['patched']['last']['catching'] > 0 for q in P), '| of the lost, now accept:', sum(P[q]['patched']['last']['accepts'] for q in lost))
+    print('accept without ever holding a catching test:', len(set(acc) - set(had)), '| of these, accepted from the start:', sum(P[q]['patched']['first']['accepts'] for q in set(acc) - set(had)))
     print('  repos of had/lost', len({P[q]['patched']['repo'] for q in had}), len({P[q]['patched']['repo'] for q in lost}), 'largest three first counts', sorted((P[q]['patched']['first']['catching'] for q in had), reverse=True))
     ho = [q for q in P if P[q]['original']['first']['catching']]
     print('original-based that had:', len(ho), 'lost all:', sum(not P[q]['original']['last']['catching'] for q in ho), [(q, P[q]['original']['last']['usable']) for q in ho if not P[q]['original']['last']['catching']])
