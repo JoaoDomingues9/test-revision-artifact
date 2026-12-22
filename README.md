@@ -64,6 +64,10 @@ The scripts clone each project at the commit in `manifest.csv`. They run tests w
 
 The scripts that call a model need an [Ollama](https://ollama.com) server, given in `CHARAC_GATEWAY`. The exact model versions are in `model_digests.txt`. New replies can differ from the stored ones even with the same seed.
 
+## License
+
+The scripts (`*.py`) that we wrote are under the MIT License (`LICENSE`). Our data, meaning the results, the logs, and the documentation, are under CC BY 4.0 (`LICENSE-DATA`). Neither covers the third-party code described below.
+
 ## Third-party code
 
-The patches contain code from open-source projects. Each project's address, commit, and license are in `manifest.csv`.
+The patches, and some model replies, contain code from open-source projects, which keeps the license of its project. Each project's address, commit, and license are in `manifest.csv`.
