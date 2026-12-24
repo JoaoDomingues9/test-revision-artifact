@@ -59,7 +59,7 @@ if __name__ == '__main__':
     lost = [q for q in P if P[q]['patched']['first']['catching'] and not P[q]['patched']['last']['catching']]
     had = [q for q in P if P[q]['patched']['first']['catching']]
     print('patch-based files that had a catching test:', len(had), '| lost all of them:', len(lost), '| gained:', sum(not P[q]['patched']['first']['catching'] and P[q]['patched']['last']['catching'] > 0 for q in P), '| of the lost, now accept:', sum(P[q]['patched']['last']['accepts'] for q in lost))
-    print('accept without ever holding a catching test:', len(set(acc) - set(had)), '| of these, accepted from the start:', sum(P[q]['patched']['first']['accepts'] for q in set(acc) - set(had)))
+    print('accept, and the first file held no catching test:', len(set(acc) - set(had)), '| of these, accepted from the start:', sum(P[q]['patched']['first']['accepts'] for q in set(acc) - set(had)))
     print('  repos of had/lost', len({P[q]['patched']['repo'] for q in had}), len({P[q]['patched']['repo'] for q in lost}), 'largest three first counts', sorted((P[q]['patched']['first']['catching'] for q in had), reverse=True))
     ho = [q for q in P if P[q]['original']['first']['catching']]
     print('original-based that had:', len(ho), 'lost all:', sum(not P[q]['original']['last']['catching'] for q in ho), [(q, P[q]['original']['last']['usable']) for q in ho if not P[q]['original']['last']['catching']])
@@ -87,20 +87,39 @@ if __name__ == '__main__':
     print('rule-based refactorings', len(V), 'of', len({(r['repo'], r['target']) for r in V}), 'functions | original-based tests failing on them', sum(r.get('char_on_original') == 'pass' and r.get('char_on_control') == 'fail' for r in V))
     # round by round (trace_rounds.py): the file that a case holds after 0, 1, and 2 revisions
     T = J(H / 'trace_rounds.json')['rows']; sec = {(r['set'], r['k'], r['ref']): r for r in T if r['part'] == 'rounds'}
+    def rounds(q, ref):
+        x = sec[(*q, ref)]; b, l = P[q][ref]['first'], P[q][ref]['last']
+        return b, b if x['attempts'] == 1 else measure(x['second']) if x['attempts'] == 3 else l, l
     for ref in ('original', 'patched'):
-        st = []
-        for q in P:
-            x = sec[(*q, ref)]; b, l = P[q][ref]['first'], P[q][ref]['last']
-            st.append((b, b if x['attempts'] == 1 else measure(x['second']) if x['attempts'] == 3 else l, l))
+        st = [rounds(q, ref) for q in P]
         print(ref, 'attempts', dict(sorted(Counter(sec[(*q, ref)]['attempts'] for q in P).items())), '| after 0, 1, 2 revisions: accepts', [sum(x[i]['accepts'] for x in st) for i in range(3)],
               'files with a catching test', [sum(x[i]['catching'] > 0 for x in st) for i in range(3)], 'with a misguided test', [sum(x[i]['misguided'] > 0 for x in st) for i in range(3)])
         if ref == 'patched':
             print('  lost all catching tests: at the first revision', sum(x[0]['catching'] > 0 and not x[1]['catching'] for x in st), 'at the second', sum(x[1]['catching'] > 0 and not x[2]['catching'] for x in st), '| regained at the second', sum(x[0]['catching'] > 0 and not x[1]['catching'] and x[2]['catching'] > 0 for x in st))
+    held = {q: [x['catching'] for x in rounds(q, 'patched')] for q in P}
+    print('catching tests in the patch-based files after 0, 1, 2 revisions:', [sum(v[i] for v in held.values()) for i in range(3)], '| of the', len(had), 'files that held one at first, none left after one revision:', sum(not held[q][1] for q in had),
+          '| other files that gained one:', sum(v[1] > 0 and not v[0] for v in held.values()))
+    print('acceptances', len(acc), ': lost the tests of the first file', sum(held[q][0] > 0 for q in acc), '| gained tests after one revision and lost them in the next', [(q, held[q]) for q in acc if held[q][1] and not held[q][0]],
+          '| never held one', sum(not any(held[q]) for q in acc), ', of which accepted from the start', sum(P[q]['patched']['first']['accepts'] for q in acc if not any(held[q])))
     raw = {('A', r['k'], r['ref']): r for r in J(SA / 'revision_changes/revision_transitions.json')['rows'] if r['seed'] == 7}
     raw |= {({'study': 'B', 'gemma': 'C'}[r['set']], r['k'], r['ref']): r for r in J(H / 'trace_unselected.json')['rows']}
     print('original-based tests that fail on the original, first and last file:', [sum(v == 'failed' for q in P for v in by_test(raw[(*q, 'original')][x], 'original').values()) for x in ('first', 'last')])
     nei = [q for q in P if not P[q]['patched']['last']['accepts'] and not P[q]['patched']['last']['catching']]
-    print('patch-based files that neither accept nor catch:', len(nei), '| cannot run:', sum(not P[q]['patched']['last']['usable'] for q in nei), '| with a failing test:', sum('failed' in by_test(raw[(*q, 'patched')]['last'], 'patched').values() for q in nei))
+    norun = lambda f: list(f.get('patched', {}).get('outcomes', {})) in ([], ['::test_charac'])      # no result on the patched version, or a file that pytest cannot load
+    seen = [(raw[(*q, 'patched')]['last'], q) for q in nei if not norun(raw[(*q, 'patched')]['last'])]
+    print('patch-based files that neither accept nor catch:', len(nei), '| cannot run on the patched version:', [q for q in nei if norun(raw[(*q, 'patched')]['last'])], '| with a failing test:', len(seen),
+          '| failing tests there that pass on the original:', sum(v == 'failed' and by_test(f, 'original').get(k) == 'passed' for f, q in seen for k, v in by_test(f, 'patched').items()))
+    # replies cut by the limit of 8,192 tokens: a code block that never closes, or a reply that stops in the middle of a sentence
+    def last_replies(ref):
+        out = {}
+        for g, d in (('A', SA), ('B', SA / 'independent'), ('C', SA / 'independent/gemma')):
+            for f in d.glob(f'control_{ref}_llm_log*.jsonl'):
+                for line in open(f, encoding='utf-8'): e = json.loads(line); out.setdefault((g, e['k']), {})[e['attempt']] = e['reply']
+        return {q: a[max(a)].rstrip() for q, a in out.items()}
+    LR = {ref: last_replies(ref) for ref in ('original', 'patched')}
+    cut = lambda q, ref: LR[ref][q].count('```') % 2 == 1 or not LR[ref][q].endswith(('```', '.', '!', ':', '?', ')'))
+    for ref in ('original', 'patched'): print(ref, 'last reply cut by the limit, of 40:', [q for q in P if cut(q, ref)], '| first file held a catching test:', [q for q in P if cut(q, ref) and P[q][ref]['first']['catching']])
+    print('original-based last files that cannot run:', [(q, 'cut' if cut(q, 'original') else 'not cut') for q in P if not P[q]['original']['last']['usable']])
     for ref in ('original', 'patched'):
         g = [{x: m(r[x]) for x in ('first', 'last')} for d in ('second_tester', 'crossed_repeats/second_tester') for f in (SA / d).glob(f'read-{ref}_fb-{ref}_*_results.json') for r in J(f)['rows'] if r['k'] in rej]
         print('second test writer,', ref, len(g), {c: [sum(bool(z[x][c]) for z in g) for x in ('first', 'last')] for c in ('accepts', 'catching')})
@@ -111,6 +130,10 @@ if __name__ == '__main__':
     AJ = {(r['group'], int(r['k'])): r['joao_domingues'] if r['joao_domingues'] == r['nuno_pombo'] else 'disputed' for r in csv.DictReader(open(H / 'judgements.csv', encoding='utf-8'))}
     print('judgements of the 14 patches that the suite accepts:', dict(Counter(AJ.values())))
     U = {(r['set'], r['k'], r['ref']): r for r in T if r['part'] == 'accepted'}
+    print('warnings when both original-based files are kept: faulty', len(fl('original', 'first') | oo), 'of', len(P), {k: f"{sum(any(measure(U[(*q, 'original')][a])['catching'] for a in ('first', 'last')) for q in AJ if AJ[q] == k)} of {sum(v == k for v in AJ.values())}" for k in ('changes', 'keeps')},
+          '| last reply cut among the 14:', [q for q in AJ if cut(q, 'original')])
+    both_groups = Counter((x['repo'], x['rel'], x['line']) for g in ('independent', 'independent/gemma') for x in J(SA / g / 'selection.json')['selected'] if x['o2'] == 'fail')
+    print('code that is in both groups B and C:', [k for k, n in both_groups.items() if n > 1])
     for kind in ('changes', 'keeps', 'disputed'):
         qs = [q for q in AJ if AJ[q] == kind]
         print('suite accepts,', kind, len(qs), {f'{a} {ref}': sum(measure(U[(*q, ref)][a])['catching'] > 0 for q in qs) for ref, a in (('patched', 'last'), ('patched', 'first'), ('original', 'first'), ('original', 'last'))}, 'accepts', {f'{a} {ref}': sum(measure(U[(*q, ref)][a])['accepts'] for q in qs) for ref, a in (('patched', 'last'), ('patched', 'first'), ('original', 'first'), ('original', 'last'))})
